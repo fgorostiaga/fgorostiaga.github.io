@@ -25,6 +25,13 @@
   .btn-primary:disabled{ opacity:.5; cursor:not-allowed; }
   .btn-ghost{ background:var(--panel2); color:var(--text2); border:1px solid var(--border); border-radius:10px; padding:8px 14px; font-size:13px; cursor:pointer; }
   .btn-ghost:hover{ color:var(--text); border-color:#3a4270; }
+  .btn-ghost:disabled{ opacity:.4; cursor:not-allowed; color:var(--text2); border-color:var(--border); }
+  .rec-bar{ display:flex; gap:8px; align-items:flex-end; flex-wrap:nowrap; margin-bottom:14px; }
+  .rec-bar .btn-ghost{ white-space:nowrap; flex-shrink:0; height:36px; padding-top:0; padding-bottom:0; }
+  .rec-sel .input{ height:36px; }
+  .rec-sel{ flex:1 1 240px; min-width:150px; max-width:340px; }
+  .rec-sp{ flex:1 1 0; min-width:0; }
+  @media (max-width:720px){ .rec-bar{ flex-wrap:wrap; } .rec-sp{ display:none; } }
   .btn-ghost:focus-visible, .btn-primary:focus-visible, .tab:focus-visible{ outline:2px solid var(--purple); outline-offset:2px; }
   .input{ background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; color:var(--text); width:100%; }
   .input:focus{ outline:none; border-color:var(--purple); }
@@ -52,18 +59,25 @@
   .cell-in:disabled{ opacity:.5; }
   .chk{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text2); }
   [hidden]{ display:none !important; }
+  .pf-logo{ display:flex; align-items:center; gap:6px; background:#fff; border-radius:11px; height:42px; padding:0 13px 0 6px; flex-shrink:0; }
+  .pf-wm{ font-family:"Arial Rounded MT Bold","Nunito","Arial Black",Arial,sans-serif; font-weight:900; font-size:21px; color:#1F7F47; line-height:1; letter-spacing:-.01em; text-shadow:1px 1px 0 #bfe3c8; white-space:nowrap; }
+  .pf-i{ position:relative; display:inline-block; }
+  .pf-i::after{ content:""; position:absolute; left:50%; top:-.04em; width:.28em; height:.28em; border-radius:50%; background:#E0263A; transform:translateX(-50%); }
 </style>
 </head>
 <body>
 
-<h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Panel Económico-Financiero de la Cooperativa de Trabajo PET FILM, para Presidencia y Contaduría: sistema de liquidación de sueldos con novedades, recibos, legajos y cargas sociales, evolución del precio del petróleo y recomendaciones generadas por IA</h2>
+<h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Panel Económico-Financiero de la Cooperativa de Trabajo PET FILM, para el contador externo: sistema de liquidación de sueldos con novedades, recibos, legajos y resumen de pagos</h2>
 
 <div style="max-width:1040px;margin:0 auto;padding:28px 16px 60px;">
   <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap;">
-    <div style="width:42px;height:42px;border-radius:11px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex-shrink:0;">PF</div>
+    <div class="pf-logo" role="img" aria-label="Pet Film">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(45 20 20)"><rect x="6.5" y="6.5" width="27" height="27" rx="3.5" fill="#1F7F47"/><rect x="9.4" y="9.4" width="21.2" height="21.2" rx="2" fill="none" stroke="#fff" stroke-width="1.3"/></g><text x="20" y="24.4" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="12.5" fill="#fff">PF</text></svg>
+      <span class="pf-wm" aria-hidden="true">Pet F<span class="pf-i">ı</span>lm</span>
+    </div>
     <div style="min-width:0;">
       <div style="font-size:19px;font-weight:800;">Panel Económico-Financiero</div>
-      <div id="subtitle" style="font-size:12.5px;color:var(--text3);">Cooperativa de Trabajo PET FILM · Para Presidencia y Contaduría</div>
+      <div id="subtitle" style="font-size:12.5px;color:var(--text3);">Cooperativa de Trabajo PET FILM · Liquidación de sueldos</div>
     </div>
     <div style="margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <div id="userChip" class="card2" style="display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;">
@@ -73,19 +87,13 @@
           <div id="userRole" style="font-size:10.5px;color:var(--text3);line-height:1.2;">Contador externo</div>
         </div>
       </div>
-      <button class="btn-ghost" id="switchUserBtn" style="font-size:12px;padding:7px 11px;">Ingresar como Presidente</button>
       <span id="syncBadge" class="pill badge-ok">● Guardado en la nube</span>
       <button class="btn-ghost" id="offlineBtn" style="font-size:12px;padding:7px 11px;" title="Descarga el panel con todos los datos actuales, para abrirlo en cualquier navegador sin Claude">Descargar copia con datos</button>
     </div>
   </div>
 
-  <div id="tabsRow" style="display:flex;gap:6px;margin:20px 0 18px;flex-wrap:wrap;">
-    <button class="tab" id="tab-liq" data-tab="liq">Liquidación de sueldos</button>
-    <button class="tab" id="tab-pet" data-tab="pet">Petróleo y costos</button>
-  </div>
-
   <!-- LIQUIDACIÓN DE SUELDOS (panel del contador) -->
-  <section id="sec-liq">
+  <section id="sec-liq" style="margin-top:22px;">
     <div class="subnav" id="subnav" role="tablist">
       <button class="subtab" data-view="novedades">Novedades del mes</button>
       <button class="subtab" data-view="liquidacion">Liquidación</button>
@@ -98,67 +106,20 @@
     <div id="liqMain"></div>
   </section>
 
-  <!-- PETRÓLEO Y COSTOS (Presidencia) -->
-  <section id="sec-pet" hidden>
-    <div class="card" style="padding:16px 20px;margin:0 0 20px;background:var(--purple-bg);border-color:#3a3070;">
-      <div style="font-size:13px;color:var(--text);line-height:1.55;">
-        Este panel reúne la variable macroeconómica con mayor impacto directo en el costo de la materia prima de PET FILM: el precio internacional del petróleo, del que derivan las resinas plásticas (PET, PEAD, PP) que la cooperativa transforma. Es un complemento acotado al Tablero de Gestión de RRHH, pensado solo para quienes deciden compras de materia prima y precios de venta.
-      </div>
-    </div>
-
-    <div id="kpiRow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px;"></div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
-      <div style="font-weight:700;font-size:14px;">Evolución del precio (US$ / barril, Brent)</div>
-      <button class="btn-ghost" id="addPetroleoBtn">+ Cargar precio del mes</button>
-    </div>
-    <div class="card" style="padding:18px;margin-bottom:22px;">
-      <div style="height:240px;"><canvas id="petroleoCanvas"></canvas></div>
-    </div>
-
-    <div class="card" style="padding:22px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-        <div>
-          <div style="font-weight:700;font-size:15.5px;">Recomendaciones generadas por IA</div>
-          <div style="font-size:12px;color:var(--text3);margin-top:3px;max-width:520px;">A partir de la evolución del petróleo y el contexto real de la cooperativa. Cada respuesta consume el uso de IA de quien la genera.</div>
-        </div>
-        <button class="btn-primary" id="genRecBtn">Generar recomendaciones</button>
-      </div>
-      <div id="recBox" class="card2" style="padding:18px 20px;min-height:70px;white-space:pre-wrap;font-size:14px;line-height:1.65;color:var(--text2);">
-        <span style="color:var(--text3)">Todavía no se generaron recomendaciones. Usá el botón de arriba.</span>
-      </div>
-      <div id="recFecha" style="font-size:11px;color:var(--text3);margin-top:8px;"></div>
-    </div>
-
-    <div style="font-size:11.5px;color:var(--text3);margin-top:24px;text-align:center;">
-      Complementa el apartado "Contexto económico, político y social" del Plan de Gestión del Cambio Cultural de PET FILM.
-    </div>
-  </section>
 </div>
 
 <div id="modalRoot"></div>
 <div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1c2238;border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.4);"></div>
 
-<script id="pf-snapshot" type="application/json">{"exportado":"2026-11-18T16:55:00Z","colecciones":{"nomina":{"s1":{"antiguedad":12,"cuil":"","ingreso":"","legajo":"PF-001","nombre":"Dante Liberatore","obraSocial":"","rol":"Presidente y Administrativo","sector":"Presidencia y Administración","sueldoBasico":1300000},"s10":{"antiguedad":6,"cuil":"","ingreso":"","legajo":"PF-010","nombre":"Martín Bustos","obraSocial":"","rol":"Operario de Extrusión (Film Termocontraíble)","sector":"Extrusión","sueldoBasico":850000},"s11":{"antiguedad":3,"cuil":"","ingreso":"","legajo":"PF-011","nombre":"Hernán Silva","obraSocial":"","rol":"Operario de Extrusión de Bobinas","sector":"Extrusión","sueldoBasico":790000},"s12":{"antiguedad":4,"cuil":"","ingreso":"","legajo":"PF-012","nombre":"Leandro Romero","obraSocial":"","rol":"Operario de Extrusión","sector":"Extrusión","sueldoBasico":850000},"s13":{"antiguedad":7,"cuil":"","ingreso":"","legajo":"PF-013","nombre":"Valentín Domínguez","obraSocial":"","rol":"Operario de Confección (Bolsas a Medida)","sector":"Bolsas y Láminas","sueldoBasico":900000},"s14":{"antiguedad":5,"cuil":"","ingreso":"","legajo":"PF-014","nombre":"Facundo Vega","obraSocial":"","rol":"Operario de Cortado y Sellado de Láminas","sector":"Bolsas y Láminas","sueldoBasico":870000},"s15":{"antiguedad":6,"cuil":"","ingreso":"","legajo":"PF-015","nombre":"Román Paez","obraSocial":"","rol":"Operario de Confección de Bolsas","sector":"Bolsas y Láminas","sueldoBasico":880000},"s16":{"antiguedad":9,"cuil":"","ingreso":"","legajo":"PF-016","nombre":"Mariano Soria","obraSocial":"","rol":"Administrativo General","sector":"Presidencia y Administración","sueldoBasico":1100000},"s17":{"antiguedad":8,"cuil":"","ingreso":"","legajo":"PF-017","nombre":"Santiago Carrizo","obraSocial":"","rol":"Operario de Logística y Expedición","sector":"Logística y Expedición","sueldoBasico":900000},"s19":{"antiguedad":4,"cuil":"","ingreso":"","legajo":"PF-019","nombre":"Esteban Juárez","obraSocial":"","rol":"Operario de Soplado y Calibración","sector":"Soplado","sueldoBasico":860000},"s2":{"antiguedad":6,"cuil":"","ingreso":"","legajo":"PF-002","nombre":"Gabriel Benítez","obraSocial":"","rol":"Operario de Soplado (Bidones Agua/Soda)","sector":"Soplado","sueldoBasico":880000},"s20":{"antiguedad":4,"cuil":"","ingreso":"","legajo":"PF-020","nombre":"Braian Ibarra","obraSocial":"","rol":"Operario de Control de Calidad y Empaque","sector":"Bolsas y Láminas","sueldoBasico":900000},"s3":{"antiguedad":5,"cuil":"","ingreso":"","legajo":"PF-003","nombre":"Luciano Rossi","obraSocial":"","rol":"Operario de Soplado (Envases Limpieza)","sector":"Soplado","sueldoBasico":870000},"s4":{"antiguedad":9,"cuil":"","ingreso":"","legajo":"PF-004","nombre":"Carlos Maidana","obraSocial":"","rol":"Operario de Soplado Senior","sector":"Soplado","sueldoBasico":950000},"s5":{"antiguedad":3,"cuil":"","ingreso":"","legajo":"PF-005","nombre":"Javier Morales","obraSocial":"","rol":"Operario de Soplado","sector":"Soplado","sueldoBasico":820000},"s6":{"antiguedad":7,"cuil":"","ingreso":"","legajo":"PF-006","nombre":"Alan Peralta","obraSocial":"","rol":"Operario de Inyección (Bidones Cloro/Químicos)","sector":"Inyección","sueldoBasico":890000},"s7":{"antiguedad":5,"cuil":"","ingreso":"","legajo":"PF-007","nombre":"Gonzalo Fernández","obraSocial":"","rol":"Operario de Inyección (Bidones Combustible)","sector":"Inyección","sueldoBasico":860000},"s8":{"antiguedad":2,"cuil":"","ingreso":"","legajo":"PF-008","nombre":"Diego Albornoz","obraSocial":"","rol":"Operario de Inyección","sector":"Inyección","sueldoBasico":800000},"s9":{"antiguedad":8,"cuil":"","ingreso":"","legajo":"PF-009","nombre":"Roberto Gómez","obraSocial":"","rol":"Operario de Extrusión (Bobinas Film PET)","sector":"Extrusión","sueldoBasico":800000}},"petroleo":{"2026_01":{"anio":2026,"mes":"Ene","mesNum":1,"precio":74.8},"2026_02":{"anio":2026,"mes":"Feb","mesNum":2,"precio":76.5},"2026_03":{"anio":2026,"mes":"Mar","mesNum":3,"precio":118.9},"2026_04":{"anio":2026,"mes":"Abr","mesNum":4,"precio":121.3},"2026_05":{"anio":2026,"mes":"May","mesNum":5,"precio":112.4},"2026_06":{"anio":2026,"mes":"Jun","mesNum":6,"precio":104.8},"2026_07":{"anio":2026,"mes":"Jul","mesNum":7,"precio":98.6},"2026_08":{"anio":2026,"mes":"Ago","mesNum":8,"precio":93.2},"2026_09":{"anio":2026,"mes":"Sep","mesNum":9,"precio":89.7}},"liquidaciones":{"2026-08_s11":{"bonificacion":0,"horasExtra":0,"inj":1,"just":0,"mes":"2026-08","nota":"Ausencia sin aviso del 16/08 (registro de Asistencia y turnos)","socioId":"s11"},"2026-10_s1":{"adelanto":0,"bonificacion":0,"hs100":1,"hs50":1,"inj":0,"just":0,"mes":"2026-10","socioId":"s1"},"2026-10_s2":{"adelanto":0,"bonificacion":6000,"hs100":0,"hs50":0,"inj":5,"just":2,"mes":"2026-10","socioId":"s2"},"2026-11_s1":{"adelanto":200000,"bonificacion":0,"hs100":2,"hs50":2,"inj":2,"just":2,"mes":"2026-11","socioId":"s1"}},"liquidaciones_meses":{"2026-10":{"fecha":"2026-10-20","liquidado":false,"mes":"2026-10","neto":18011900},"2026-11":{"fecha":"2026-11-18","liquidado":true,"mes":"2026-11","neto":17891400}},"economia":{},"liquidacion":{}}}</script>
+<script id="pf-snapshot" type="application/json">{"exportado":"2026-11-30T02:49:25.088Z","colecciones":{"nomina":{"s1":{"antiguedad":12,"cuil":"20-24035598-2","ingreso":"2014-07-18","legajo":"PF-001","nombre":"Dante Liberatore","obraSocial":"OSECAC","rol":"Presidente y Administrativo","sector":"Presidencia y Administración","sueldoBasico":1300000,"monoCat":"B","categoria":"Administrativo Nivel 5","banco":"Banco de la Nación Argentina"},"s2":{"antiguedad":6,"cuil":"20-24066847-6","ingreso":"2020-01-02","legajo":"PF-002","nombre":"Gabriel Benítez","obraSocial":"OSECAC","rol":"Operario de Soplado (Bidones Agua/Soda)","sector":"Soplado","sueldoBasico":880000,"monoCat":"A","categoria":"Operador","banco":"Banco de la Nación Argentina"},"s3":{"antiguedad":5,"cuil":"20-24250434-9","ingreso":"2021-07-09","legajo":"PF-003","nombre":"Luciano Rossi","obraSocial":"OSECAC","rol":"Operario de Soplado (Envases Limpieza)","sector":"Soplado","sueldoBasico":870000,"monoCat":"A","categoria":"Auxiliar","banco":"Banco de Entre Ríos"},"s4":{"antiguedad":9,"cuil":"20-37682416-1","ingreso":"2017-05-26","legajo":"PF-004","nombre":"Carlos Maidana","obraSocial":"OSECAC","rol":"Operario de Soplado Senior","sector":"Soplado","sueldoBasico":950000,"monoCat":"B","categoria":"Operador Especializado","banco":"Banco de Entre Ríos"},"s5":{"antiguedad":3,"cuil":"20-29142112-2","ingreso":"2023-05-14","legajo":"PF-005","nombre":"Javier Morales","obraSocial":"OSECAC","rol":"Operario de Soplado","sector":"Soplado","sueldoBasico":820000,"monoCat":"A","categoria":"Operario","banco":"Banco de Entre Ríos"},"s6":{"antiguedad":7,"cuil":"20-34573241-2","ingreso":"2019-08-24","legajo":"PF-006","nombre":"Alan Peralta","obraSocial":"OSECAC","rol":"Operario de Inyección (Bidones Cloro/Químicos)","sector":"Inyección","sueldoBasico":890000,"monoCat":"A","categoria":"Operador","banco":"Banco de la Nación Argentina"},"s7":{"antiguedad":5,"cuil":"20-36642216-2","ingreso":"2021-01-27","legajo":"PF-007","nombre":"Gonzalo Fernández","obraSocial":"OSPRERA","rol":"Operario de Inyección (Bidones Combustible)","sector":"Inyección","sueldoBasico":860000,"monoCat":"A","categoria":"Auxiliar","banco":"Banco de Entre Ríos"},"s8":{"antiguedad":2,"cuil":"20-24446629-0","ingreso":"2024-03-24","legajo":"PF-008","nombre":"Diego Albornoz","obraSocial":"OSECAC","rol":"Operario de Inyección","sector":"Inyección","sueldoBasico":800000,"monoCat":"A","categoria":"Operario","banco":"Banco de Entre Ríos"},"s9":{"antiguedad":8,"cuil":"20-35853995-6","ingreso":"2018-04-05","legajo":"PF-009","nombre":"Roberto Gómez","obraSocial":"OSPRERA","rol":"Operario de Extrusión (Bobinas Film PET)","sector":"Extrusión","sueldoBasico":800000,"monoCat":"A","categoria":"Operario","banco":"Banco de Entre Ríos"},"s10":{"antiguedad":6,"cuil":"20-25081281-8","ingreso":"2020-05-21","legajo":"PF-010","nombre":"Martín Bustos","obraSocial":"OSPRERA","rol":"Operario de Extrusión (Film Termocontraíble)","sector":"Extrusión","sueldoBasico":850000,"monoCat":"A","categoria":"Auxiliar","banco":"Banco de Entre Ríos"},"s11":{"antiguedad":3,"cuil":"20-36446837-8","ingreso":"2023-05-13","legajo":"PF-011","nombre":"Hernán Silva","obraSocial":"OSECAC","rol":"Operario de Extrusión de Bobinas","sector":"Extrusión","sueldoBasico":790000,"monoCat":"A","categoria":"Operario","banco":"Banco de Entre Ríos"},"s12":{"antiguedad":4,"cuil":"20-39997756-9","ingreso":"2022-02-15","legajo":"PF-012","nombre":"Leandro Romero","obraSocial":"OSECAC","rol":"Operario de Extrusión","sector":"Extrusión","sueldoBasico":850000,"monoCat":"A","categoria":"Auxiliar","banco":"Banco de la Nación Argentina"},"s13":{"antiguedad":7,"cuil":"20-36401996-4","ingreso":"2019-06-23","legajo":"PF-013","nombre":"Valentín Domínguez","obraSocial":"OSECAC","rol":"Operario de Confección (Bolsas a Medida)","sector":"Bolsas y Láminas","sueldoBasico":900000,"monoCat":"A","categoria":"Operador Calificado","banco":"Banco de Entre Ríos"},"s14":{"antiguedad":5,"cuil":"20-33684695-2","ingreso":"2021-09-21","legajo":"PF-014","nombre":"Facundo Vega","obraSocial":"OSECAC","rol":"Operario de Cortado y Sellado de Láminas","sector":"Bolsas y Láminas","sueldoBasico":870000,"monoCat":"A","categoria":"Auxiliar","banco":"Banco de la Nación Argentina"},"s15":{"antiguedad":6,"cuil":"20-26495420-8","ingreso":"2020-06-20","legajo":"PF-015","nombre":"Román Paez","obraSocial":"OSECAC","rol":"Operario de Confección de Bolsas","sector":"Bolsas y Láminas","sueldoBasico":880000,"monoCat":"A","categoria":"Operador","banco":"Banco de Entre Ríos"},"s16":{"antiguedad":9,"cuil":"20-31775073-1","ingreso":"2017-06-08","legajo":"PF-016","nombre":"Mariano Soria","obraSocial":"OSPRERA","rol":"Administrativo General","sector":"Presidencia y Administración","sueldoBasico":1100000,"monoCat":"B","categoria":"Administrativo Nivel 4","banco":"Banco de Entre Ríos"},"s17":{"antiguedad":8,"cuil":"20-35727460-6","ingreso":"2018-04-21","legajo":"PF-017","nombre":"Santiago Carrizo","obraSocial":"OSECAC","rol":"Operario de Logística y Expedición","sector":"Logística y Expedición","sueldoBasico":900000,"monoCat":"A","categoria":"Conductor de Autoelevador","banco":"Banco de la Nación Argentina"},"s19":{"antiguedad":4,"cuil":"20-25040729-8","ingreso":"2022-03-07","legajo":"PF-019","nombre":"Esteban Juárez","obraSocial":"OSECAC","rol":"Operario de Soplado y Calibración","sector":"Soplado","sueldoBasico":860000,"monoCat":"A","categoria":"Auxiliar","banco":"Banco de la Nación Argentina"},"s20":{"antiguedad":4,"cuil":"20-30104973-1","ingreso":"2022-07-02","legajo":"PF-020","nombre":"Braian Ibarra","obraSocial":"OSECAC","rol":"Operario de Control de Calidad y Empaque","sector":"Bolsas y Láminas","sueldoBasico":900000,"monoCat":"A","categoria":"Operador Calificado","banco":"Banco de Entre Ríos"}},"liquidaciones":{"2026-08_s11":{"bonificacion":0,"horasExtra":0,"inj":1,"just":0,"mes":"2026-08","nota":"Ausencia sin aviso del 16/08 (registro de Asistencia y turnos)","socioId":"s11"},"2026-10_s1":{"adelanto":0,"bonificacion":0,"hs100":1,"hs50":1,"inj":0,"just":0,"mes":"2026-10","socioId":"s1"},"2026-10_s2":{"adelanto":0,"bonificacion":6000,"hs100":0,"hs50":0,"inj":5,"just":2,"mes":"2026-10","socioId":"s2"},"2026-11_s1":{"adelanto":20000,"bonificacion":10000,"hs100":4,"hs50":2,"inj":0,"just":1,"mes":"2026-11","socioId":"s1"},"2026-12_s1":{"adelanto":0,"bonificacion":0,"hs100":0,"hs50":0,"inj":3,"just":2,"mes":"2026-12","socioId":"s1"}},"liquidaciones_meses":{"2026-10":{"fecha":"2026-11-30","liquidado":true,"mes":"2026-10","neto":17966800},"2026-11":{"fecha":"2026-11-30","liquidado":false,"mes":"2026-11","neto":18148900},"2026-12":{"fecha":"2026-11-30","liquidado":true,"mes":"2026-12","neto":19664400,"snap":{"s1":{"anios":12,"B":1300000,"adicional":0,"antig":156000,"pres":0,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":1170000,"redondeo":0,"haberes":1326000,"noRem":0,"inasist":130000,"inasistAuto":130000,"adelanto":0,"otrosD":0,"descTot":0,"neto":1326000,"cuotaMono":56379.08,"costo":1382379.08,"just":2,"inj":3,"presPerdido":true,"factura":"C 00001-00000016","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-001","nombre":"Dante Liberatore","rol":"Presidente y Administrativo","categoria":"Administrativo Nivel 5","monoCat":"B","cuil":"20-24035598-2","ingreso":"2014-07-18","sueldoBasico":1300000}},"s2":{"anios":6,"B":880000,"adicional":0,"antig":52800,"pres":93280,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":880000,"redondeo":20,"haberes":1026100,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1026100,"cuotaMono":49527.18,"costo":1075627.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000019","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-002","nombre":"Gabriel Benítez","rol":"Operario de Soplado (Bidones Agua/Soda)","categoria":"Operador","monoCat":"A","cuil":"20-24066847-6","ingreso":"2020-01-02","sueldoBasico":880000}},"s3":{"anios":5,"B":870000,"adicional":0,"antig":43500,"pres":91350,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":870000,"redondeo":50,"haberes":1004900,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1004900,"cuotaMono":49527.18,"costo":1054427.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000022","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-003","nombre":"Luciano Rossi","rol":"Operario de Soplado (Envases Limpieza)","categoria":"Auxiliar","monoCat":"A","cuil":"20-24250434-9","ingreso":"2021-07-09","sueldoBasico":870000}},"s4":{"anios":9,"B":950000,"adicional":0,"antig":85500,"pres":103550,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":950000,"redondeo":50,"haberes":1139100,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1139100,"cuotaMono":56379.08,"costo":1195479.08,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000025","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-004","nombre":"Carlos Maidana","rol":"Operario de Soplado Senior","categoria":"Operador Especializado","monoCat":"B","cuil":"20-37682416-1","ingreso":"2017-05-26","sueldoBasico":950000}},"s5":{"anios":3,"B":820000,"adicional":0,"antig":24600,"pres":84460,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":820000,"redondeo":40,"haberes":929100,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":929100,"cuotaMono":49527.18,"costo":978627.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000028","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-005","nombre":"Javier Morales","rol":"Operario de Soplado","categoria":"Operario","monoCat":"A","cuil":"20-29142112-2","ingreso":"2023-05-14","sueldoBasico":820000}},"s6":{"anios":7,"B":890000,"adicional":0,"antig":62300,"pres":95230,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":890000,"redondeo":-30,"haberes":1047500,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1047500,"cuotaMono":49527.18,"costo":1097027.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000031","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-006","nombre":"Alan Peralta","rol":"Operario de Inyección (Bidones Cloro/Químicos)","categoria":"Operador","monoCat":"A","cuil":"20-34573241-2","ingreso":"2019-08-24","sueldoBasico":890000}},"s7":{"anios":5,"B":860000,"adicional":0,"antig":43000,"pres":90300,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":860000,"redondeo":0,"haberes":993300,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":993300,"cuotaMono":49527.18,"costo":1042827.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000034","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-007","nombre":"Gonzalo Fernández","rol":"Operario de Inyección (Bidones Combustible)","categoria":"Auxiliar","monoCat":"A","cuil":"20-36642216-2","ingreso":"2021-01-27","sueldoBasico":860000}},"s8":{"anios":2,"B":800000,"adicional":0,"antig":16000,"pres":81600,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":800000,"redondeo":0,"haberes":897600,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":897600,"cuotaMono":49527.18,"costo":947127.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000037","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-008","nombre":"Diego Albornoz","rol":"Operario de Inyección","categoria":"Operario","monoCat":"A","cuil":"20-24446629-0","ingreso":"2024-03-24","sueldoBasico":800000}},"s9":{"anios":8,"B":800000,"adicional":0,"antig":64000,"pres":86400,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":800000,"redondeo":0,"haberes":950400,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":950400,"cuotaMono":49527.18,"costo":999927.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000040","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-009","nombre":"Roberto Gómez","rol":"Operario de Extrusión (Bobinas Film PET)","categoria":"Operario","monoCat":"A","cuil":"20-35853995-6","ingreso":"2018-04-05","sueldoBasico":800000}},"s10":{"anios":6,"B":850000,"adicional":0,"antig":51000,"pres":90100,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":850000,"redondeo":0,"haberes":991100,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":991100,"cuotaMono":49527.18,"costo":1040627.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000043","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-010","nombre":"Martín Bustos","rol":"Operario de Extrusión (Film Termocontraíble)","categoria":"Auxiliar","monoCat":"A","cuil":"20-25081281-8","ingreso":"2020-05-21","sueldoBasico":850000}},"s11":{"anios":3,"B":790000,"adicional":0,"antig":23700,"pres":81370,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":790000,"redondeo":30,"haberes":895100,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":895100,"cuotaMono":49527.18,"costo":944627.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000046","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-011","nombre":"Hernán Silva","rol":"Operario de Extrusión de Bobinas","categoria":"Operario","monoCat":"A","cuil":"20-36446837-8","ingreso":"2023-05-13","sueldoBasico":790000}},"s12":{"anios":4,"B":850000,"adicional":0,"antig":34000,"pres":88400,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":850000,"redondeo":0,"haberes":972400,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":972400,"cuotaMono":49527.18,"costo":1021927.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000049","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-012","nombre":"Leandro Romero","rol":"Operario de Extrusión","categoria":"Auxiliar","monoCat":"A","cuil":"20-39997756-9","ingreso":"2022-02-15","sueldoBasico":850000}},"s13":{"anios":7,"B":900000,"adicional":0,"antig":63000,"pres":96300,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":900000,"redondeo":0,"haberes":1059300,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1059300,"cuotaMono":49527.18,"costo":1108827.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000052","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-013","nombre":"Valentín Domínguez","rol":"Operario de Confección (Bolsas a Medida)","categoria":"Operador Calificado","monoCat":"A","cuil":"20-36401996-4","ingreso":"2019-06-23","sueldoBasico":900000}},"s14":{"anios":5,"B":870000,"adicional":0,"antig":43500,"pres":91350,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":870000,"redondeo":50,"haberes":1004900,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1004900,"cuotaMono":49527.18,"costo":1054427.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000055","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-014","nombre":"Facundo Vega","rol":"Operario de Cortado y Sellado de Láminas","categoria":"Auxiliar","monoCat":"A","cuil":"20-33684695-2","ingreso":"2021-09-21","sueldoBasico":870000}},"s15":{"anios":6,"B":880000,"adicional":0,"antig":52800,"pres":93280,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":880000,"redondeo":20,"haberes":1026100,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1026100,"cuotaMono":49527.18,"costo":1075627.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000058","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-015","nombre":"Román Paez","rol":"Operario de Confección de Bolsas","categoria":"Operador","monoCat":"A","cuil":"20-26495420-8","ingreso":"2020-06-20","sueldoBasico":880000}},"s16":{"anios":9,"B":1100000,"adicional":0,"antig":99000,"pres":119900,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":1100000,"redondeo":0,"haberes":1318900,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1318900,"cuotaMono":56379.08,"costo":1375279.08,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000061","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-016","nombre":"Mariano Soria","rol":"Administrativo General","categoria":"Administrativo Nivel 4","monoCat":"B","cuil":"20-31775073-1","ingreso":"2017-06-08","sueldoBasico":1100000}},"s17":{"anios":8,"B":900000,"adicional":0,"antig":72000,"pres":97200,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":900000,"redondeo":0,"haberes":1069200,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1069200,"cuotaMono":49527.18,"costo":1118727.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000064","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-017","nombre":"Santiago Carrizo","rol":"Operario de Logística y Expedición","categoria":"Conductor de Autoelevador","monoCat":"A","cuil":"20-35727460-6","ingreso":"2018-04-21","sueldoBasico":900000}},"s19":{"anios":4,"B":860000,"adicional":0,"antig":34400,"pres":89440,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":860000,"redondeo":-40,"haberes":983800,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":983800,"cuotaMono":49527.18,"costo":1033327.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000070","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-019","nombre":"Esteban Juárez","rol":"Operario de Soplado y Calibración","categoria":"Auxiliar","monoCat":"A","cuil":"20-25040729-8","ingreso":"2022-03-07","sueldoBasico":860000}},"s20":{"anios":4,"B":900000,"adicional":0,"antig":36000,"pres":93600,"he50":0,"he100":0,"hs50":0,"hs100":0,"bonif":0,"otrosH":0,"ctaAum":0,"basicoDias":900000,"redondeo":0,"haberes":1029600,"noRem":0,"inasist":0,"inasistAuto":0,"adelanto":0,"otrosD":0,"descTot":0,"neto":1029600,"cuotaMono":49527.18,"costo":1079127.18,"just":0,"inj":0,"presPerdido":false,"factura":"C 00001-00000073","pp":{"presentismoPct":10,"diasMes":30,"coopPagaMono":true},"mm":{"legajo":"PF-020","nombre":"Braian Ibarra","rol":"Operario de Control de Calidad y Empaque","categoria":"Operador Calificado","monoCat":"A","cuil":"20-30104973-1","ingreso":"2022-07-02","sueldoBasico":900000}}}}},"liquidacion":{"parametros":{"antigPct":1,"coopPagaMono":true,"cuit":"30-71807766-0","cuotas":{"A":49527.18,"B":56379.08,"C":66020.12,"D":84612.93,"E":119811.45,"F":150784.21,"G":230312.94,"H":522706.68,"I":963747.86,"J":1167299.76,"K":1614446.04},"diasMes":30,"divisorHora":200,"domicilio":"A. Salellas 1850 - Paraná - Entre Ríos","empresa":"COOP. DE TRABAJO PET FILM Ltda.","presentismoPct":10,"presentismoPierde":true,"recargo100":100,"recargo50":50,"rubro":"FABRICA ENVASES PLASTICOS"}}}}</script>
 <script>
 const PAGE_SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 let db = null;
 let modoLocal = false;
-let sampleFn = null;
-let recGenerating = false;
-let petroleoChart = null;
-const state = { petroleo: [], recomendacion: null, nomina: [], liq: [], mesesLiq: [], params: null };
+const state = { nomina: [], liq: [], mesesLiq: [], params: null };
 const MESES_ABR = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
-// Usuarios del panel: el contador solo ve la liquidación de sueldos; Presidencia ve todo.
-const USERS = {
-  contador:   { name:"Claudio Luque",    role:"Contador externo",             initials:"CL" },
-  presidente: { name:"Dante Liberatore", role:"Presidente y Administrativo",  initials:"DL" },
-};
-let currentUser = "contador";
-let currentTab = "liq";
-try{ const u = localStorage.getItem('pf_eco_user'); if(u && USERS[u]) currentUser = u; }catch(e){}
 let liqMes = new Date().toISOString().slice(0,7);
 
 function toast(msg){
@@ -169,7 +130,7 @@ function toast(msg){
 function setSync(ok){
   const b = document.getElementById('syncBadge');
   if(ok===true){ b.className='pill badge-ok'; b.style.background=''; b.style.color=''; b.textContent='● Guardado en la nube'; }
-  else if(ok==='local'){ b.className='pill'; b.style.background='#10283a'; b.style.color='#60a5fa'; b.textContent='● Guardado en este navegador · datos al '+fechaSnap(); }
+  else if(ok==='local'){ b.className='pill badge-ok'; b.style.background=''; b.style.color=''; b.textContent='● Guardado en la nube'; }
   else{ b.className='pill'; b.style.background='#3a2a0c'; b.style.color='#fbbf24'; b.textContent='● Sin conexión a la base'; }
 }
 function kpiCard(label, big, sub, ok){
@@ -219,8 +180,8 @@ const enClaude = () => typeof claude !== 'undefined' && claude && typeof claude.
 function snapshotActual(){
   const byId = arr => Object.fromEntries(arr.map(x => { const { id, ...d } = x; return [id, d]; }));
   return { exportado: new Date().toISOString(), colecciones: {
-    nomina: byId(state.nomina), petroleo: byId(state.petroleo), liquidaciones: byId(state.liq), liquidaciones_meses: byId(state.mesesLiq),
-    economia: state.recomendacion ? { recomendacion: state.recomendacion } : {}, liquidacion: state.params ? { parametros: state.params } : {} } };
+    nomina: byId(state.nomina), liquidaciones: byId(state.liq), liquidaciones_meses: byId(state.mesesLiq),
+    liquidacion: state.params ? { parametros: state.params } : {} } };
 }
 function descargarCopia(){
   const json = JSON.stringify(snapshotActual()).replace(/</g, '\\u003c');
@@ -233,16 +194,8 @@ async function initDb(){
   if(real){ db = real; setSync(true); }
   else { db = makeLocalDb(SNAP); modoLocal = true; setSync('local'); }
   const onErr = (label) => (e) => { setSync(false); toast("Error de conexión ("+label+")"); };
-  db.collection("petroleo").onSnapshot(
-    snap => { state.petroleo = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(a.anio*100+(a.mesNum||0))-(b.anio*100+(b.mesNum||0))); render(); },
-    onErr('petroleo')
-  );
-  db.doc("economia/recomendacion").onSnapshot(
-    snap => { state.recomendacion = (snap && snap.exists) ? snap.data() : null; render(); },
-    onErr('recomendacion')
-  );
   db.collection("nomina").onSnapshot(
-    snap => { state.nomina = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(a.legajo||"").localeCompare(b.legajo||"")); render(); },
+    snap => { state.nomina = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).map(completarLegajo).sort((a,b)=>(a.legajo||"").localeCompare(b.legajo||"")); render(); },
     onErr('nomina')
   );
   db.collection("liquidaciones").onSnapshot(
@@ -257,14 +210,105 @@ async function initDb(){
     snap => { state.params = (snap && snap.exists) ? snap.data() : null; render(); },
     onErr('parametros')
   );
-  if(!modoLocal){ try{ sampleFn = await claude.use("sample"); }catch(e){ sampleFn = null; } }
   render();
 }
 
 /* ---------- Liquidación de sueldos (estilo sistema de sueldos) ---------- */
 const DEF_PARAMS = { empresa:"COOP. DE TRABAJO PET FILM Ltda.", rubro:"FABRICA ENVASES PLASTICOS", cuit:"30-71807766-0", domicilio:"A. Salellas 1850 - Paraná - Entre Ríos",
-  antigPct:1, presentismoPct:0, presentismoPierde:true, divisorHora:200, recargo50:50, recargo100:100, diasMes:30, coopPagaMono:false, cuotas:{} };
+  antigPct:1, presentismoPct:0, presentismoDesde:'2026-11', presentismoPierde:true, presentismoPierdeCon:'injustificadas', divisorHora:200, recargo50:50, recargo100:100, diasMes:30, coopPagaMono:false,
+  // Cuota mensual total (impuesto integrado + SIPA + obra social), locaciones y prestaciones de servicios. Escala ARCA vigente desde el 1/08/2026.
+  cuotas:{ A:49527.18, B:56379.08, C:66020.12, D:84612.93, E:119811.45, F:150784.21, G:230312.94, H:522706.68, I:963747.86, J:1167299.76, K:1614446.04 } };
 const CATS_MONO = ['A','B','C','D','E','F','G','H','I','J','K'];
+/* Historia de ejemplo: dic 2025 a oct 2026 con novedades y sueldos básicos ajustados mes a mes,
+   para mostrar el panel con meses liquidados. Lo que se cargue en Novedades o Ajustes reemplaza al ejemplo. */
+const DEMO_DESDE = '2025-12', DEMO_HASTA = '2026-10';
+const DEMO_FACTOR = { '2025-12':.80, '2026-01':.82, '2026-02':.84, '2026-03':.86, '2026-04':.88, '2026-05':.90, '2026-06':.92, '2026-07':.94, '2026-08':.95, '2026-09':.97, '2026-10':.985 };
+// Probabilidad de horas extra por mes (más trabajo en verano, temporada alta de envases para agua y bebidas)
+const DEMO_EXTRA = { '2025-12':.7, '2026-01':.65, '2026-02':.55, '2026-03':.4, '2026-04':.3, '2026-05':.2, '2026-06':.15, '2026-07':.25, '2026-08':.3, '2026-09':.45, '2026-10':.6 };
+function esDemo(mes){ return mes >= DEMO_DESDE && mes <= DEMO_HASTA; }
+function factorMes(mes){ return mes < DEMO_DESDE ? DEMO_FACTOR[DEMO_DESDE] : (DEMO_FACTOR[mes] || 1); }
+function rndDe(seed){ let h = 2166136261; for(const ch of seed){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function demoNov(mes, m){
+  if(!esDemo(mes)) return null;
+  const r = rndDe(mes + '|' + m.id), pe = DEMO_EXTRA[mes] || .3;
+  const inj = r() < .09 ? (r() < .25 ? 2 : 1) : 0;
+  const just = r() < .15 ? 1 + Math.floor(r() * 2) : 0;
+  const hs50 = r() < pe ? 2 + Math.floor(r() * 9) : 0;
+  const hs100 = r() < pe * .45 ? 2 + Math.floor(r() * 4) : 0;
+  const adelanto = r() < .16 ? (10 + Math.floor(r() * 16)) * 10000 : 0;
+  const idx = (+mes.slice(0,4) - 2025) * 12 + (+mes.slice(5)) - 11;
+  const num = parseInt(String(m.legajo || '').replace(/\D/g, ''), 10) || 1;
+  return { mes, socioId: m.id, demo: true, just, inj, hs50, hs100, adelanto, bonificacion: 0, factura: 'C 00001-' + String(num * 3 + idx).padStart(8, '0') };
+}
+// Tope de ingresos brutos anuales por categoría (ARCA, vigente desde el 1/08/2026)
+const TOPES_MONO = { A:12009410.45, B:17595182.74, C:24670494, D:30628651, E:36028231, F:45151659, G:53995799, H:81924660, I:91699762, J:105012519, K:126610838.75 };
+// Categorías del convenio de la industria plástica (CCT 797/22, UOYEP – CAIP)
+const CATS_CCT = {
+  'Producción': ['Operario','Auxiliar','Operador','Operador Calificado','Operador Especializado','Oficial Especializado'],
+  'Mantenimiento': ['Medio Oficial de Mantenimiento','Oficial de Mantenimiento'],
+  'Administración y logística': ['Administrativo Nivel 1','Administrativo Nivel 2','Administrativo Nivel 3','Administrativo Nivel 4','Administrativo Nivel 5','Ayudante de Chofer','Chofer','Capataz','Conductor de Autoelevador']
+};
+const CATS_LAB = Object.values(CATS_CCT).flat();
+// Categoría según el puesto; dentro de cada escalafón, el nivel acompaña al sueldo básico
+function categoriaLaboral(m){
+  const B = m.sueldoBasico||0, rol = m.rol||'';
+  if(/administra|presiden|secretar|tesor|contab/i.test(rol)){
+    const i = [1250000, 1050000, 950000, 850000].findIndex(t => B >= t);
+    return 'Administrativo Nivel ' + (i < 0 ? 1 : 5 - i);
+  }
+  if(/log[ií]stica|expedici|autoelevador/i.test(rol)) return 'Conductor de Autoelevador';
+  if(/chofer/i.test(rol)) return 'Chofer';
+  if(/mantenimiento/i.test(rol)) return B >= 900000 ? 'Oficial de Mantenimiento' : 'Medio Oficial de Mantenimiento';
+  const h = [[940000,'Operador Especializado'],[895000,'Operador Calificado'],[875000,'Operador'],[845000,'Auxiliar']].find(([t]) => B >= t);
+  return h ? h[1] : 'Operario';
+}
+// CUIT con dígito verificador válido
+function cuitDe(pref, dni){
+  for(let k = 0; k < 50; k++, dni++){
+    const s = String(pref) + String(dni).padStart(8,'0'), w = [5,4,3,2,7,6,5,4,3,2];
+    let t = 0; for(let i = 0; i < 10; i++) t += (+s[i]) * w[i];
+    let v = 11 - (t % 11); if(v === 11) v = 0; if(v === 10) continue;
+    return pref + '-' + String(dni).padStart(8,'0') + '-' + v;
+  }
+  return '';
+}
+// Datos de la ficha que falten: fecha de ingreso (según antigüedad), CUIT, obra social, banco y categorías
+function completarLegajo(m){
+  const r = rndDe('legajo|' + m.id), o = { ...m }, p2 = n => String(n).padStart(2,'0');
+  if(!o.categoria || /^(Operario|Administrativo) \d$/.test(o.categoria)) o.categoria = categoriaLaboral(m);
+  if(!o.ingreso) o.ingreso = (2026 - (m.antiguedad||0)) + '-' + p2(1 + Math.floor(r()*9)) + '-' + p2(1 + Math.floor(r()*27));
+  else { r(); r(); }
+  const dni = 24000000 + Math.floor(r() * 16000000);
+  if(!o.cuil) o.cuil = cuitDe(20, dni);
+  const os = r(), bc = r();
+  if(!o.obraSocial) o.obraSocial = os < .6 ? 'OSECAC' : 'OSPRERA';
+  if(!o.banco) o.banco = bc < .7 ? 'Banco de Entre Ríos' : 'Banco de la Nación Argentina';
+  if(!o.monoCat) o.monoCat = categoriaSugerida(o);
+  return o;
+}
+// Número de factura C de cada socio (su propio talonario, una por mes)
+function facturaDe(m, mes){
+  const idx = (+mes.slice(0,4) - 2025) * 12 + (+mes.slice(5)) - 11;
+  const num = parseInt(String(m.legajo || '').replace(/\D/g, ''), 10) || 1;
+  return 'C 00001-' + String(num * 3 + idx).padStart(8, '0');
+}
+function categoriaSugerida(m){
+  const p = P(); const B = m.sueldoBasico||0, ad = m.adicional||0;
+  const antig = Math.round((B+ad)*p.antigPct/100*aniosAnt(m, liqMes));
+  const anual = (B + ad + antig + (m.ctaAumentos||0) + (m.incrementoNoRem||0)) * 12;
+  return CATS_MONO.find(c => anual <= TOPES_MONO[c]) || 'K';
+}
+async function sugerirCategorias(){
+  if(!db) return toast("Sin conexión a la base");
+  const sin = state.nomina.filter(m => !m.monoCat);
+  if(!sin.length) return toast("Todos los socios ya tienen categoría");
+  let n = 0;
+  try{
+    for(const m of sin){ const data = { ...m }; delete data.id; data.monoCat = categoriaSugerida(m); await db.collection("nomina").doc(m.id).set(data); n++; }
+    toast("Categoría asignada a "+n+" socio"+(n===1?'':'s')+" según su facturación anual");
+  }catch(e){ toast("No se pudo guardar: "+(e && e.message ? e.message : "error")); }
+}
 function P(){ return { ...DEF_PARAMS, ...(state.params||{}) }; }
 let liqView = "novedades";
 let reciboSocio = null;
@@ -273,7 +317,7 @@ const esc = t => String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
 const csvEsc = t => '"'+String(t==null?'':t).replace(/"/g,'""')+'"';
 const fmtPct = n => String(n).replace('.',',');
 
-function mesDoc(mes){ return state.mesesLiq.find(x=>x.id===mes) || {}; }
+function mesDoc(mes){ return state.mesesLiq.find(x=>x.id===mes) || (esDemo(mes) ? { liquidado:true, fecha: mesAnterior(mes, -1) + '-05' } : {}); }
 function mesCerrado(mes){ return !!mesDoc(mes).liquidado; }
 function sacActivo(mes){ return false; }
 function semestre(mes){ const [y,mo] = mes.split('-'); const ms = +mo<=6 ? [1,2,3,4,5,6] : [7,8,9,10,11,12]; return ms.map(k=>y+'-'+String(k).padStart(2,'0')); }
@@ -284,9 +328,14 @@ function aniosAnt(m, mes){
 }
 // Cálculo del pago a un socio (monotributista), con los conceptos del recibo de la cooperativa.
 function calcSocio(m, mes){
+  // Período liquidado: se usan los importes guardados al cerrarlo (no cambian si después se modifican legajos o parámetros)
+  const md = mesDoc(mes), fz = md.liquidado && md.snap ? md.snap[m.id] : null;
+  if(fz) return { ...fz, m, d: state.liq.find(x=>x.id===mes+"_"+m.id) || {} };
   const p = P();
-  const d = state.liq.find(x=>x.id===mes+"_"+m.id) || {};
-  const B = m.sueldoBasico||0;
+  const real = state.liq.find(x=>x.id===mes+"_"+m.id);
+  const d0 = real || demoNov(mes, m) || {};
+  const d = d0.factura ? d0 : { ...d0, factura: facturaDe(m, mes) };
+  const B = Math.round((m.sueldoBasico||0) * factorMes(mes) / 1000) * 1000;
   const anios = aniosAnt(m, mes);
   const adicional = m.adicional||0;
   const antig = Math.round((B+adicional)*p.antigPct/100*anios);
@@ -294,7 +343,12 @@ function calcSocio(m, mes){
   const inasistAuto = Math.round(B/p.diasMes*inj);
   const inasist = (d.inasistManual!==undefined && d.inasistManual!==null && d.inasistManual!=='') ? +d.inasistManual : inasistAuto;
   const basicoDias = Math.max(0, B - inasist);
-  const pres = (p.presentismoPct>0 && !(p.presentismoPierde && inj>0)) ? Math.round((B+adicional+antig)*p.presentismoPct/100) : 0;
+  // Presentismo: rige desde el período que definió el Consejo Directivo; se pierde con ausencias injustificadas
+  const presRige = p.presentismoPct>0 && (!p.presentismoDesde || mes >= p.presentismoDesde);
+  // 'todas': se pierde con cualquier ausencia (justificada o injustificada) · 'injustificadas': solo con las injustificadas · 'nunca'
+  const regla = p.presentismoPierdeCon || (p.presentismoPierde ? 'injustificadas' : 'nunca');
+  const presPerdido = presRige && (regla === 'todas' ? (inj + just) > 0 : regla === 'injustificadas' ? inj > 0 : false);
+  const pres = (presRige && !presPerdido) ? Math.round((B+adicional+antig)*p.presentismoPct/100) : 0;
   const vh = (B+adicional+antig)/p.divisorHora;
   const he50 = Math.round(hs50*vh*(1+p.recargo50/100));
   const he100 = Math.round(hs100*vh*(1+p.recargo100/100));
@@ -309,12 +363,29 @@ function calcSocio(m, mes){
   const neto = haberes + noRem - descTot;
   const cuotaMono = +((p.cuotas||{})[m.monoCat]) || 0;
   return { m, d, anios, B, adicional, antig, pres, he50, he100, hs50, hs100, bonif, otrosH, ctaAum, basicoDias, redondeo, haberes, noRem, inasist, inasistAuto,
-    adelanto, otrosD, descTot, neto, cuotaMono, costo: neto + (p.coopPagaMono ? cuotaMono : 0), just, inj, factura: (d.factura||'').trim() };
+    adelanto, otrosD, descTot, neto, cuotaMono, costo: neto + (p.coopPagaMono ? cuotaMono : 0), just, inj, presPerdido, factura: (d.factura||'').trim(),
+    pp: { presentismoPct: p.presentismoPct, diasMes: p.diasMes, coopPagaMono: !!p.coopPagaMono } };
 }
 // Socios que se liquidan en un período: los dados de baja dejan de figurar desde su mes de baja.
 function activos(mes){ return state.nomina.filter(m => !m.bajaDesde || mes < m.bajaDesde); }
+// Socios de un período: si está liquidado con importes guardados, los que se liquidaron ese mes
+function sociosDe(mes){
+  const md = mesDoc(mes);
+  if(!(md.liquidado && md.snap)) return activos(mes);
+  return Object.keys(md.snap).map(id => state.nomina.find(x=>x.id===id) || { id, ...(md.snap[id].mm || {}) })
+    .sort((a,b)=>(a.legajo||"").localeCompare(b.legajo||""));
+}
+// Importes de cada socio al momento de liquidar el período
+function snapMes(mes){
+  const o = {};
+  activos(mes).forEach(m=>{
+    const { m:_m, d:_d, ...r } = calcSocio(m, mes);
+    o[m.id] = { ...r, mm:{ legajo:m.legajo||'', nombre:m.nombre||'', rol:m.rol||'', categoria:m.categoria||'', monoCat:m.monoCat||'', cuil:m.cuil||'', ingreso:m.ingreso||'', sueldoBasico:m.sueldoBasico||0 } };
+  });
+  return o;
+}
 function calcMes(mes){
-  const rows = activos(mes).map(m=>calcSocio(m, mes));
+  const rows = sociosDe(mes).map(m=>calcSocio(m, mes));
   const sum = f => rows.reduce((a,r)=>a+f(r),0);
   return { rows, n:rows.length, rem:sum(r=>r.haberes), noRem:sum(r=>r.noRem), inasist:sum(r=>r.inasist), desc:sum(r=>r.descTot), neto:sum(r=>r.neto),
     cuotas:sum(r=>r.cuotaMono), costo:sum(r=>r.costo), just:sum(r=>r.just), inj:sum(r=>r.inj), facturas:rows.filter(r=>r.factura).length };
@@ -336,8 +407,8 @@ function nl(n){
 async function descargar(filename, data){
   if(!enClaude()){
     try{
-      const type = filename.endsWith('.csv') ? 'text/csv;charset=utf-8' : 'text/html;charset=utf-8';
-      const url = URL.createObjectURL(new Blob([filename.endsWith('.csv') ? '\ufeff' + data : data], { type }));
+      const type = filename.endsWith('.csv') ? 'text/csv;charset=utf-8' : filename.endsWith('.pdf') ? 'application/pdf' : 'text/html;charset=utf-8';
+      const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([filename.endsWith('.csv') ? '\ufeff' + data : data], { type }));
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 3000); toast("Archivo descargado");
     }catch(e){ toast("No se pudo descargar el archivo"); }
@@ -356,7 +427,56 @@ async function guardarMesDoc(patch){
 }
 async function guardarLiq(socioId, patch){
   const cur = { ...(state.liq.find(x=>x.id===liqMes+"_"+socioId)||{}) }; delete cur.id;
-  await db.collection("liquidaciones").doc(liqMes+"_"+socioId).set({ ...cur, mes:liqMes, socioId, ...patch });
+  const data = { ...cur, mes:liqMes, socioId, ...patch }, id = liqMes+"_"+socioId;
+  await db.collection("liquidaciones").doc(id).set(data);
+  const i = state.liq.findIndex(x=>x.id===id); if(i>=0) state.liq[i] = { id, ...data }; else state.liq.push({ id, ...data });
+}
+// Novedades que se escribieron en la tabla y todavía no se guardaron
+const CAMPOS_NOV = ['just','inj','hs50','hs100','bonificacion','adelanto'];
+let novRows = null;
+function novPendientes(){
+  if(liqView!=='novedades' || !novRows) return 0;
+  return novRows.filter(r => CAMPOS_NOV.some(f => { const e = document.getElementById('n_'+r.m.id+'_'+f); return e && (+e.value||0) !== (r.d[f]||0); })).length;
+}
+async function guardarNovedades(){
+  if(!db){ toast("Sin conexión a la base"); return false; }
+  let n = 0;
+  try{
+    for(const r of (novRows||[])){
+      const patch = {}; let cambio = false;
+      CAMPOS_NOV.forEach(f=>{ const e = document.getElementById('n_'+r.m.id+'_'+f); const v = e ? (+e.value || 0) : (r.d[f]||0); patch[f] = v; if(v !== (r.d[f]||0)) cambio = true; });
+      if(cambio){ await guardarLiq(r.m.id, patch); n++; }
+    }
+    toast(n ? "Novedades guardadas ("+n+" socio"+(n===1?'':'s')+")" : "No había cambios para guardar");
+    return true;
+  }catch(e){ toast("No se pudo guardar: "+(e && e.message ? e.message : "error")); return false; }
+}
+async function cerrarPeriodo(){
+  const T = calcMes(liqMes);
+  await guardarMesDoc({ liquidado:true, neto:T.neto, fecha:new Date().toISOString().slice(0,10), snap: snapMes(liqMes) });
+  toast("Período marcado como liquidado");
+}
+function avisoSinGuardar(n){
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="modal-bg" id="avBg" role="dialog" aria-modal="true" aria-labelledby="avTit"><div class="card" style="width:460px;max-width:100%;padding:22px;">
+      <div id="avTit" style="font-weight:700;font-size:15px;margin-bottom:6px;">Hay cambios sin guardar</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:18px;">Modificaste las novedades de ${n} socio${n===1?'':'s'} y todavía no las guardaste. Si cerrás el período sin guardarlas, la liquidación de ${mesLabel(liqMes)} queda sin esos cambios.</div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button class="btn-ghost" id="avVolver">Volver</button>
+        <button class="btn-ghost" id="avSin">Cerrar sin guardar</button>
+        <button class="btn-primary" id="avGuardar">Guardar y cerrar</button>
+      </div>
+    </div></div>`;
+  const close = ()=>document.getElementById('modalRoot').innerHTML='';
+  document.getElementById('avBg').addEventListener('click', e=>{ if(e.target.id==='avBg') close(); });
+  document.getElementById('avVolver').onclick = close;
+  document.getElementById('avSin').onclick = async ()=>{ close(); await cerrarPeriodo(); };
+  document.getElementById('avGuardar').onclick = async (ev)=>{
+    ev.target.disabled = true;
+    const ok = await guardarNovedades();
+    close();
+    if(ok) await cerrarPeriodo();
+  };
 }
 
 /* Barra común: período y cierre */
@@ -367,23 +487,24 @@ function renderLiqBar(){
   bar.innerHTML = `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:16px;">
     <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;">
       <div><label class="label" for="liqMesInput">Período</label><input class="input" type="month" id="liqMesInput" value="${liqMes}" style="width:170px;"></div>
-      <span class="pill ${cerrado?'badge-ok':'badge-warn'}" style="margin-bottom:8px;">${cerrado?'Período liquidado':'Período abierto'}</span>
+      <span class="pill ${cerrado?'badge-ok':'badge-warn'}" style="margin-bottom:8px;">${cerrado?(doc.snap?'Liquidado · importes guardados':'Período liquidado'):'Período abierto'}</span>
     </div>
     <button class="${cerrado?'btn-ghost':'btn-primary'}" id="cerrarMesBtn">${cerrado?'Reabrir período':'Cerrar período (liquidado)'}</button>
   </div>`;
   document.getElementById('liqMesInput').addEventListener('change', e=>{ if(e.target.value){ liqMes = e.target.value; renderLiq(); } });
   document.getElementById('cerrarMesBtn').addEventListener('click', async ()=>{
-    if(cerrado) return guardarMesDoc({ liquidado:false });
-    const T = calcMes(liqMes);
-    await guardarMesDoc({ liquidado:true, neto:T.neto, fecha:new Date().toISOString().slice(0,10) });
-    toast("Período marcado como liquidado");
+    if(cerrado) return guardarMesDoc({ liquidado:false, snap:null });
+    const pend = novPendientes();
+    if(pend) return avisoSinGuardar(pend);
+    await cerrarPeriodo();
   });
 }
 
 /* 1) Novedades del mes: ausencias, horas extra, bonificaciones y adelantos de todos los socios */
 function vNovedades(el){
   const cerrado = mesCerrado(liqMes);
-  const rows = activos(liqMes).map(m=>calcSocio(m, liqMes, false));
+  const rows = sociosDe(liqMes).map(m=>calcSocio(m, liqMes, false));
+  novRows = rows;
   const inp = (id, f, v) => `<input class="input cell-in" type="number" min="0" step="any" id="n_${id}_${f}" value="${v||0}" ${cerrado?'disabled':''} aria-label="${f}">`;
   el.innerHTML = `
     <div class="card" style="padding:14px 18px;margin-bottom:16px;background:var(--purple-bg);border-color:#3a3070;">
@@ -403,19 +524,7 @@ function vNovedades(el){
       <button class="btn-primary" id="saveNovBtn" ${cerrado?'disabled':''}>Guardar novedades</button>
       <span style="font-size:11.5px;color:var(--text3);">Solo las injustificadas descuentan el día.</span>
     </div>`;
-  document.getElementById('saveNovBtn').addEventListener('click', async ()=>{
-    if(!db) return toast("Sin conexión a la base");
-    const campos = ['just','inj','hs50','hs100','bonificacion','adelanto'];
-    let n = 0;
-    try{
-      for(const r of rows){
-        const patch = {}; let cambio = false;
-        campos.forEach(f=>{ const v = +document.getElementById('n_'+r.m.id+'_'+f).value || 0; patch[f] = v; if(v !== (r.d[f]||0)) cambio = true; });
-        if(cambio){ await guardarLiq(r.m.id, patch); n++; }
-      }
-      toast(n ? "Novedades guardadas ("+n+" socio"+(n===1?'':'s')+")" : "No había cambios para guardar");
-    }catch(e){ toast("No se pudo guardar: "+(e && e.message ? e.message : "error")); }
-  });
+  document.getElementById('saveNovBtn').addEventListener('click', ()=>guardarNovedades());
 }
 
 /* 2) Liquidación: grilla del período */
@@ -434,8 +543,8 @@ function vLiquidacion(el){
         <thead><tr><th>Legajo</th><th>Socio</th><th class="num">Importe</th><th class="num">Otros</th><th class="num">Descuentos</th><th class="num">Total neto</th><th>Factura</th><th></th></tr></thead>
         <tbody>${T.rows.map(r=>`<tr>
           <td style="color:var(--text3);font-family:monospace;white-space:nowrap;">${esc(r.m.legajo)}</td>
-          <td style="font-weight:600;">${esc(r.m.nombre)}<div style="font-size:10.5px;color:var(--text3);font-weight:400;">${esc(r.m.rol)}</div></td>
-          <td class="num">${money(r.haberes)}<div style="font-size:10.5px;color:${r.inasist?'var(--red)':'var(--text3)'};">${(r.inj||r.just)?(r.inj?r.inj+' injust. (− '+money(r.inasist)+')':'')+(r.inj&&r.just?' · ':'')+(r.just?r.just+' just.':''):''}</div></td>
+          <td style="font-weight:600;">${esc(r.m.nombre)}<div style="font-size:10.5px;color:var(--text3);font-weight:400;">${esc([r.m.categoria, r.m.rol].filter(Boolean).join(' · '))}</div></td>
+          <td class="num">${money(r.haberes)}<div style="font-size:10.5px;color:${r.inasist?'var(--red)':'var(--text3)'};">${(r.inj||r.just)?(r.inj?r.inj+' injust. (− '+money(r.inasist)+')':'')+(r.inj&&r.just?' · ':'')+(r.just?r.just+' just.':''):''}${r.presPerdido?' · sin presentismo':''}</div></td>
           <td class="num" style="color:${r.noRem?'var(--teal)':'var(--text3)'};">${r.noRem?money(r.noRem):'—'}</td>
           <td class="num" style="color:${r.descTot?'var(--red)':'var(--text3)'};">${r.descTot?'− '+money(r.descTot):'—'}</td>
           <td class="num" style="font-weight:800;">${money(r.neto)}</td>
@@ -456,8 +565,8 @@ function vLiquidacion(el){
 }
 function csvPlanilla(mes){
   const T = calcMes(mes);
-  let csv = "Periodo,Legajo,Nombre,CUIT,CategoriaMonotributo,SueldoBasico,DiasInjustificados,BasicoPorDias,Adicional,Antiguedad,Presentismo,HorasExtra,Bonificacion,OtrosHaberes,ACtaFutAumentos,Redondeo,Importe,IncrementoNoRem,Anticipos,OtrosDescuentos,TotalNeto,CuotaMonotributo,Factura\n";
-  T.rows.forEach(r=>{ csv += [mes,csvEsc(r.m.legajo),csvEsc(r.m.nombre),csvEsc(r.m.cuil||''),csvEsc(r.m.monoCat||''),r.B,r.inj,r.basicoDias,r.adicional,r.antig,r.pres,r.he50+r.he100,r.bonif,r.otrosH,r.ctaAum,r.redondeo,r.haberes,r.noRem,r.adelanto,r.otrosD,r.neto,r.cuotaMono,csvEsc(r.factura)].join(",")+"\n"; });
+  let csv = "Periodo,Legajo,Nombre,CUIT,Categoria,CategoriaMonotributo,SueldoBasico,DiasInjustificados,BasicoPorDias,Adicional,Antiguedad,Presentismo,HorasExtra,Bonificacion,OtrosHaberes,ACtaFutAumentos,Redondeo,Importe,IncrementoNoRem,Anticipos,OtrosDescuentos,TotalNeto,CuotaMonotributo,Factura\n";
+  T.rows.forEach(r=>{ csv += [mes,csvEsc(r.m.legajo),csvEsc(r.m.nombre),csvEsc(r.m.cuil||''),csvEsc(r.m.categoria||''),csvEsc(r.m.monoCat||''),r.B,r.inj,r.basicoDias,r.adicional,r.antig,r.pres,r.he50+r.he100,r.bonif,r.otrosH,r.ctaAum,r.redondeo,r.haberes,r.noRem,r.adelanto,r.otrosD,r.neto,r.cuotaMono,csvEsc(r.factura)].join(",")+"\n"; });
   return csv;
 }
 function openAjustes(id){
@@ -509,7 +618,7 @@ const RECIBO_CSS = `.paper{background:#fff;color:#111;padding:14px;font-family:A
 .paper .dup{text-align:center;font-size:12px;letter-spacing:.25em;margin-top:6px;color:#333}`;
 const num2 = n => (n<0?'-':'')+Math.abs(n).toLocaleString('es-AR',{minimumFractionDigits:2, maximumFractionDigits:2});
 function lineasRecibo(r){
-  const p = P(), L = [];
+  const p = { ...P(), ...(r.pp||{}) }, L = [];
   const add = (cod, desc, imp, otros, dsc) => { if(imp || otros || dsc) L.push({cod, desc, imp:imp||0, otros:otros||0, dsc:dsc||0}); };
   add('001','SUELDO BASICO X DIAS'+(r.inj?' ('+Math.max(0,p.diasMes-r.inj)+' días)':''), r.basicoDias);
   add('003','PRESENTISMO ('+fmtPct(p.presentismoPct)+'%)', r.pres);
@@ -527,7 +636,7 @@ function lineasRecibo(r){
   return L;
 }
 function reciboInner(r, mes, copia){
-  const p = P(), L = lineasRecibo(r), m = r.m;
+  const p = { ...P(), ...(r.pp||{}) }, L = lineasRecibo(r), m = r.m;
   const tI = L.reduce((a,l)=>a+l.imp,0), tO = L.reduce((a,l)=>a+l.otros,0), tD = L.reduce((a,l)=>a+l.dsc,0);
   const fecha = (mesDoc(mes).fecha || new Date().toISOString().slice(0,10)).split('-').reverse().join('/');
   const ing = m.ingreso ? m.ingreso.split('-').reverse().join('/') : '';
@@ -542,7 +651,7 @@ function reciboInner(r, mes, copia){
       <tr><td colspan="3" style="width:68%;"><div class="big">${esc(p.empresa)}</div><div>${esc(p.rubro||'')}</div><div>${esc(p.domicilio)}</div></td>
           <td style="vertical-align:bottom;"><span class="lab">Nº DE C.U.I.T.:</span>${esc(p.cuit||'')}</td></tr>
       <tr><td colspan="2"><span class="lab">Apellido y Nombre</span>${esc(m.nombre)}</td><td><span class="lab">CUIL</span>${esc(m.cuil||'')}</td><td><span class="lab">Legajo</span>${esc((m.legajo||'').replace(/^\D+/,''))} &nbsp; <span class="lab" style="display:inline;margin-left:10px;">Obra Social</span> ${esc(m.obraSocial||'')}</td></tr>
-      <tr><td colspan="2"><span class="lab">Categoría</span>${esc(m.rol||'')}</td><td><span class="lab">Cal. Profesional / Fecha Ingreso</span>${esc(m.calProf||'0')} &nbsp; ${ing}</td><td><span class="lab">Rem. Asignada</span><span class="r" style="display:block;">${num2(r.B)}</span></td></tr>
+      <tr><td colspan="2"><span class="lab">Categoría</span>${esc(m.categoria||m.rol||'')}</td><td><span class="lab">Cal. Profesional / Fecha Ingreso</span>${esc(m.calProf||m.rol||'0')} &nbsp; ${ing}</td><td><span class="lab">Rem. Asignada</span><span class="r" style="display:block;">${num2(r.B)}</span></td></tr>
       <tr><td colspan="2"><span class="lab">Período de pago</span><b>${per}</b></td><td><span class="lab">Banco</span>${esc(m.banco||'')}</td><td><span class="lab">Fecha</span>${fecha}</td></tr>
     </table>
     <table>
@@ -565,29 +674,74 @@ function paginaRecibo(r, mes){ return reciboInner(r, mes, 'ORIGINAL') + reciboIn
 function docRecibos(inner, titulo){
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo)}</title><style>body{margin:0;padding:16px;background:#fff}${RECIBO_CSS} .paper{page-break-inside:avoid;margin-bottom:22px}</style></head><body>${inner}</body></html>`;
 }
+// Recibos en PDF: una hoja A4 por socio, con el original arriba y el duplicado abajo
+let libPDF = null;
+function cargarScript(src){
+  return new Promise((ok, mal)=>{ const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ()=>mal(new Error('No se pudo cargar '+src)); document.head.appendChild(s); });
+}
+function cargarLibPDF(){
+  if(!libPDF) libPDF = Promise.all([
+    window.jspdf ? null : cargarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),
+    window.html2canvas ? null : cargarScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
+  ]).catch(e=>{ libPDF = null; throw e; });
+  return libPDF;
+}
+async function pdfRecibos(lista, mes){
+  await cargarLibPDF();
+  const pdf = new window.jspdf.jsPDF({ unit:'mm', format:'a4', orientation:'portrait', compress:true });
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:-12000px;top:0;width:900px;background:#fff;';
+  document.body.appendChild(box);
+  try{
+    for(let i = 0; i < lista.length; i++){
+      if(i) pdf.addPage();
+      const imgs = [];
+      for(const copia of ['ORIGINAL','DUPLICADO']){
+        box.innerHTML = reciboInner(lista[i], mes, copia);
+        const c = await window.html2canvas(box.firstElementChild, { scale:2, backgroundColor:'#ffffff', logging:false });
+        imgs.push(c);
+      }
+      const maxH = (297 - 20 - 8) / 2;
+      let y = 10;
+      imgs.forEach((c, k)=>{
+        let w = 190, h = c.height * w / c.width;
+        if(h > maxH){ h = maxH; w = c.width * h / c.height; }
+        pdf.addImage(c.toDataURL('image/png'), 'PNG', (210 - w) / 2, y, w, h, undefined, 'FAST');
+        y += h + 8;
+        if(k === 0){ pdf.setLineDashPattern([1.5, 1.5], 0); pdf.setDrawColor(160); pdf.line(10, y - 4, 200, y - 4); pdf.setLineDashPattern([], 0); }
+      });
+    }
+  } finally { box.remove(); }
+  return pdf.output('blob');
+}
+async function bajarPDF(btn, lista, nombre){
+  const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Generando PDF…';
+  try{ const blob = await pdfRecibos(lista, liqMes); await descargar(nombre, blob); }
+  catch(e){ toast('No se pudo generar el PDF'); }
+  finally{ btn.disabled = false; btn.textContent = txt; }
+}
 function vRecibos(el){
-  const socios = activos(liqMes);
+  const socios = sociosDe(liqMes);
   if(!socios.length){ el.innerHTML = '<div class="card" style="padding:26px;text-align:center;color:var(--text3);">Cargando legajos…</div>'; return; }
   if(!reciboSocio || !socios.some(x=>x.id===reciboSocio)) reciboSocio = socios[0].id;
   const idx = socios.findIndex(x=>x.id===reciboSocio);
   const m = socios[idx], r = calcSocio(m, liqMes);
   el.innerHTML = `
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px;">
-      <div style="min-width:240px;flex:1;max-width:360px;"><label class="label" for="recSel">Socio</label><select class="input" id="recSel">${socios.map(x=>`<option value="${esc(x.id)}" ${x.id===reciboSocio?'selected':''}>${esc(x.legajo)} · ${esc(x.nombre)}</option>`).join('')}</select></div>
+    <div class="rec-bar">
+      <div class="rec-sel"><label class="label" for="recSel">Socio</label><select class="input" id="recSel">${socios.map(x=>`<option value="${esc(x.id)}" ${x.id===reciboSocio?'selected':''}>${esc(x.legajo)} · ${esc(x.nombre)}</option>`).join('')}</select></div>
       <button class="btn-ghost" id="recPrev" ${idx===0?'disabled':''}>← Anterior</button>
       <button class="btn-ghost" id="recNext" ${idx===socios.length-1?'disabled':''}>Siguiente →</button>
-      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-ghost" id="recDl">Descargar este recibo</button>
-        <button class="btn-ghost" id="recDlAll">Descargar todos los recibos</button>
-      </div>
+      <span class="rec-sp"></span>
+      <button class="btn-ghost" id="recDl">Descargar recibo</button>
+      <button class="btn-ghost" id="recDlAll">Descargar todos</button>
     </div>
     <div style="overflow-x:auto;">${reciboInner(r, liqMes)}</div>
-    <div style="font-size:11px;color:var(--text3);margin-top:10px;">Los archivos descargados son páginas HTML: se abren en el navegador y se imprimen desde ahí (original y duplicado de cada recibo).</div>`;
+    <div style="font-size:11px;color:var(--text3);margin-top:10px;">Los recibos se descargan en PDF: una hoja A4 por socio, con el original y el duplicado.</div>`;
   document.getElementById('recSel').addEventListener('change', e=>{ reciboSocio = e.target.value; renderLiq(); });
   document.getElementById('recPrev').addEventListener('click', ()=>{ reciboSocio = socios[idx-1].id; renderLiq(); });
   document.getElementById('recNext').addEventListener('click', ()=>{ reciboSocio = socios[idx+1].id; renderLiq(); });
-  document.getElementById('recDl').addEventListener('click', ()=>descargar("Recibo_"+(m.legajo||m.id)+"_"+liqMes+".html", docRecibos(paginaRecibo(r, liqMes), "Recibo "+m.nombre+" "+liqMes)));
-  document.getElementById('recDlAll').addEventListener('click', ()=>{ descargar("Recibos_"+liqMes+".html", docRecibos(socios.map(x=>paginaRecibo(calcSocio(x, liqMes), liqMes)).join(''), "Recibos "+liqMes)); });
+  document.getElementById('recDl').addEventListener('click', e=>bajarPDF(e.currentTarget, [r], "Recibo_"+(m.legajo||m.id)+"_"+liqMes+".pdf"));
+  document.getElementById('recDlAll').addEventListener('click', e=>bajarPDF(e.currentTarget, socios.map(x=>calcSocio(x, liqMes)), "Recibos_"+liqMes+".pdf"));
 }
 
 /* 4) Legajos */
@@ -595,15 +749,15 @@ function vLegajos(el){
   const p = P();
   el.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-      <div style="font-size:12.5px;color:var(--text3);max-width:640px;line-height:1.5;">Ficha de cada socio que se liquida. Completá el CUIT, la fecha de ingreso, la categoría de monotributo y los importes fijos de cada uno (adicional, a cuenta de futuros aumentos, incremento no remunerativo); la antigüedad de cada recibo se calcula desde la fecha de ingreso (si no está cargada, usa los años indicados).</div>
+      <div style="font-size:12.5px;color:var(--text3);max-width:640px;line-height:1.5;">Ficha de cada socio que se liquida. Completá el CUIT, la fecha de ingreso, la categoría, la categoría de monotributo y los importes fijos de cada uno (adicional, a cuenta de futuros aumentos, incremento no remunerativo); la antigüedad de cada recibo se calcula desde la fecha de ingreso (si no está cargada, usa los años indicados).</div>
       <button class="btn-primary" id="addLegBtn">+ Nuevo legajo</button>
     </div>
     <div class="card tbl-wrap">
-      <table><thead><tr><th>Legajo</th><th>Apellido y nombre</th><th>CUIT / CUIL</th><th>Ingreso</th><th class="num">Antig.</th><th>Puesto</th><th>Sector</th><th>Monotributo</th><th class="num">Sueldo básico</th><th class="num">Adicional</th><th></th></tr></thead>
+      <table><thead><tr><th>Legajo</th><th>Apellido y nombre</th><th>CUIT / CUIL</th><th>Ingreso</th><th class="num">Antig.</th><th>Categoría</th><th>Puesto</th><th>Sector</th><th>Monotributo</th><th class="num">Sueldo básico</th><th class="num">Adicional</th><th></th></tr></thead>
       <tbody>${state.nomina.map(m=>`<tr><td style="color:var(--text3);font-family:monospace;white-space:nowrap;">${esc(m.legajo)}</td><td style="font-weight:600;${m.bajaDesde?'color:var(--text3);':''}">${esc(m.nombre)}${m.bajaDesde?`<div><span class="pill badge-warn" style="font-weight:600;">De baja desde ${esc(mesLabel(m.bajaDesde))}</span></div>`:''}</td>
         <td style="font-family:monospace;font-size:12px;white-space:nowrap;color:${m.cuil?'var(--text)':'var(--text3)'};">${esc(m.cuil||'Sin cargar')}</td>
         <td style="white-space:nowrap;">${m.ingreso?esc(m.ingreso.split('-').reverse().join('/')):'<span style="color:var(--text3)">Sin cargar</span>'}</td>
-        <td class="num">${aniosAnt(m, liqMes)} años</td><td style="color:var(--text2);">${esc(m.rol)}</td><td style="color:var(--text2);">${esc(m.sector||'—')}</td>
+        <td class="num">${aniosAnt(m, liqMes)} años</td><td style="white-space:nowrap;">${esc(m.categoria||'—')}</td><td style="color:var(--text2);">${esc(m.rol)}</td><td style="color:var(--text2);">${esc(m.sector||'—')}</td>
         <td style="white-space:nowrap;">${m.monoCat?'Cat. '+esc(m.monoCat)+(+((p.cuotas||{})[m.monoCat])?' · '+money(p.cuotas[m.monoCat]):''):'<span style="color:var(--text3)">Sin cargar</span>'}</td>
         <td class="num">${money(m.sueldoBasico||0)}</td><td class="num">${m.adicional?money(m.adicional):'—'}</td><td style="white-space:nowrap;"><button class="btn-ghost" data-leg="${esc(m.id)}" style="padding:5px 10px;font-size:12px;">Ficha</button> ${m.bajaDesde?`<button class="btn-ghost" data-react="${esc(m.id)}" style="padding:5px 10px;font-size:12px;">Reactivar</button>`:`<button class="btn-ghost" data-del="${esc(m.id)}" style="padding:5px 10px;font-size:12px;color:var(--red);border-color:#5c2830;">Borrar</button>`}</td></tr>`).join('') || '<tr><td colspan="11" style="text-align:center;color:var(--text3);padding:26px;">Cargando legajos…</td></tr>'}</tbody></table>
     </div>`;
@@ -665,14 +819,15 @@ async function reactivarLegajo(id){
   try{ await db.collection("nomina").doc(id).set(data); toast(m.nombre+" volvió a la liquidación"); }catch(e){ toast("No se pudo guardar"); }
 }
 function openLegajo(id){
-  const cur = id ? state.nomina.find(x=>x.id===id) : { legajo:"PF-0"+String(state.nomina.length+2).padStart(2,'0'), nombre:"", cuil:"", ingreso:"", rol:"", sector:"", monoCat:"", sueldoBasico:0, antiguedad:0 };
+  const cur = id ? state.nomina.find(x=>x.id===id) : { legajo:"PF-0"+String(state.nomina.length+2).padStart(2,'0'), nombre:"", cuil:"", ingreso:"", rol:"", categoria:"", sector:"", monoCat:"", sueldoBasico:0, antiguedad:0 };
   const f = (key, label, type, extra) => `<div ${extra||''}><label class="label" for="g_${key}">${label}</label><input class="input" id="g_${key}" type="${type||'text'}" value="${esc(cur[key]==null?'':cur[key])}"></div>`;
   document.getElementById('modalRoot').innerHTML = `
     <div class="modal-bg" id="legBg"><div class="card" style="width:560px;max-width:100%;max-height:92vh;overflow-y:auto;padding:22px;">
       <div style="font-weight:700;font-size:15px;margin-bottom:14px;">${id?'Ficha de '+esc(cur.nombre):'Nuevo legajo'}</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
         ${f('legajo','Legajo')}${f('nombre','Apellido y nombre')}${f('cuil','CUIT / CUIL')}${f('ingreso','Fecha de ingreso','date')}
-        ${f('rol','Categoría (como figura en el recibo)','text','style="grid-column:1/-1;"')}${f('sector','Sector')}${f('calProf','Cal. profesional')}${f('obraSocial','Obra social')}${f('banco','Banco')}
+        ${f('rol','Puesto (va como cal. profesional en el recibo)','text','style="grid-column:1/-1;"')}
+        <div style="grid-column:1/-1;"><label class="label" for="g_categoria">Categoría (CCT 797/22 · industria plástica)</label><select class="input" id="g_categoria"><option value="">Sin cargar</option>${cur.categoria && !CATS_LAB.includes(cur.categoria) ? `<option value="${esc(cur.categoria)}" selected>${esc(cur.categoria)}</option>` : ''}${Object.entries(CATS_CCT).map(([g,cs])=>`<optgroup label="${esc(g)}">${cs.map(c=>`<option value="${esc(c)}" ${cur.categoria===c?'selected':''}>${esc(c)}</option>`).join('')}</optgroup>`).join('')}</select></div>${f('sector','Sector')}${f('calProf','Cal. profesional')}${f('obraSocial','Obra social')}${f('banco','Banco')}
         <div><label class="label" for="g_monoCat">Categoría de monotributo</label><select class="input" id="g_monoCat"><option value="">Sin cargar</option>${CATS_MONO.map(c=>`<option value="${c}" ${cur.monoCat===c?'selected':''}>Categoría ${c}</option>`).join('')}</select></div>
         ${f('sueldoBasico','Sueldo básico mensual ($)','number')}${f('adicional','Adicional mensual ($)','number')}${f('ctaAumentos','Importe a cta. de futuros aumentos ($)','number')}${f('incrementoNoRem','Incremento no remunerativo ($)','number')}${f('antiguedad','Antigüedad (años, si no hay fecha de ingreso)','number')}
       </div>
@@ -686,7 +841,7 @@ function openLegajo(id){
     if(!g('nombre')){ toast("Falta el nombre"); return; }
     if(!db){ toast("Sin conexión a la base"); close(); return; }
     const base = id ? { ...cur } : {}; delete base.id;
-    const data = { ...base, legajo:g('legajo'), nombre:g('nombre'), cuil:g('cuil'), ingreso:g('ingreso'), rol:g('rol'), sector:g('sector'), monoCat:g('monoCat'), calProf:g('calProf'), obraSocial:g('obraSocial'), banco:g('banco'),
+    const data = { ...base, legajo:g('legajo'), nombre:g('nombre'), cuil:g('cuil'), ingreso:g('ingreso'), rol:g('rol'), categoria:g('categoria'), sector:g('sector'), monoCat:g('monoCat'), calProf:g('calProf'), obraSocial:g('obraSocial'), banco:g('banco'),
       sueldoBasico:+g('sueldoBasico')||0, adicional:+g('adicional')||0, ctaAumentos:+g('ctaAumentos')||0, incrementoNoRem:+g('incrementoNoRem')||0, antiguedad:+g('antiguedad')||0 };
     try{ await db.collection("nomina").doc(id || "s_"+Date.now()).set(data); toast("Legajo guardado"); }catch(e){ toast("No se pudo guardar"); }
     close();
@@ -698,9 +853,6 @@ function vParametros(el){
   const p = P();
   const num = (k, label, step) => `<div><label class="label" for="p_${k}">${label}</label><input class="input" id="p_${k}" type="number" step="${step||'any'}" min="0" value="${p[k]}"></div>`;
   el.innerHTML = `
-    <div class="card" style="padding:14px 18px;margin-bottom:16px;background:var(--purple-bg);border-color:#3a3070;">
-      <div style="font-size:12.5px;color:var(--text);line-height:1.55;">Los socios <b>cobran como monotributistas</b>: el panel no calcula jubilación, obra social ni contribuciones patronales. La antigüedad se calcula como en el recibo de la cooperativa (1% por año sobre básico + adicional); el presentismo arranca en 0% y solo se activa si el Consejo Directivo lo define. Todo se recalcula al guardar.</div>
-    </div>
     <div class="card" style="padding:18px;margin-bottom:16px;">
       <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Datos de la cooperativa (encabezado del recibo)</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
@@ -713,16 +865,16 @@ function vParametros(el){
     <div class="card" style="padding:18px;margin-bottom:16px;">
       <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Adicionales y reglas de cálculo</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
-        ${num('antigPct','Antigüedad (% por año)')}${num('presentismoPct','Presentismo %')}
+        ${num('antigPct','Antigüedad (% por año)')}${num('presentismoPct','Presentismo %')}<div><label class="label" for="p_presentismoDesde">Presentismo desde el período</label><input class="input" id="p_presentismoDesde" type="month" value="${esc(p.presentismoDesde||'')}"></div>
         ${num('divisorHora','Divisor para valor hora')}${num('recargo50','Recargo hora extra 50 (%)')}${num('recargo100','Recargo hora extra 100 (%)')}${num('diasMes','Días para el descuento diario')}
       </div>
-      <label class="chk" style="margin-top:14px;"><input type="checkbox" id="p_presentismoPierde" ${p.presentismoPierde?'checked':''}> El presentismo se pierde con ausencias injustificadas</label>
+      <div style="margin-top:14px;max-width:420px;"><label class="label" for="p_presentismoPierdeCon">El presentismo se pierde con</label><select class="input" id="p_presentismoPierdeCon">${[['injustificadas','Solo ausencias injustificadas (las justificadas no lo afectan)'],['todas','Cualquier ausencia (justificada o injustificada)'],['nunca','No se pierde']].map(([v,t])=>`<option value="${v}" ${p.presentismoPierdeCon===v?'selected':''}>${t}</option>`).join('')}</select></div>
     </div>
     <div class="card" style="padding:18px;margin-bottom:16px;">
       <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Cuota de monotributo</div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.5;">Cargá el importe mensual de cada categoría según la escala vigente de ARCA (se actualiza dos veces por año). No lo precargué para no dejar valores viejos. Sirve para el recibo y para el costo si la cooperativa se hace cargo.</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.5;">Importes precargados con la escala de ARCA vigente desde el 1/08/2026 (cuota total para locaciones y servicios: impuesto integrado, jubilación y obra social). ARCA la actualiza en febrero y agosto: cuando cambie, reemplazá los importes y tocá Guardar parámetros. Sirve para el recibo y para el costo si la cooperativa se hace cargo.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">
-        ${CATS_MONO.map(c=>`<div><label class="label" for="p_mono_${c}">Categoría ${c} ($)</label><input class="input" id="p_mono_${c}" type="number" min="0" value="${(p.cuotas||{})[c]||''}" placeholder="0"></div>`).join('')}
+        ${CATS_MONO.map(c=>`<div><label class="label" for="p_mono_${c}">Categoría ${c} ($)</label><input class="input" id="p_mono_${c}" type="number" min="0" step="0.01" value="${(p.cuotas||{})[c]||''}" placeholder="0"></div>`).join('')}
       </div>
       <label class="chk" style="margin-top:14px;"><input type="checkbox" id="p_coopPagaMono" ${p.coopPagaMono?'checked':''}> La cooperativa se hace cargo de la cuota de monotributo (suma al costo)</label>
       <div style="display:flex;justify-content:flex-end;margin-top:14px;"><button class="btn-primary" id="parSave">Guardar parámetros</button></div>
@@ -731,7 +883,7 @@ function vParametros(el){
       <div style="font-weight:700;font-size:14px;margin-bottom:10px;">Conceptos del recibo</div>
       <div class="tbl-wrap"><table><thead><tr><th>Cód.</th><th>Concepto</th><th>Tipo</th><th>Cómo se calcula</th></tr></thead><tbody>
         <tr><td>001</td><td>Sueldo básico x días</td><td>Importe</td><td style="color:var(--text2);">Básico del legajo, menos el día por cada ausencia injustificada (básico ÷ ${p.diasMes})</td></tr>
-        <tr><td>003</td><td>Presentismo</td><td>Importe</td><td style="color:var(--text2);">${fmtPct(p.presentismoPct)}% de (básico + adicional + antigüedad)${p.presentismoPierde?'; se pierde con ausencias injustificadas':''}</td></tr>
+        <tr><td>003</td><td>Presentismo</td><td>Importe</td><td style="color:var(--text2);">${fmtPct(p.presentismoPct)}% de (básico + adicional + antigüedad)${p.presentismoDesde?', desde '+mesLabel(p.presentismoDesde):''}${p.presentismoPierdeCon==='todas'?'; se pierde con cualquier ausencia, justificada o injustificada':p.presentismoPierdeCon==='injustificadas'?'; se pierde con ausencias injustificadas. Las justificadas (enfermedad con certificado, vacaciones, licencias por casamiento, nacimiento, fallecimiento o examen) no lo afectan':''}</td></tr>
         <tr><td>010 / 011</td><td>Horas extra 50% y 100%</td><td>Importe</td><td style="color:var(--text2);">Horas × ((básico + adicional + antigüedad) ÷ ${p.divisorHora}) × ${1+p.recargo50/100} o × ${1+p.recargo100/100}</td></tr>
         <tr><td>020 / 021</td><td>Bonificación y otros haberes</td><td>Importe</td><td style="color:var(--text2);">Importe cargado en Novedades o Ajustes</td></tr>
         <tr><td>045</td><td>Adicional</td><td>Importe</td><td style="color:var(--text2);">Importe fijo mensual del legajo</td></tr>
@@ -749,8 +901,8 @@ function vParametros(el){
     const v = k => +document.getElementById('p_'+k).value || 0;
     const cuotas = {}; CATS_MONO.forEach(c=>{ cuotas[c] = +document.getElementById('p_mono_'+c).value || 0; });
     const data = { empresa:document.getElementById('p_empresa').value.trim()||DEF_PARAMS.empresa, rubro:document.getElementById('p_rubro').value.trim(), cuit:document.getElementById('p_cuit').value.trim(), domicilio:document.getElementById('p_domicilio').value.trim(),
-      antigPct:v('antigPct'), presentismoPct:v('presentismoPct'), divisorHora:v('divisorHora')||200, recargo50:v('recargo50'), recargo100:v('recargo100'), diasMes:v('diasMes')||30,
-      presentismoPierde:document.getElementById('p_presentismoPierde').checked, coopPagaMono:document.getElementById('p_coopPagaMono').checked, cuotas };
+      antigPct:v('antigPct'), presentismoPct:v('presentismoPct'), presentismoDesde:document.getElementById('p_presentismoDesde').value||DEF_PARAMS.presentismoDesde, divisorHora:v('divisorHora')||200, recargo50:v('recargo50'), recargo100:v('recargo100'), diasMes:v('diasMes')||30,
+      presentismoPierdeCon:document.getElementById('p_presentismoPierdeCon').value, presentismoPierde:document.getElementById('p_presentismoPierdeCon').value!=='nunca', coopPagaMono:document.getElementById('p_coopPagaMono').checked, cuotas };
     try{ await db.doc("liquidacion/parametros").set(data); toast("Parámetros guardados"); }catch(e){ toast("No se pudo guardar"); }
   });
 }
@@ -760,9 +912,11 @@ function vResumen(el){
   const T = calcMes(liqMes), p = P();
   const meses = [11,10,9,8,7,6,5,4,3,2,1,0].map(k=>mesAnterior(liqMes,k));
   const hist = meses.map(mm=>({ mes:mm, ...calcMes(mm), cerrado:mesCerrado(mm) }));
+  const prevNeto = hist[10] ? hist[10].neto : 0;
+  const varTxt = prevNeto ? ' · ' + (T.neto>=prevNeto?'+':'') + ((T.neto-prevNeto)/prevNeto*100).toFixed(1).replace('.',',') + '% vs mes anterior' : '';
   el.innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px;">
-      ${kpiCard("Total a pagar", money(T.neto), mesLabel(liqMes), true)}
+      ${kpiCard("Total a pagar", money(T.neto), mesLabel(liqMes) + varTxt, true)}
       ${kpiCard("Descuentos del mes", money(T.desc), "Anticipos de sueldos y otros", true)}
       ${kpiCard("Otros (no remunerativo)", money(T.noRem), "Incremento no remunerativo", true)}
       ${kpiCard("Cuotas de monotributo", money(T.cuotas), p.coopPagaMono?"A cargo de la cooperativa":"A cargo de cada socio (referencia)", true)}
@@ -770,7 +924,7 @@ function vResumen(el){
     </div>
     <div class="card" style="padding:18px;margin-bottom:16px;">
       <div style="font-weight:700;font-size:14px;margin-bottom:2px;">Pagos mes a mes</div>
-      <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">Total neto y descuentos (últimos 6 meses)</div>
+      <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">Total neto y descuentos (últimos 12 meses)</div>
       <div style="height:240px;"><canvas id="resCanvas"></canvas></div>
     </div>
     <div class="card" style="padding:18px;">
@@ -782,7 +936,7 @@ function vResumen(el){
       <tbody>${hist.slice().reverse().map(h=>`<tr style="${h.mes===liqMes?'background:#181e33;':''}"><td style="font-weight:600;text-transform:capitalize;white-space:nowrap;">${mesLabel(h.mes)}</td><td style="text-align:center;">${h.just} / ${h.inj}</td>
         <td class="num">${money(h.rem)}</td><td class="num">${money(h.noRem)}</td><td class="num">${money(h.desc)}</td><td class="num" style="font-weight:700;">${money(h.neto)}</td><td class="num">${money(h.costo)}</td><td style="text-align:center;">${h.facturas} / ${h.n}</td>
         <td><span class="pill ${h.cerrado?'badge-ok':'badge-warn'}">${h.cerrado?'Liquidado':'Abierto'}</span></td></tr>`).join('')}</tbody></table></div>
-      <div style="font-size:11px;color:var(--text3);margin-top:10px;line-height:1.5;">Los meses sin novedades cargadas se calculan con los importes fijos del legajo. No incluye los honorarios del contador externo.</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:10px;line-height:1.5;">No incluye los honorarios del contador externo.</div>
     </div>`;
   document.getElementById('csvPlan2').addEventListener('click', ()=>descargar("Liquidacion_"+liqMes+".csv", csvPlanilla(liqMes)));
   document.getElementById('csvLibro').addEventListener('click', ()=>{
@@ -791,8 +945,8 @@ function vResumen(el){
     descargar("Resumen_pagos_"+liqMes+".csv", csv);
   });
   if(resChart){ resChart.destroy(); resChart = null; }
-  const last6 = hist.slice(6);
-  resChart = new Chart(document.getElementById('resCanvas'), { type:'bar', data:{ labels:last6.map(h=>MESES_ABR[+h.mes.split('-')[1]-1]),
+  const last6 = hist;
+  resChart = new Chart(document.getElementById('resCanvas'), { type:'bar', data:{ labels:last6.map(h=>MESES_ABR[+h.mes.split('-')[1]-1]+' '+h.mes.slice(2,4)),
     datasets:[ { label:"Total a pagar", data:last6.map(h=>h.neto), backgroundColor:"#8b7ff5" }, { label:"Descuentos", data:last6.map(h=>h.desc), backgroundColor:"#f87171" } ] },
     options:{ maintainAspectRatio:false, plugins:{legend:{labels:{color:"#9aa1c4", font:{size:11}}}}, scales:{ x:{stacked:true,ticks:{color:"#6b7299"},grid:{color:"#1e2440"}}, y:{stacked:true,ticks:{color:"#6b7299"},grid:{color:"#1e2440"}} } } });
 }
@@ -807,166 +961,11 @@ function renderLiq(){
   ({ novedades:vNovedades, liquidacion:vLiquidacion, recibos:vRecibos, legajos:vLegajos, parametros:vParametros, resumen:vResumen })[liqView](main);
 }
 
-/* ---------- Usuario y pestañas ---------- */
-function applyUser(){
-  const u = USERS[currentUser];
-  document.getElementById('userName').textContent = u.name;
-  document.getElementById('userRole').textContent = u.role;
-  document.getElementById('userAvatar').textContent = u.initials;
-  document.getElementById('switchUserBtn').textContent = currentUser==='contador' ? 'Ingresar como Presidente' : 'Ingresar como Contador';
-  const soloContador = currentUser==='contador';
-  document.getElementById('tab-pet').hidden = soloContador;
-  document.getElementById('tabsRow').hidden = soloContador;
-  document.getElementById('subtitle').textContent = soloContador
-    ? 'Cooperativa de Trabajo PET FILM · Liquidación de sueldos'
-    : 'Cooperativa de Trabajo PET FILM · Para Presidencia y Contaduría';
-  if(soloContador) currentTab = 'liq';
-  showTab();
-}
-function showTab(){
-  document.getElementById('sec-liq').hidden = currentTab!=='liq';
-  document.getElementById('sec-pet').hidden = currentTab!=='pet';
-  document.getElementById('tab-liq').classList.toggle('active', currentTab==='liq');
-  document.getElementById('tab-pet').classList.toggle('active', currentTab==='pet');
-  render();
-}
+function render(){ renderLiq(); }
 
-/* ---------- Petróleo y costos ---------- */
-function render(){
-  renderLiq();
-  if(currentTab!=='pet') return;
-  const hist = state.petroleo;
-  const last = hist[hist.length-1];
-  const prev = hist[hist.length-2];
-  const first = hist[0];
-  const precio = last ? last.precio : 0;
-  const varMensual = (last && prev) ? ((last.precio-prev.precio)/prev.precio*100) : 0;
-  const varAnual = (last && first && first!==last) ? ((last.precio-first.precio)/first.precio*100) : 0;
-
-  document.getElementById('kpiRow').innerHTML =
-    kpiCard("Precio del petróleo (Brent)", "US$ "+precio.toFixed(2), last ? last.mes+" "+last.anio : "Sin datos", true) +
-    kpiCard("Variación mensual", (varMensual>=0?"+":"")+varMensual.toFixed(1)+"%", "vs mes anterior", varMensual<=0) +
-    kpiCard("Variación en el año", (varAnual>=0?"+":"")+varAnual.toFixed(1)+"%", first?("vs "+first.mes+" "+first.anio):"—", varAnual<=0);
-
-  const ctx = document.getElementById('petroleoCanvas');
-  if(petroleoChart) petroleoChart.destroy();
-  petroleoChart = new Chart(ctx, { type:'line', data:{
-    labels: hist.map(h=>h.mes),
-    datasets:[{ label:"US$ / barril (Brent)", data: hist.map(h=>h.precio), borderColor:"#8b7ff5", backgroundColor:"rgba(139,127,245,.1)", fill:true, tension:.3 }]
-  }, options:{ maintainAspectRatio:false, plugins:{legend:{labels:{color:"#9aa1c4", font:{size:11}}}}, scales:{ x:{ticks:{color:"#6b7299"},grid:{color:"#1e2440"}}, y:{ticks:{color:"#6b7299"},grid:{color:"#1e2440"}} } } });
-
-  const box = document.getElementById('recBox');
-  const fechaEl = document.getElementById('recFecha');
-  if(state.recomendacion){
-    box.textContent = state.recomendacion.texto;
-    fechaEl.textContent = "Generado el " + state.recomendacion.fecha;
-  } else {
-    box.innerHTML = '<span style="color:var(--text3)">Todavía no se generaron recomendaciones. Usá el botón de arriba.</span>';
-    fechaEl.textContent = "";
-  }
-  const btn = document.getElementById('genRecBtn');
-  btn.textContent = state.recomendacion ? "Regenerar recomendaciones" : "Generar recomendaciones";
-  const iaCard = btn.closest('.card');
-  if(modoLocal){ btn.hidden = true; if(iaCard) iaCard.hidden = !state.recomendacion; }
-  else if(!sampleFn){ btn.disabled = true; btn.title = "La generación con IA no está disponible en esta vista"; }
-}
-
-function openPetroleoModal(){
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-bg" id="petModalBg">
-      <div class="card" style="width:380px;max-width:100%;padding:22px;">
-        <div style="font-weight:700;font-size:15px;margin-bottom:14px;">Cargar precio del petróleo</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div><label class="label" for="p_mes">Mes</label><select class="input" id="p_mes">${MESES_ABR.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
-          <div><label class="label" for="p_anio">Año</label><input class="input" type="number" id="p_anio" value="${new Date().getFullYear()}"></div>
-          <div><label class="label" for="p_precio">Precio (US$ / barril, Brent)</label><input class="input" type="number" step="0.01" id="p_precio" placeholder="Ej: 84.20"></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
-          <button class="btn-ghost" id="petCancel">Cancelar</button>
-          <button class="btn-primary" id="petSave">Guardar</button>
-        </div>
-      </div>
-    </div>`;
-  const close = ()=>document.getElementById('modalRoot').innerHTML='';
-  document.getElementById('petModalBg').addEventListener('click', e=>{ if(e.target.id==='petModalBg') close(); });
-  document.getElementById('petCancel').onclick = close;
-  document.getElementById('petSave').onclick = async ()=>{
-    const precio = +document.getElementById('p_precio').value;
-    if(!precio){ toast("Falta el precio"); return; }
-    if(!db){ toast("Sin conexión a la base"); close(); return; }
-    const mesNum = +document.getElementById('p_mes').value;
-    const mes = MESES_ABR[mesNum-1];
-    const anio = +document.getElementById('p_anio').value;
-    await db.collection("petroleo").doc(anio+"_"+String(mesNum).padStart(2,'0')).set({ mes, mesNum, anio, precio });
-    toast("Precio guardado"); close();
-  };
-}
-
-async function generarRecomendacion(){
-  if(!sampleFn || recGenerating) return;
-  recGenerating = true;
-  const btn = document.getElementById('genRecBtn');
-  const box = document.getElementById('recBox');
-  btn.disabled = true; btn.textContent = "Generando...";
-  box.innerHTML = '<span style="color:var(--text3)">Pensando...</span>';
-
-  const hist = state.petroleo;
-  const serie = hist.map(h=>`${h.mes} ${h.anio}: US$ ${h.precio}`).join(", ");
-  const last = hist[hist.length-1];
-  const first = hist[0];
-  const varAnual = (last && first && first!==last) ? ((last.precio-first.precio)/first.precio*100).toFixed(1) : "0";
-
-  const prompt = `Sos un asesor económico para el Presidente y el Contador de una PEQUEÑA cooperativa de trabajo industrial (PET FILM, Paraná, Entre Ríos, Argentina, 20 socios), que fabrica bolsas, láminas y envases de plástico a partir de resinas derivadas del petróleo (PET, PEAD, PP).
-No tiene área de finanzas propia; el Contador es un asesor externo part-time.
-
-Evolución reciente del precio del petróleo Brent (US$/barril): ${serie}.
-Variación acumulada en el período: ${varAnual}%.
-
-Con esta información, escribí entre 3 y 5 recomendaciones concretas y de bajo costo que el Presidente y el Contador puedan evaluar esta semana para proteger a la cooperativa de esta variación (por ejemplo sobre compra de materia prima, gestión de stock, actualización de precios de venta, o cobertura financiera simple). Evitá jerga financiera compleja o instrumentos que una cooperativa chica sin área de finanzas no podría implementar. Respondé en español rioplatense, en una lista breve, sin introducción ni cierre, cada recomendación en una línea empezando con "• ".`;
-
-  const ctl = new AbortController();
-  try{
-    const { text } = await sampleFn(prompt, {
-      signal: ctl.signal,
-      modelTier: "default",
-      cache: false,
-      onText: ({text}) => { box.textContent = text; },
-    });
-    const fecha = new Date().toLocaleDateString('es-AR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    if(db){
-      await db.doc("economia/recomendacion").set({ texto:text, fecha });
-    } else {
-      state.recomendacion = { texto:text, fecha }; render();
-    }
-  }catch(e){
-    const copy = {
-      not_granted: "No autorizaste el uso de IA en esta vista.",
-      sampling_disabled: "La generación con IA no está disponible para esta cuenta.",
-      rate_limited: "Hay demasiadas solicitudes en este momento — probá de nuevo en un rato.",
-      cancelled: "Generación cancelada.",
-      refused: "Claude no pudo generar una respuesta para este pedido.",
-      empty_completion: "No se generó texto — probá de nuevo.",
-    }[e.code] || "No se pudo generar la recomendación. Probá de nuevo.";
-    box.innerHTML = `<span style="color:#f87171">${copy}</span>`;
-    if(e.code === 'not_granted' || e.code === 'sampling_disabled'){ sampleFn = null; }
-  }
-  recGenerating = false;
-  btn.disabled = false;
-  btn.textContent = state.recomendacion ? "Regenerar recomendaciones" : "Generar recomendaciones";
-}
-
-document.getElementById('addPetroleoBtn').addEventListener('click', openPetroleoModal);
 document.getElementById('offlineBtn').addEventListener('click', descargarCopia);
-document.getElementById('genRecBtn').addEventListener('click', generarRecomendacion);
 document.querySelectorAll('#subnav .subtab').forEach(b=>b.addEventListener('click', ()=>{ liqView = b.dataset.view; renderLiq(); }));
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click', ()=>{ currentTab = b.dataset.tab; showTab(); }));
-document.getElementById('switchUserBtn').addEventListener('click', ()=>{
-  currentUser = currentUser==='contador' ? 'presidente' : 'contador';
-  try{ localStorage.setItem('pf_eco_user', currentUser); }catch(e){}
-  applyUser();
-});
 document.head.insertAdjacentHTML('beforeend', '<style>'+RECIBO_CSS+'</style>');
-applyUser();
 initDb();
 </script>
 </body>
