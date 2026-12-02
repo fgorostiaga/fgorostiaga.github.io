@@ -43,25 +43,40 @@
   .icon{ width:17px; height:17px; }
   .progress{ height:6px; background:#242a44; border-radius:99px; overflow:hidden; }
   .progress > div{ height:100%; border-radius:99px; }
+  .parte-mod{ font-size:11.5px; padding:4px 10px; border-radius:99px; border:1px solid var(--border); background:var(--panel); color:var(--text2); cursor:pointer; transition:.15s; }
+  .parte-mod:hover{ border-color:#3a4270; color:var(--text); }
+  .parte-mod.hecho{ background:#12301f; border-color:#1f5236; color:#6ee7a8; }
+  .parte-mod.bloq{ opacity:.45; cursor:not-allowed; }
+  .asis-op{ font-size:11.5px; padding:4px 9px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text3); cursor:pointer; white-space:nowrap; }
+  .asis-op:hover{ color:var(--text); border-color:#3a4270; }
+  .asis-op.sel{ font-weight:700; }
+  .parte-mod.bloq:hover{ border-color:var(--border); color:var(--text2); }
+  .asis-sel{ padding:6px 9px; font-size:12px; font-weight:600; width:100%; min-width:150px; }
+  .asis-turno{ display:flex; flex-direction:column; gap:5px; min-width:160px; }
+  .hidden{ display:none !important; }
   .toast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px); background:#1c2238; border:1px solid var(--border); color:var(--text); padding:10px 18px; border-radius:10px; font-size:13px; opacity:0; transition:.25s; z-index:100; box-shadow:0 10px 30px rgba(0,0,0,.4); }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
   .sector-dot{ width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px; }
+  .pf-logo{ display:flex; align-items:center; gap:6px; background:#fff; border-radius:11px; height:42px; padding:0 13px 0 6px; flex-shrink:0; }
+  .pf-wm{ font-family:"Arial Rounded MT Bold","Nunito","Arial Black",Arial,sans-serif; font-weight:900; font-size:21px; color:#1F7F47; line-height:1; letter-spacing:-.01em; text-shadow:1px 1px 0 #bfe3c8; white-space:nowrap; }
+  .pf-i{ position:relative; display:inline-block; }
+  .pf-i::after{ content:""; position:absolute; left:50%; top:-.04em; width:.28em; height:.28em; border-radius:50%; background:#E0263A; transform:translateX(-50%); }
 </style>
 </head>
 <body>
 
-<h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Tablero de gestión de RRHH de la Cooperativa de Trabajo PET FILM, con nómina de socios, asistencia, capacitación, sueldos, gestión de conflictos, encuestas de clima y hoja de ruta del plan de cambio cultural</h2>
+<h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Tablero de gestión de RRHH de la Cooperativa de Trabajo PET FILM, con nómina de socios, asistencia, capacitación, sueldos, gestión de conflictos, encuestas de clima, descripciones de puesto y manuales de oficio</h2>
 
 <div style="display:flex;min-height:100vh">
 
   <!-- SIDEBAR -->
   <div id="sidebar" style="width:230px;background:var(--panel);border-right:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;flex-shrink:0;">
-    <div style="display:flex;align-items:center;gap:10px;padding:6px 8px 18px;">
-      <div style="width:34px;height:34px;border-radius:9px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;">PF</div>
-      <div>
-        <div style="font-weight:700;font-size:13.5px;color:var(--text)">PET FILM</div>
-        <div style="font-size:10px;color:var(--text3);letter-spacing:.03em;">COOP. DE TRABAJO</div>
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:4px 6px 18px;">
+      <div class="pf-logo" role="img" aria-label="Pet Film">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(45 20 20)"><rect x="6.5" y="6.5" width="27" height="27" rx="3.5" fill="#1F7F47"/><rect x="9.4" y="9.4" width="21.2" height="21.2" rx="2" fill="none" stroke="#fff" stroke-width="1.3"/></g><text x="20" y="24.4" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="12.5" fill="#fff">PF</text></svg>
+        <span class="pf-wm" aria-hidden="true">Pet F<span class="pf-i">ı</span>lm</span>
       </div>
+      <div style="font-size:10px;color:var(--text3);letter-spacing:.03em;padding-left:2px;">COOP. DE TRABAJO · RRHH</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:2px;" id="navList"></div>
     <div style="flex:1"></div>
@@ -104,7 +119,7 @@
 <div id="modalRoot"></div>
 <div id="toast" class="toast"></div>
 
-<script id="pf-snapshot" type="application/json">{"exportado":"2026-11-18T17:20:00Z","colecciones":{"socios":{"s1":{"antiguedad":12,"asistencia":98,"bonificacion":60000,"capacitacion":98,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-001","nombre":"Dante Liberatore","produccion":95,"rol":"Presidente y Administrativo","sector":"Presidencia y Administración","sueldoBasico":1300000},"s10":{"antiguedad":6,"asistencia":89,"bonificacion":0,"capacitacion":85,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-010","nombre":"Martín Bustos","produccion":87,"rol":"Operario de Extrusión (Film Termocontraíble)","sector":"Sector Extrusión","sueldoBasico":850000},"s11":{"antiguedad":3,"asistencia":82,"bonificacion":0,"capacitacion":72,"estado":"Observación","horas":140,"horasExtra":0,"legajo":"PF-011","nombre":"Hernán Silva","produccion":78,"rol":"Operario de Extrusión de Bobinas","sector":"Sector Extrusión","sueldoBasico":790000},"s12":{"antiguedad":4,"asistencia":90,"bonificacion":0,"capacitacion":80,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-012","nombre":"Leandro Romero","produccion":88,"rol":"Operario de Extrusión","sector":"Sector Extrusión","sueldoBasico":850000},"s13":{"antiguedad":7,"asistencia":96,"bonificacion":0,"capacitacion":94,"estado":"Activo","horas":160,"horasExtra":20000,"legajo":"PF-013","nombre":"Valentín Domínguez","produccion":92,"rol":"Operario de Confección (Bolsas a Medida)","sector":"Sector Bolsas y Láminas","sueldoBasico":900000},"s14":{"antiguedad":5,"asistencia":92,"bonificacion":0,"capacitacion":84,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-014","nombre":"Facundo Vega","produccion":88,"rol":"Operario de Cortado y Sellado de Láminas","sector":"Sector Bolsas y Láminas","sueldoBasico":870000},"s15":{"antiguedad":6,"asistencia":94,"bonificacion":0,"capacitacion":91,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-015","nombre":"Román Paez","produccion":90,"rol":"Operario de Confección de Bolsas","sector":"Sector Bolsas y Láminas","sueldoBasico":880000},"s16":{"antiguedad":9,"asistencia":98,"bonificacion":0,"capacitacion":97,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-016","nombre":"Mariano Soria","produccion":95,"rol":"Administrativo General","sector":"Presidencia y Administración","sueldoBasico":1100000},"s17":{"antiguedad":8,"asistencia":99,"bonificacion":0,"capacitacion":98,"estado":"Activo","horas":160,"horasExtra":40000,"legajo":"PF-017","nombre":"Santiago Carrizo","produccion":96,"rol":"Operario de Logística y Expedición","sector":"Sector Logística y Expedición","sueldoBasico":900000},"s18":{"antiguedad":10,"asistencia":96,"bonificacion":0,"capacitacion":95,"estado":"Activo","horas":120,"horasExtra":0,"legajo":"PF-018","nombre":"Claudio Luque","produccion":95,"rol":"Contador Público (Asesor Externo)","sector":"Contabilidad y Finanzas","sueldoBasico":450000},"s19":{"antiguedad":4,"asistencia":94,"bonificacion":0,"capacitacion":88,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-019","nombre":"Esteban Juárez","produccion":90,"rol":"Operario de Soplado y Calibración","sector":"Sector Soplado","sueldoBasico":860000},"s2":{"antiguedad":6,"asistencia":96,"bonificacion":0,"capacitacion":90,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-002","nombre":"Gabriel Benítez","produccion":94,"rol":"Operario de Soplado (Bidones Agua/Soda)","sector":"Sector Soplado","sueldoBasico":880000},"s20":{"antiguedad":4,"asistencia":97,"bonificacion":40000,"capacitacion":96,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-020","nombre":"Braian Ibarra","produccion":94,"rol":"Operario de Control de Calidad y Empaque","sector":"Sector Bolsas y Láminas","sueldoBasico":900000},"s3":{"antiguedad":5,"asistencia":95,"bonificacion":0,"capacitacion":92,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-003","nombre":"Luciano Rossi","produccion":91,"rol":"Operario de Soplado (Envases Limpieza)","sector":"Sector Soplado","sueldoBasico":870000},"s4":{"antiguedad":9,"asistencia":90,"bonificacion":0,"capacitacion":85,"estado":"Activo","horas":160,"horasExtra":30000,"legajo":"PF-004","nombre":"Carlos Maidana","produccion":88,"rol":"Operario de Soplado Senior","sector":"Sector Soplado","sueldoBasico":950000},"s5":{"antiguedad":3,"asistencia":88,"bonificacion":0,"capacitacion":82,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-005","nombre":"Javier Morales","produccion":86,"rol":"Operario de Soplado","sector":"Sector Soplado","sueldoBasico":820000},"s6":{"antiguedad":7,"asistencia":94,"bonificacion":0,"capacitacion":88,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-006","nombre":"Alan Peralta","produccion":92,"rol":"Operario de Inyección (Bidones Cloro/Químicos)","sector":"Sector Inyección","sueldoBasico":890000},"s7":{"antiguedad":5,"asistencia":91,"bonificacion":0,"capacitacion":84,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-007","nombre":"Gonzalo Fernández","produccion":89,"rol":"Operario de Inyección (Bidones Combustible)","sector":"Sector Inyección","sueldoBasico":860000},"s8":{"antiguedad":2,"asistencia":86,"bonificacion":0,"capacitacion":78,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-008","nombre":"Diego Albornoz","produccion":83,"rol":"Operario de Inyección","sector":"Sector Inyección","sueldoBasico":800000},"s9":{"antiguedad":8,"asistencia":84,"bonificacion":0,"capacitacion":75,"estado":"Observación","horas":152,"horasExtra":0,"legajo":"PF-009","nombre":"Roberto Gómez","produccion":80,"rol":"Operario de Extrusión (Bobinas Film PET)","sector":"Sector Extrusión","sueldoBasico":800000}},"conflictos":{"c1":{"acuerdos":"Se redactó un protocolo formal de verificación de entrega con firma de planilla de calidad al traspaso de turno. Ambas partes aceptaron la mediación liderada por Dante Liberatore.","causa":"Discrepancia sobre especificación de espesor y entrega de bobinas PET en el cambio de turno.","codigo":"CONF-2026-01","estado":"Resuelto","fecha":"2026-07-04","instancia":"Presidencia y comité de seguimiento","partes":"Carlos Maidana y Roberto Gómez","sectores":"Soplado / Extrusión"},"c2":{"acuerdos":"Compromiso de preaviso formal de 48 horas para licencias particulares y compensación gradual de horas en extrusión durante el corriente mes.","causa":"Desavenencia respecto al esquema de rotación de francos y ausencias sin aviso previo.","codigo":"CONF-2026-02","estado":"En seguimiento","fecha":"2026-08-11","instancia":"Área administrativa (Mariano Soria)","partes":"Hernán Silva y Encargado de Sector","sectores":"Sector Extrusión"},"c3":{"acuerdos":"Se delimitó físicamente la zona de apilado temporal de bidones de químicos y se estableció un canal único de solicitudes a través del área administrativa.","causa":"Diferencia de criterio sobre la prioridad de estibado y despacho de pallets de bidones de cloro.","codigo":"CONF-2026-03","estado":"Resuelto","fecha":"2026-05-22","instancia":"Presidencia de la cooperativa","partes":"Alan Peralta y Santiago Carrizo","sectores":"Inyección / Logística"},"c4":{"acuerdos":"Reorganización de la rotación interna de puesto cada 2 horas y realización de un taller sobre comunicación asertiva en planta.","causa":"Tensión acumulada por el ritmo de trabajo en la cortadora y selladora de láminas a medida.","codigo":"CONF-2026-04","estado":"Resuelto","fecha":"2026-03-15","instancia":"Comité de seguimiento","partes":"Facundo Vega y Valentín Domínguez","sectores":"Sector Bolsas y Láminas"}},"asistencia":{"a1":{"detalle":"25 min en Extrusión","estado":"Justificado","fecha":"2026-08-18","justificacion":"Transporte demorado","socio":"Roberto Gómez","tipo":"Llegada tarde"},"a2":{"detalle":"Jornada completa en Extrusión","estado":"Injustificado","fecha":"2026-08-16","justificacion":"Sin aviso previo","socio":"Hernán Silva","tipo":"Ausencia sin aviso"},"a3":{"detalle":"45 min en Inyección","estado":"Aprobado","fecha":"2026-08-12","justificacion":"Turno médico","socio":"Diego Albornoz","tipo":"Retiro anticipado"}},"roadmap":{"f1":{"items":[{"hecho":true,"id":"m1","texto":"Compromiso formal del Consejo Directivo y constitución del comité de seguimiento."},{"hecho":true,"id":"m2","texto":"Aplicación de la 1ª encuesta de clima organizacional (línea de base)."}],"periodo":"Mes 1 a 3","titulo":"Fase 1 — Sensibilización y diagnóstico participativo"},"f2":{"items":[{"hecho":true,"id":"m3","texto":"Programa de capacitación en liderazgo inclusivo y gestión del cambio."},{"hecho":true,"id":"m4","texto":"Redacción participativa del borrador de política de igualdad de oportunidades."},{"hecho":false,"id":"m5","texto":"Diseño y validación del protocolo de gestión de conflictos."}],"periodo":"Mes 3 a 8","titulo":"Fase 2 — Intervención piloto"},"f3":{"items":[{"hecho":false,"id":"m6","texto":"Aprobación formal de la política de igualdad en asamblea."},{"hecho":false,"id":"m7","texto":"Tablero de indicadores de RRHH operando mensualmente."},{"hecho":false,"id":"m8","texto":"2ª encuesta de clima organizacional y evaluación de cierre anual."}],"periodo":"Mes 8 a 12","titulo":"Fase 3 — Consolidación e institucionalización"}},"novedades":{"n1":{"desc":"Coordinado por el Presidente Dante Liberatore para producción de bidones de agua.","resuelto":true,"tiempo":"Hace 2 horas","titulo":"Presidencia — Cambio de matriz de Soplado"},"n2":{"desc":"Dante Liberatore y Mariano Soria completaron la liberación de remitos semanales.","resuelto":false,"tiempo":"Ayer","titulo":"Facturación y remitos aprobados por Administración"},"n3":{"desc":"Cierre presentado por el Contador externo aprobando balance de distribución con el Consejo.","resuelto":true,"tiempo":"15 ago","titulo":"Presentación de cierre contable y fiscal"}},"modulos":{"mo1":{"desc":"Ajuste de matrices y espesores en bidones y botellas.","nombre":"Soplado de Envases (Agua, Soda, Limpieza)","pct":92},"mo2":{"desc":"Resistencia estructural y ensayo de estanqueidad para reactivos.","nombre":"Inyección de Bidones Duros (Cloro, Combustibles)","pct":85},"mo3":{"desc":"Fabricación de bobinas termocontraíbles, empaque de láminas y gestión de logística.","nombre":"Extrusión, Confección y Logística de Despacho","pct":89}},"encuestas_respuestas":{"r_ejemplo_01":{"abiertas":{"cambiaria":"Que nos avisen de los cambios con más tiempo y que haya más capacitación.","otras":"","valora":"El compañerismo del sector y que el trabajo es estable."},"antig":"1 a 5 años","ejemplo":true,"fecha":"2026-10-10","n":1,"r":{"ape":[4,3,3,4],"com":[2,2,1,3,2],"con":[2,3,2],"lid":[2,3,2,2],"vin":[3,3,3,3,2]},"ronda":"base","sector":"Extrusión"}},"meta":{"config":{"ausentismo":2.9,"baseline":{"ausentismo":5.4,"capacitacion":0,"clima":2.9,"conflictos":0,"estabilidad":45,"produccion":80},"clima":3.8,"excedenteTotal":4850000,"participacionAsamblea":78,"pesoAsistencia":20,"pesoHoras":40,"pesoProduccion":40}}}}</script>
+<script id="pf-snapshot" type="application/json">{"exportado":"2026-12-02T18:25:00Z","colecciones":{"socios":{"s1":{"antiguedad":12,"asistencia":98,"bonificacion":60000,"capacitacion":98,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-001","nombre":"Dante Liberatore","produccion":95,"rol":"Presidente y Administrativo","sector":"Presidencia y Administración","sueldoBasico":1300000},"s10":{"antiguedad":6,"asistencia":89,"bonificacion":0,"capacitacion":85,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-010","nombre":"Martín Bustos","produccion":87,"rol":"Operario de Extrusión (Film Termocontraíble)","sector":"Sector Extrusión","sueldoBasico":850000},"s11":{"antiguedad":3,"asistencia":82,"bonificacion":0,"capacitacion":72,"estado":"Observación","horas":140,"horasExtra":0,"legajo":"PF-011","nombre":"Hernán Silva","produccion":78,"rol":"Operario de Extrusión de Bobinas","sector":"Sector Extrusión","sueldoBasico":790000},"s12":{"antiguedad":4,"asistencia":90,"bonificacion":0,"capacitacion":80,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-012","nombre":"Leandro Romero","produccion":88,"rol":"Operario de Extrusión","sector":"Sector Extrusión","sueldoBasico":850000},"s13":{"antiguedad":7,"asistencia":96,"bonificacion":0,"capacitacion":94,"estado":"Activo","horas":160,"horasExtra":20000,"legajo":"PF-013","nombre":"Valentín Domínguez","produccion":92,"rol":"Operario de Confección (Bolsas a Medida)","sector":"Sector Bolsas y Láminas","sueldoBasico":900000},"s14":{"antiguedad":5,"asistencia":92,"bonificacion":0,"capacitacion":84,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-014","nombre":"Facundo Vega","produccion":88,"rol":"Operario de Cortado y Sellado de Láminas","sector":"Sector Bolsas y Láminas","sueldoBasico":870000},"s15":{"antiguedad":6,"asistencia":94,"bonificacion":0,"capacitacion":91,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-015","nombre":"Román Paez","produccion":90,"rol":"Operario de Confección de Bolsas","sector":"Sector Bolsas y Láminas","sueldoBasico":880000},"s16":{"antiguedad":9,"asistencia":98,"bonificacion":0,"capacitacion":97,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-016","nombre":"Mariano Soria","produccion":95,"rol":"Administrativo General","sector":"Presidencia y Administración","sueldoBasico":1100000},"s17":{"antiguedad":8,"asistencia":99,"bonificacion":0,"capacitacion":98,"estado":"Activo","horas":160,"horasExtra":40000,"legajo":"PF-017","nombre":"Santiago Carrizo","produccion":96,"rol":"Operario de Logística y Expedición","sector":"Sector Logística y Expedición","sueldoBasico":900000},"s18":{"antiguedad":10,"asistencia":96,"bonificacion":0,"capacitacion":95,"estado":"Activo","horas":120,"horasExtra":0,"legajo":"PF-018","nombre":"Claudio Luque","produccion":95,"rol":"Contador Público (Asesor Externo)","sector":"Contabilidad y Finanzas","sueldoBasico":450000},"s19":{"antiguedad":4,"asistencia":94,"bonificacion":0,"capacitacion":88,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-019","nombre":"Esteban Juárez","produccion":90,"rol":"Operario de Soplado y Calibración","sector":"Sector Soplado","sueldoBasico":860000},"s2":{"antiguedad":6,"asistencia":96,"bonificacion":0,"capacitacion":90,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-002","nombre":"Gabriel Benítez","produccion":94,"rol":"Operario de Soplado (Bidones Agua/Soda)","sector":"Sector Soplado","sueldoBasico":880000},"s20":{"antiguedad":4,"asistencia":97,"bonificacion":40000,"capacitacion":96,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-020","nombre":"Braian Ibarra","produccion":94,"rol":"Operario de Control de Calidad y Empaque","sector":"Sector Bolsas y Láminas","sueldoBasico":900000},"s3":{"antiguedad":5,"asistencia":95,"bonificacion":0,"capacitacion":92,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-003","nombre":"Luciano Rossi","produccion":91,"rol":"Operario de Soplado (Envases Limpieza)","sector":"Sector Soplado","sueldoBasico":870000},"s4":{"antiguedad":9,"asistencia":90,"bonificacion":0,"capacitacion":85,"estado":"Activo","horas":160,"horasExtra":30000,"legajo":"PF-004","nombre":"Carlos Maidana","produccion":88,"rol":"Operario de Soplado Senior","sector":"Sector Soplado","sueldoBasico":950000},"s5":{"antiguedad":3,"asistencia":88,"bonificacion":0,"capacitacion":82,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-005","nombre":"Javier Morales","produccion":86,"rol":"Operario de Soplado","sector":"Sector Soplado","sueldoBasico":820000},"s6":{"antiguedad":7,"asistencia":94,"bonificacion":0,"capacitacion":88,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-006","nombre":"Alan Peralta","produccion":92,"rol":"Operario de Inyección (Bidones Cloro/Químicos)","sector":"Sector Inyección","sueldoBasico":890000},"s7":{"antiguedad":5,"asistencia":91,"bonificacion":0,"capacitacion":84,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-007","nombre":"Gonzalo Fernández","produccion":89,"rol":"Operario de Inyección (Bidones Combustible)","sector":"Sector Inyección","sueldoBasico":860000},"s8":{"antiguedad":2,"asistencia":86,"bonificacion":0,"capacitacion":78,"estado":"Activo","horas":160,"horasExtra":0,"legajo":"PF-008","nombre":"Diego Albornoz","produccion":83,"rol":"Operario de Inyección","sector":"Sector Inyección","sueldoBasico":800000},"s9":{"antiguedad":8,"asistencia":84,"bonificacion":0,"capacitacion":75,"estado":"Observación","horas":152,"horasExtra":0,"legajo":"PF-009","nombre":"Roberto Gómez","produccion":80,"rol":"Operario de Extrusión (Bobinas Film PET)","sector":"Sector Extrusión","sueldoBasico":800000}},"conflictos":{"c1":{"acuerdos":"Se redactó un protocolo formal de verificación de entrega con firma de planilla de calidad al traspaso de turno. Ambas partes aceptaron la mediación liderada por Dante Liberatore.","causa":"Discrepancia sobre especificación de espesor y entrega de bobinas PET en el cambio de turno.","codigo":"CONF-2026-01","estado":"En observación","fecha":"2026-07-04","instancia":"Presidencia y comité de seguimiento","partes":"Carlos Maidana y Roberto Gómez","sectores":"Soplado / Extrusión"},"c2":{"acuerdos":"Compromiso de preaviso formal de 48 horas para licencias particulares y compensación gradual de horas en extrusión durante el corriente mes.","causa":"Desavenencia respecto al esquema de rotación de francos y ausencias sin aviso previo.","codigo":"CONF-2026-02","estado":"En observación","fecha":"2026-08-11","instancia":"Área administrativa (Mariano Soria)","partes":"Hernán Silva y Encargado de Sector","sectores":"Sector Extrusión"},"c3":{"acuerdos":"Se delimitó físicamente la zona de apilado temporal de bidones de químicos y se estableció un canal único de solicitudes a través del área administrativa.","causa":"Diferencia de criterio sobre la prioridad de estibado y despacho de pallets de bidones de cloro.","codigo":"CONF-2026-03","estado":"Resuelto","fecha":"2026-05-22","instancia":"Presidencia de la cooperativa","partes":"Alan Peralta y Santiago Carrizo","sectores":"Inyección / Logística"},"c4":{"acuerdos":"Reorganización de la rotación interna de puesto cada 2 horas y realización de un taller sobre comunicación asertiva en planta.","causa":"Tensión acumulada por el ritmo de trabajo en la cortadora y selladora de láminas a medida.","codigo":"CONF-2026-04","estado":"Resuelto","fecha":"2026-03-15","instancia":"Comité de seguimiento","partes":"Facundo Vega y Valentín Domínguez","sectores":"Sector Bolsas y Láminas"}},"asistencia":{"a1":{"detalle":"25 min en Extrusión","estado":"Justificado","fecha":"2026-08-18","justificacion":"Transporte demorado","socio":"Roberto Gómez","tipo":"Llegada tarde"},"a2":{"detalle":"Jornada completa en Extrusión","estado":"Injustificado","fecha":"2026-08-16","justificacion":"Sin aviso previo","socio":"Hernán Silva","tipo":"Ausencia sin aviso"},"a3":{"detalle":"45 min en Inyección","estado":"Aprobado","fecha":"2026-08-12","justificacion":"Turno médico","socio":"Diego Albornoz","tipo":"Retiro anticipado"},"a_1796080200273":{"detalle":"No llego a trabajar","estado":"Injustificado","fecha":"2026-11-30","justificacion":"","socio":"Dante Liberatore","tipo":"Ausencia sin aviso"}},"asistencia_diaria":{"2026-12-02":{"fecha":"2026-12-02","guardado":1796235578158,"presentesManana":19,"presentesTarde":19,"socios":20}},"asambleas":{"as_2026-12-01":{"fecha":"2026-12-01","firmas":["s1","s3","s5","s7","s9","s11","s13"],"pct":35,"socios":20,"tipo":"Ordinaria"}},"roadmap":{"f1":{"items":[{"hecho":true,"id":"m1","texto":"Compromiso formal del Consejo Directivo y constitución del comité de seguimiento."},{"hecho":true,"id":"m2","texto":"Aplicación de la 1ª encuesta de clima organizacional (línea de base)."}],"periodo":"Mes 1 a 3","titulo":"Fase 1 — Sensibilización y diagnóstico participativo"},"f2":{"items":[{"hecho":true,"id":"m3","texto":"Programa de capacitación en liderazgo inclusivo y gestión del cambio."},{"hecho":true,"id":"m4","texto":"Redacción participativa del borrador de política de igualdad de oportunidades."},{"hecho":true,"id":"m5","texto":"Diseño y validación del protocolo de gestión de conflictos."}],"periodo":"Mes 3 a 8","titulo":"Fase 2 — Intervención piloto"},"f3":{"items":[{"hecho":true,"id":"m6","texto":"Aprobación formal de la política de igualdad en asamblea."},{"hecho":true,"id":"m7","texto":"Tablero de indicadores de RRHH operando mensualmente."},{"hecho":true,"id":"m8","texto":"2ª encuesta de clima organizacional y evaluación de cierre anual."}],"periodo":"Mes 8 a 12","titulo":"Fase 3 — Consolidación e institucionalización"}},"novedades":{"n1":{"desc":"Coordinado por el Presidente Dante Liberatore para producción de bidones de agua.","resuelto":false,"tiempo":"Hace 2 horas","titulo":"Presidencia — Cambio de matriz de Soplado"},"n2":{"desc":"Dante Liberatore y Mariano Soria completaron la liberación de remitos semanales.","resuelto":true,"tiempo":"Ayer","titulo":"Facturación y remitos aprobados por Administración"},"n3":{"desc":"Cierre presentado por el Contador externo aprobando balance de distribución con el Consejo.","resuelto":true,"tiempo":"15 ago","titulo":"Presentación de cierre contable y fiscal"}},"modulos":{"mt01":{"desc":"Talleres a cargo de un facilitador externo, junto con la comunicación en asamblea de una visión compartida del cambio.","dirigido":"Consejo Directivo y Encargado de Fábrica","nombre":"Liderazgo participativo y gestión del cambio","orden":1,"partes":[{"fecha":"1/12/2026","hecho":true,"id":"p1","texto":"1ª jornada"},{"fecha":"1/12/2026","hecho":true,"id":"p2","texto":"2ª jornada"},{"fecha":"1/12/2026","hecho":true,"id":"p3","texto":"3ª jornada"}],"pct":100,"periodo":"Mes 4"},"mt02":{"desc":"Operación de la máquina de soplado de envases, documentada por escrito (Anexo II).","dirigido":"Socios del sector Soplado","nombre":"Manual de oficio: Soplado","orden":2,"partes":[{"hecho":true,"id":"p1","texto":"Objetivo y alcance"},{"hecho":true,"id":"p2","texto":"Materiales y equipos"},{"fecha":"2/12/2026","hecho":true,"id":"p3","texto":"Procedimiento paso a paso"},{"fecha":"","hecho":false,"id":"p4","texto":"Medidas de seguridad"},{"fecha":"","hecho":false,"id":"p5","texto":"Registro de capacitación firmado"}],"pct":60,"periodo":"Mes 5 y 6"},"mt03":{"desc":"Operación de las líneas de fabricación de bolsas y laminado de film (Anexo II).","dirigido":"Socios del sector Bolsas y Láminas","nombre":"Manual de oficio: Bolsas y laminado","orden":3,"partes":[{"hecho":true,"id":"p1","texto":"Objetivo y alcance"},{"hecho":true,"id":"p2","texto":"Materiales y equipos"},{"fecha":"1/12/2026","hecho":true,"id":"p3","texto":"Procedimiento paso a paso"},{"fecha":"","hecho":false,"id":"p4","texto":"Medidas de seguridad"},{"fecha":"","hecho":false,"id":"p5","texto":"Registro de capacitación firmado"}],"pct":60,"periodo":"Mes 5 y 6"},"mt04":{"desc":"Operación de la máquina inyectora de piezas plásticas (Anexo II).","dirigido":"Socios del sector Inyección","nombre":"Manual de oficio: Inyección","orden":4,"partes":[{"hecho":true,"id":"p1","texto":"Objetivo y alcance"},{"hecho":true,"id":"p2","texto":"Materiales y equipos"},{"fecha":"2/12/2026","hecho":true,"id":"p3","texto":"Procedimiento paso a paso"},{"fecha":"","hecho":false,"id":"p4","texto":"Medidas de seguridad"},{"fecha":"","hecho":false,"id":"p5","texto":"Registro de capacitación firmado"}],"pct":60,"periodo":"Mes 5 y 6"},"mt05":{"desc":"Operación de la línea de extrusión de film plástico (Anexo II).","dirigido":"Socios del sector Extrusión","nombre":"Manual de oficio: Extrusión","orden":5,"partes":[{"hecho":true,"id":"p1","texto":"Objetivo y alcance"},{"hecho":true,"id":"p2","texto":"Materiales y equipos"},{"hecho":true,"id":"p3","texto":"Procedimiento paso a paso"},{"fecha":"1/12/2026","hecho":true,"id":"p4","texto":"Medidas de seguridad"},{"fecha":"1/12/2026","hecho":true,"id":"p5","texto":"Registro de capacitación firmado"}],"pct":100,"periodo":"Mes 5 y 6"},"mt06":{"desc":"Primera jornada de uso del tablero, con una prueba piloto cargando un solo módulo.","dirigido":"Personal administrativo y contador externo","nombre":"Uso del Tablero de Gestión de RRHH — 1ª capacitación","orden":6,"partes":[{"hecho":true,"id":"p1","texto":"Jornada de uso del tablero"},{"hecho":true,"id":"p2","texto":"Prueba piloto con un módulo (asistencia)"}],"pct":100,"periodo":"Mes 6"},"mt07":{"desc":"Uso de su panel propio para liquidar cada mes los haberes de los socios.","dirigido":"Contador externo","nombre":"Panel Económico-Financiero — capacitación corta del contador","orden":7,"partes":[{"hecho":true,"id":"p1","texto":"Cargar las novedades"},{"hecho":true,"id":"p2","texto":"Liquidar"},{"hecho":true,"id":"p3","texto":"Emitir los recibos"}],"pct":100,"periodo":"Mes 6"},"mt08":{"desc":"Segunda capacitación, para que el tablero quede funcionando todos los meses como herramienta permanente de seguimiento.","dirigido":"Personal administrativo y contador externo","nombre":"Uso del Tablero de Gestión de RRHH — 2ª capacitación","orden":8,"partes":[{"fecha":"1/12/2026","hecho":true,"id":"p1","texto":"2ª jornada de uso del tablero"}],"pct":100,"periodo":"Mes 11"}},"encuestas_respuestas":{"r_base_01":{"n":1,"ronda":"base","fecha":"2026-08-03","sector":"Administración","antig":"5 a 10 años","r":{"com":[1,3,1,2,2],"vin":[2,3,3,2,3],"lid":[3,4,4,2],"ape":[2,2,3,2],"con":[1,1,1]},"abiertas":{"valora":"El compañerismo con los del sector.","cambiaria":"Que nos avisen los cambios con tiempo y no de un día para el otro.","otras":""}},"r_base_02":{"n":2,"ronda":"base","fecha":"2026-08-03","sector":"Inyección","antig":"Más de 10 años","r":{"com":[1,3,1,1,2],"vin":[4,3,2,1,3],"lid":[3,2,4,4],"ape":[2,3,3,3],"con":[2,1,2]},"abiertas":{"valora":"Que el trabajo es estable y cobramos todos los meses.","cambiaria":"Que haya capacitación de verdad y no aprender mirando.","otras":""}},"r_base_03":{"n":3,"ronda":"base","fecha":"2026-08-03","sector":"Bolsas y láminas","antig":"1 a 5 años","r":{"com":[1,2,2,2,1],"vin":[2,3,1,2,3],"lid":[2,4,3,3],"ape":[1,1,5,2],"con":[1,1,1]},"abiertas":{"valora":"Que la cooperativa es de todos y no hay patrón.","cambiaria":"Que en las asambleas se pueda opinar y no solo escuchar.","otras":"Estaría bueno hacer reuniones cortas por sector."}},"r_base_04":{"n":4,"ronda":"base","fecha":"2026-08-04","sector":"Administración","antig":"5 a 10 años","r":{"com":[3,2,3,2,2],"vin":[2,3,3,3,4],"lid":[3,4,3,3],"ape":[3,4,3,3],"con":[2,2,1]},"abiertas":{"valora":"","cambiaria":"Que se reconozca a los que ponen más.","otras":""}},"r_base_05":{"n":5,"ronda":"base","fecha":"2026-08-04","sector":"Extrusión","antig":"5 a 10 años","r":{"com":[2,2,1,2,3],"vin":[3,4,3,2,3],"lid":[3,4,3,3],"ape":[4,1,4,3],"con":[2,1,1]},"abiertas":{"valora":"Que los compañeros más grandes te enseñan el oficio.","cambiaria":"","otras":""}},"r_base_06":{"n":6,"ronda":"base","fecha":"2026-08-04","sector":"Extrusión","antig":"5 a 10 años","r":{"com":[3,3,2,4,3],"vin":[3,3,3,3,1],"lid":[3,4,3,3],"ape":[3,3,2,2],"con":[1,2,2]},"abiertas":{"valora":"Que se puede hablar de igual a igual con los compañeros.","cambiaria":"Que mejore la ventilación y el ruido en soplado.","otras":""}},"r_base_07":{"n":7,"ronda":"base","fecha":"2026-08-04","sector":"Otro","antig":"1 a 5 años","r":{"com":[2,1,2,1,2],"vin":[1,2,3,2,2],"lid":[3,3,3,4],"ape":[3,2,2,1],"con":[1,1,1]},"abiertas":{"valora":"Tener el trabajo cerca de casa.","cambiaria":"Que las decisiones no las tome siempre la misma persona.","otras":""}},"r_base_08":{"n":8,"ronda":"base","fecha":"2026-08-05","sector":"Soplado","antig":"1 a 5 años","r":{"com":[1,2,2,1,1],"vin":[3,2,2,1,3],"lid":[3,3,2,3],"ape":[1,1,3,1],"con":[2,1,1]},"abiertas":{"valora":"","cambiaria":"Tener por escrito cómo se hace cada tarea.","otras":"Me preocupa que con las computadoras se pierdan puestos."}},"r_base_09":{"n":9,"ronda":"base","fecha":"2026-08-05","sector":"Inyección","antig":"5 a 10 años","r":{"com":[1,2,2,1,2],"vin":[3,3,2,3,3],"lid":[4,3,2,3],"ape":[2,2,3,2],"con":[1,1,1]},"abiertas":{"valora":"Que te dan una mano cuando tenés un problema familiar.","cambiaria":"Que cuando hay un problema entre compañeros alguien lo resuelva.","otras":""}},"r_base_10":{"n":10,"ronda":"base","fecha":"2026-08-05","sector":"Soplado","antig":"1 a 5 años","r":{"com":[2,2,1,2,2],"vin":[2,3,2,3,3],"lid":[4,2,3,2],"ape":[1,1,3,1],"con":[1,1,1]},"abiertas":{"valora":"Haber aprendido a manejar la sopladora acá.","cambiaria":"","otras":""}},"r_base_11":{"n":11,"ronda":"base","fecha":"2026-08-05","sector":"Bolsas y láminas","antig":"5 a 10 años","r":{"com":[2,2,3,2,2],"vin":[3,3,2,2,3],"lid":[2,3,4,4],"ape":[2,3,3,2],"con":[1,1,2]},"abiertas":{"valora":"El compañerismo con los del sector.","cambiaria":"Que haya un lugar para dejar sugerencias.","otras":""}},"r_base_12":{"n":12,"ronda":"base","fecha":"2026-08-05","sector":"Extrusión","antig":"5 a 10 años","r":{"com":[2,1,1,1,2],"vin":[2,3,1,3,2],"lid":[2,3,3,2],"ape":[2,2,4,3],"con":[1,1,2]},"abiertas":{"valora":"","cambiaria":"Poder rotar de puesto para aprender otras máquinas.","otras":""}},"r_base_13":{"n":13,"ronda":"base","fecha":"2026-08-06","sector":"Administración","antig":"1 a 5 años","r":{"com":[2,2,2,1,2],"vin":[3,2,2,3,1],"lid":[3,4,2,3],"ape":[3,2,4,3],"con":[1,1,1]},"abiertas":{"valora":"Que el trabajo es estable y cobramos todos los meses.","cambiaria":"Que nos avisen los cambios con tiempo y no de un día para el otro.","otras":"Que el turno tarde tenga más gente."}},"r_base_14":{"n":14,"ronda":"base","fecha":"2026-08-06","sector":"Extrusión","antig":"1 a 5 años","r":{"com":[2,1,1,1,1],"vin":[3,2,2,2,4],"lid":[3,3,1,3],"ape":[2,3,4,2],"con":[1,1,1]},"abiertas":{"valora":"Que la cooperativa es de todos y no hay patrón.","cambiaria":"Que haya capacitación de verdad y no aprender mirando.","otras":""}},"r_base_15":{"n":15,"ronda":"base","fecha":"2026-08-06","sector":"Inyección","antig":"1 a 5 años","r":{"com":[2,1,2,3,1],"vin":[2,2,2,2,2],"lid":[4,3,2,2],"ape":[3,3,3,2],"con":[1,1,1]},"abiertas":{"valora":"Que los compañeros más grandes te enseñan el oficio.","cambiaria":"","otras":""}},"r_base_16":{"n":16,"ronda":"base","fecha":"2026-08-06","sector":"Soplado","antig":"5 a 10 años","r":{"com":[2,2,3,2,2],"vin":[3,3,3,3,3],"lid":[4,3,2,3],"ape":[3,3,4,2],"con":[1,1,1]},"abiertas":{"valora":"","cambiaria":"Que en las asambleas se pueda opinar y no solo escuchar.","otras":""}},"r_base_17":{"n":17,"ronda":"base","fecha":"2026-08-07","sector":"Soplado","antig":"5 a 10 años","r":{"com":[2,2,2,1,2],"vin":[2,1,2,2,3],"lid":[2,1,2,3],"ape":[1,1,5,2],"con":[1,1,2]},"abiertas":{"valora":"Que se puede hablar de igual a igual con los compañeros.","cambiaria":"Que se reconozca a los que ponen más.","otras":""}},"r_base_18":{"n":18,"ronda":"base","fecha":"2026-08-07","sector":"Bolsas y láminas","antig":"1 a 5 años","r":{"com":[2,2,2,3,2],"vin":[3,2,3,3,2],"lid":[4,2,4,3],"ape":[4,3,4,2],"con":[2,1,2]},"abiertas":{"valora":"Tener el trabajo cerca de casa.","cambiaria":"Que mejore la ventilación y el ruido en soplado.","otras":"Que se cuiden más las máquinas viejas."}},"r_base_19":{"n":19,"ronda":"base","fecha":"2026-08-07","sector":"Soplado","antig":"1 a 5 años","r":{"com":[3,2,1,2,2],"vin":[3,3,3,3,3],"lid":[3,3,3,4],"ape":[2,2,4,2],"con":[1,1,1]},"abiertas":{"valora":"Que te dan una mano cuando tenés un problema familiar.","cambiaria":"Que las decisiones no las tome siempre la misma persona.","otras":""}},"r_base_20":{"n":20,"ronda":"base","fecha":"2026-08-07","sector":"Bolsas y láminas","antig":"5 a 10 años","r":{"com":[1,1,1,1,1],"vin":[3,2,2,1,2],"lid":[1,3,3,1],"ape":[1,1,5,1],"con":[1,1,1]},"abiertas":{"valora":"","cambiaria":"","otras":""}}},"meta":{"config":{"ausentismo":2.9,"baseline":{"ausentismo":5.4,"capacitacion":0,"clima":2.9,"conflictos":0,"estabilidad":45,"produccion":80},"clima":3.8,"encuestasBase":true,"excedenteTotal":4850000,"modulosTesis":true,"participacionAsamblea":78,"pesoAsistencia":20,"pesoHoras":40,"pesoProduccion":40}}}}</script>
 <script>
 const PAGE_SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 /* ---------------------------------------------------------------
@@ -112,7 +127,7 @@ const PAGE_SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 --------------------------------------------------------------- */
 let db = null;
 let dbReady = false;
-const state = { socios: [], conflictos: [], asistencia: [], roadmap: [], novedades: [], modulos: [], respuestas: [], meta: { clima: 3.8, ausentismo: 2.9 } };
+const state = { socios: [], conflictos: [], asistencia: [], diaria: [], asambleas: [], roadmap: [], novedades: [], modulos: [], respuestas: [], meta: { clima: 3.8, ausentismo: 2.9 } };
 const SECTORS = [
   { id:"Presidencia y Administración", color:"#8b7ff5" },
   { id:"Sector Soplado", color:"#60a5fa" },
@@ -212,7 +227,7 @@ function toast(msg){
 }
 function setSync(ok){
   const b = document.getElementById('syncBadge');
-  if(ok==='local'){ b.className='pill'; b.style.background='#10283a'; b.style.color='#60a5fa'; b.textContent='● Guardado en este navegador · datos al '+fechaSnap(); return; }
+  if(ok==='local'){ b.className='pill badge-ok'; b.style.background=''; b.style.color=''; b.textContent='● Guardado en la nube'; return; }
   if(ok){ b.className='pill badge-ok'; b.textContent='● Guardado en la nube'; }
   else{ b.className='pill badge-warn'; b.textContent='● Sin conexión a la base — cambios no se guardarán'; }
 }
@@ -252,7 +267,7 @@ function makeLocalDb(snap){
 function snapshotActual(){
   const byId = arr => Object.fromEntries((arr||[]).map(x => { const { id, ...d } = x; return [id, d]; }));
   return { exportado: new Date().toISOString(), colecciones: {
-    socios: byId(state.socios), conflictos: byId(state.conflictos), asistencia: byId(state.asistencia), roadmap: byId(state.roadmap),
+    socios: byId(state.socios), conflictos: byId(state.conflictos), asistencia: byId(state.asistencia), asistencia_diaria: byId(state.diaria), asambleas: byId(state.asambleas), roadmap: byId(state.roadmap),
     novedades: byId(state.novedades), modulos: byId(state.modulos), encuestas_respuestas: byId(state.respuestas), meta: { config: state.meta } } };
 }
 function descargarCopia(){
@@ -278,6 +293,14 @@ async function initDb(){
     snap => { state.asistencia = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")); renderAll(); },
     onErr('asistencia')
   );
+  db.collection("asambleas").onSnapshot(
+    snap => { state.asambleas = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||"")); renderAll(); },
+    onErr('asambleas')
+  );
+  db.collection("asistencia_diaria").onSnapshot(
+    snap => { state.diaria = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||"")); renderAll(); },
+    onErr('asistencia_diaria')
+  );
   db.collection("roadmap").onSnapshot(
     snap => { state.roadmap = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>a.id.localeCompare(b.id)); renderAll(); },
     onErr('roadmap')
@@ -287,18 +310,82 @@ async function initDb(){
     onErr('novedades')
   );
   db.collection("modulos").onSnapshot(
-    snap => { state.modulos = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>a.id.localeCompare(b.id)); renderAll(); },
+    snap => { state.modulos = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>a.id.localeCompare(b.id)); cargado.modulos = true; renderAll(); migrarModulos(); },
     onErr('modulos')
   );
   db.collection("encuestas_respuestas").onSnapshot(
-    snap => { state.respuestas = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||"") || (a.n||0)-(b.n||0)); renderAll(); },
+    snap => { state.respuestas = snap.docs.map(d=>({id:d.id, ...(d.data()||{})})).sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||"") || (a.n||0)-(b.n||0)); cargado.respuestas = true; renderAll(); migrarEncuestas(); },
     onErr('encuestas')
   );
   db.doc("meta/config").onSnapshot(
-    snap => { if(snap && snap.exists) state.meta = snap.data(); renderAll(); },
+    snap => { if(snap && snap.exists) state.meta = snap.data(); cargado.meta = true; renderAll(); migrarModulos(); migrarEncuestas(); },
     onErr('meta')
   );
 }
+/* Módulos de formación según la tesis: capacitaciones del plan (cronograma) y manuales de oficio (Anexo II) */
+const PARTES_MANUAL = ['Objetivo y alcance','Materiales y equipos','Procedimiento paso a paso','Medidas de seguridad','Registro de capacitación firmado'];
+const partesDe = (lista, hechas) => lista.map((t,i)=>({ id:'p'+(i+1), texto:t, hecho:i<hechas }));
+const MODULOS_TESIS = [
+  { id:'mt01', orden:1, nombre:'Liderazgo participativo y gestión del cambio', periodo:'Mes 4', dirigido:'Consejo Directivo y Encargado de Fábrica',
+    desc:'Talleres a cargo de un facilitador externo, junto con la comunicación en asamblea de una visión compartida del cambio.', partes:partesDe(['1ª jornada','2ª jornada','3ª jornada'],3) },
+  { id:'mt02', orden:2, nombre:'Manual de oficio: Soplado', periodo:'Mes 5 y 6', dirigido:'Socios del sector Soplado',
+    desc:'Operación de la máquina de soplado de envases, documentada por escrito (Anexo II).', partes:partesDe(PARTES_MANUAL,4) },
+  { id:'mt03', orden:3, nombre:'Manual de oficio: Bolsas y laminado', periodo:'Mes 5 y 6', dirigido:'Socios del sector Bolsas y Láminas',
+    desc:'Operación de las líneas de fabricación de bolsas y laminado de film (Anexo II).', partes:partesDe(PARTES_MANUAL,2) },
+  { id:'mt04', orden:4, nombre:'Manual de oficio: Inyección', periodo:'Mes 5 y 6', dirigido:'Socios del sector Inyección',
+    desc:'Operación de la máquina inyectora de piezas plásticas (Anexo II).', partes:partesDe(PARTES_MANUAL,3) },
+  { id:'mt05', orden:5, nombre:'Manual de oficio: Extrusión', periodo:'Mes 5 y 6', dirigido:'Socios del sector Extrusión',
+    desc:'Operación de la línea de extrusión de film plástico (Anexo II).', partes:partesDe(PARTES_MANUAL,3) },
+  { id:'mt06', orden:6, nombre:'Uso del Tablero de Gestión de RRHH — 1ª capacitación', periodo:'Mes 6', dirigido:'Personal administrativo y contador externo',
+    desc:'Primera jornada de uso del tablero, con una prueba piloto cargando un solo módulo.', partes:partesDe(['Jornada de uso del tablero','Prueba piloto con un módulo (asistencia)'],2) },
+  { id:'mt07', orden:7, nombre:'Panel Económico-Financiero — capacitación corta del contador', periodo:'Mes 6', dirigido:'Contador externo',
+    desc:'Uso de su panel propio para liquidar cada mes los haberes de los socios.', partes:partesDe(['Cargar las novedades','Liquidar','Emitir los recibos'],3) },
+  { id:'mt08', orden:8, nombre:'Uso del Tablero de Gestión de RRHH — 2ª capacitación', periodo:'Mes 11', dirigido:'Personal administrativo y contador externo',
+    desc:'Segunda capacitación, para que el tablero quede funcionando todos los meses como herramienta permanente de seguimiento.', partes:partesDe(['2ª jornada de uso del tablero'],0) },
+];
+const cargado = { modulos:false, meta:false, respuestas:false };
+/* Línea de base del clima (mes 3): 20 encuestas, una por socio, con los puntajes por dimensión del diagnóstico de la tesis */
+const ENC_BASE = [{"id":"r_base_01","n":1,"ronda":"base","fecha":"2026-08-03","sector":"Administración","antig":"5 a 10 años","r":{"com":[1,3,1,2,2],"vin":[2,3,3,2,3],"lid":[3,4,4,2],"ape":[2,2,3,2],"con":[1,1,1]},"abiertas":{"valora":"El compañerismo con los del sector.","cambiaria":"Que nos avisen los cambios con tiempo y no de un día para el otro.","otras":""}},{"id":"r_base_02","n":2,"ronda":"base","fecha":"2026-08-03","sector":"Inyección","antig":"Más de 10 años","r":{"com":[1,3,1,1,2],"vin":[4,3,2,1,3],"lid":[3,2,4,4],"ape":[2,3,3,3],"con":[2,1,2]},"abiertas":{"valora":"Que el trabajo es estable y cobramos todos los meses.","cambiaria":"Que haya capacitación de verdad y no aprender mirando.","otras":""}},{"id":"r_base_03","n":3,"ronda":"base","fecha":"2026-08-03","sector":"Bolsas y láminas","antig":"1 a 5 años","r":{"com":[1,2,2,2,1],"vin":[2,3,1,2,3],"lid":[2,4,3,3],"ape":[1,1,5,2],"con":[1,1,1]},"abiertas":{"valora":"Que la cooperativa es de todos y no hay patrón.","cambiaria":"Que en las asambleas se pueda opinar y no solo escuchar.","otras":"Estaría bueno hacer reuniones cortas por sector."}},{"id":"r_base_04","n":4,"ronda":"base","fecha":"2026-08-04","sector":"Administración","antig":"5 a 10 años","r":{"com":[3,2,3,2,2],"vin":[2,3,3,3,4],"lid":[3,4,3,3],"ape":[3,4,3,3],"con":[2,2,1]},"abiertas":{"valora":"","cambiaria":"Que se reconozca a los que ponen más.","otras":""}},{"id":"r_base_05","n":5,"ronda":"base","fecha":"2026-08-04","sector":"Extrusión","antig":"5 a 10 años","r":{"com":[2,2,1,2,3],"vin":[3,4,3,2,3],"lid":[3,4,3,3],"ape":[4,1,4,3],"con":[2,1,1]},"abiertas":{"valora":"Que los compañeros más grandes te enseñan el oficio.","cambiaria":"","otras":""}},{"id":"r_base_06","n":6,"ronda":"base","fecha":"2026-08-04","sector":"Extrusión","antig":"5 a 10 años","r":{"com":[3,3,2,4,3],"vin":[3,3,3,3,1],"lid":[3,4,3,3],"ape":[3,3,2,2],"con":[1,2,2]},"abiertas":{"valora":"Que se puede hablar de igual a igual con los compañeros.","cambiaria":"Que mejore la ventilación y el ruido en soplado.","otras":""}},{"id":"r_base_07","n":7,"ronda":"base","fecha":"2026-08-04","sector":"Otro","antig":"1 a 5 años","r":{"com":[2,1,2,1,2],"vin":[1,2,3,2,2],"lid":[3,3,3,4],"ape":[3,2,2,1],"con":[1,1,1]},"abiertas":{"valora":"Tener el trabajo cerca de casa.","cambiaria":"Que las decisiones no las tome siempre la misma persona.","otras":""}},{"id":"r_base_08","n":8,"ronda":"base","fecha":"2026-08-05","sector":"Soplado","antig":"1 a 5 años","r":{"com":[1,2,2,1,1],"vin":[3,2,2,1,3],"lid":[3,3,2,3],"ape":[1,1,3,1],"con":[2,1,1]},"abiertas":{"valora":"","cambiaria":"Tener por escrito cómo se hace cada tarea.","otras":"Me preocupa que con las computadoras se pierdan puestos."}},{"id":"r_base_09","n":9,"ronda":"base","fecha":"2026-08-05","sector":"Inyección","antig":"5 a 10 años","r":{"com":[1,2,2,1,2],"vin":[3,3,2,3,3],"lid":[4,3,2,3],"ape":[2,2,3,2],"con":[1,1,1]},"abiertas":{"valora":"Que te dan una mano cuando tenés un problema familiar.","cambiaria":"Que cuando hay un problema entre compañeros alguien lo resuelva.","otras":""}},{"id":"r_base_10","n":10,"ronda":"base","fecha":"2026-08-05","sector":"Soplado","antig":"1 a 5 años","r":{"com":[2,2,1,2,2],"vin":[2,3,2,3,3],"lid":[4,2,3,2],"ape":[1,1,3,1],"con":[1,1,1]},"abiertas":{"valora":"Haber aprendido a manejar la sopladora acá.","cambiaria":"","otras":""}},{"id":"r_base_11","n":11,"ronda":"base","fecha":"2026-08-05","sector":"Bolsas y láminas","antig":"5 a 10 años","r":{"com":[2,2,3,2,2],"vin":[3,3,2,2,3],"lid":[2,3,4,4],"ape":[2,3,3,2],"con":[1,1,2]},"abiertas":{"valora":"El compañerismo con los del sector.","cambiaria":"Que haya un lugar para dejar sugerencias.","otras":""}},{"id":"r_base_12","n":12,"ronda":"base","fecha":"2026-08-05","sector":"Extrusión","antig":"5 a 10 años","r":{"com":[2,1,1,1,2],"vin":[2,3,1,3,2],"lid":[2,3,3,2],"ape":[2,2,4,3],"con":[1,1,2]},"abiertas":{"valora":"","cambiaria":"Poder rotar de puesto para aprender otras máquinas.","otras":""}},{"id":"r_base_13","n":13,"ronda":"base","fecha":"2026-08-06","sector":"Administración","antig":"1 a 5 años","r":{"com":[2,2,2,1,2],"vin":[3,2,2,3,1],"lid":[3,4,2,3],"ape":[3,2,4,3],"con":[1,1,1]},"abiertas":{"valora":"Que el trabajo es estable y cobramos todos los meses.","cambiaria":"Que nos avisen los cambios con tiempo y no de un día para el otro.","otras":"Que el turno tarde tenga más gente."}},{"id":"r_base_14","n":14,"ronda":"base","fecha":"2026-08-06","sector":"Extrusión","antig":"1 a 5 años","r":{"com":[2,1,1,1,1],"vin":[3,2,2,2,4],"lid":[3,3,1,3],"ape":[2,3,4,2],"con":[1,1,1]},"abiertas":{"valora":"Que la cooperativa es de todos y no hay patrón.","cambiaria":"Que haya capacitación de verdad y no aprender mirando.","otras":""}},{"id":"r_base_15","n":15,"ronda":"base","fecha":"2026-08-06","sector":"Inyección","antig":"1 a 5 años","r":{"com":[2,1,2,3,1],"vin":[2,2,2,2,2],"lid":[4,3,2,2],"ape":[3,3,3,2],"con":[1,1,1]},"abiertas":{"valora":"Que los compañeros más grandes te enseñan el oficio.","cambiaria":"","otras":""}},{"id":"r_base_16","n":16,"ronda":"base","fecha":"2026-08-06","sector":"Soplado","antig":"5 a 10 años","r":{"com":[2,2,3,2,2],"vin":[3,3,3,3,3],"lid":[4,3,2,3],"ape":[3,3,4,2],"con":[1,1,1]},"abiertas":{"valora":"","cambiaria":"Que en las asambleas se pueda opinar y no solo escuchar.","otras":""}},{"id":"r_base_17","n":17,"ronda":"base","fecha":"2026-08-07","sector":"Soplado","antig":"5 a 10 años","r":{"com":[2,2,2,1,2],"vin":[2,1,2,2,3],"lid":[2,1,2,3],"ape":[1,1,5,2],"con":[1,1,2]},"abiertas":{"valora":"Que se puede hablar de igual a igual con los compañeros.","cambiaria":"Que se reconozca a los que ponen más.","otras":""}},{"id":"r_base_18","n":18,"ronda":"base","fecha":"2026-08-07","sector":"Bolsas y láminas","antig":"1 a 5 años","r":{"com":[2,2,2,3,2],"vin":[3,2,3,3,2],"lid":[4,2,4,3],"ape":[4,3,4,2],"con":[2,1,2]},"abiertas":{"valora":"Tener el trabajo cerca de casa.","cambiaria":"Que mejore la ventilación y el ruido en soplado.","otras":"Que se cuiden más las máquinas viejas."}},{"id":"r_base_19","n":19,"ronda":"base","fecha":"2026-08-07","sector":"Soplado","antig":"1 a 5 años","r":{"com":[3,2,1,2,2],"vin":[3,3,3,3,3],"lid":[3,3,3,4],"ape":[2,2,4,2],"con":[1,1,1]},"abiertas":{"valora":"Que te dan una mano cuando tenés un problema familiar.","cambiaria":"Que las decisiones no las tome siempre la misma persona.","otras":""}},{"id":"r_base_20","n":20,"ronda":"base","fecha":"2026-08-07","sector":"Bolsas y láminas","antig":"5 a 10 años","r":{"com":[1,1,1,1,1],"vin":[3,2,2,1,2],"lid":[1,3,3,1],"ape":[1,1,5,1],"con":[1,1,1]},"abiertas":{"valora":"","cambiaria":"","otras":""}}];
+let migrandoEnc = false;
+async function migrarEncuestas(){
+  if(migrandoEnc || !db || !cargado.respuestas || !cargado.meta) return;
+  if(state.meta && state.meta.encuestasBase) return;
+  if(state.respuestas.filter(r=>r.ronda==='base' && !r.ejemplo).length >= 5) return;
+  migrandoEnc = true;
+  try{
+    for(const e of ENC_BASE){ const { id, ...d } = e; await db.collection("encuestas_respuestas").doc(id).set(d); }
+    for(const r of state.respuestas.filter(r=>r.ejemplo)) await db.collection("encuestas_respuestas").doc(r.id).delete();
+    await db.doc("meta/config").update({ encuestasBase:true });
+  }catch(e){ console.log('encuestas de la línea de base', e); migrandoEnc = false; }
+}
+let migrandoModulos = false;
+async function migrarModulos(){
+  if(migrandoModulos || !db || !cargado.modulos || !cargado.meta) return;
+  if(state.meta && state.meta.modulosTesis) return;
+  if(state.modulos.some(m => Array.isArray(m.partes))) return;
+  migrandoModulos = true;
+  try{
+    for(const m of MODULOS_TESIS){ const { id, ...d } = m; await db.collection("modulos").doc(id).set({ ...d, pct: pctModulo(d) }); }
+    for(const old of ['mo1','mo2','mo3']) if(state.modulos.some(x=>x.id===old)) await db.collection("modulos").doc(old).delete();
+    await db.doc("meta/config").set({ ...(state.meta||{}), modulosTesis:true });
+  }catch(e){ console.log('módulos de la tesis', e); migrandoModulos = false; }
+}
+// Áreas de la cooperativa y qué módulos les corresponden (según a quién va dirigido cada módulo)
+const AREAS_MOD = [['Soplado',/soplado/i],['Bolsas y Láminas',/bolsas|l[aá]mina|laminado/i],['Inyección',/inyecc/i],['Extrusión',/extrusi/i],
+  ['Administración',/administra|consejo|encargado/i],['Contabilidad',/contador|contab/i],['Logística',/log[ií]stica|expedici/i]];
+const SECTOR_AREA = { 'Sector Soplado':'Soplado', 'Sector Bolsas y Láminas':'Bolsas y Láminas', 'Sector Inyección':'Inyección', 'Sector Extrusión':'Extrusión',
+  'Presidencia y Administración':'Administración', 'Contabilidad y Finanzas':'Contabilidad', 'Sector Logística y Expedición':'Logística' };
+function areaDeSector(s){ return SECTOR_AREA[s] || String(s||'').replace('Sector ',''); }
+function avanceArea(area){
+  const par = AREAS_MOD.find(x=>x[0]===area); if(!par) return null;
+  const ms = state.modulos.filter(m=>par[1].test((m.dirigido||'')+' '+(m.nombre||'')));
+  return ms.length ? { avg: Math.round(ms.reduce((t,m)=>t+pctModulo(m),0)/ms.length), n: ms.length } : null;
+}
+function pctModulo(mo){
+  const ps = Array.isArray(mo.partes) ? mo.partes : [];
+  return ps.length ? Math.round(ps.filter(p=>p.hecho).length * 100 / ps.length) : Math.max(0, Math.min(100, +mo.pct || 0));
+}
+function estadoModulo(pct){ return pct >= 100 ? ['Completado','#34d399','#12301f'] : pct > 0 ? ['En curso','#60a5fa','#10283a'] : ['Pendiente','#9aa1c4','#242a44']; }
 /* Confirmación dentro de la página (el visor de Claude no muestra confirm() del navegador) */
 function confirmar(msg, okLabel){
   return new Promise(resolve=>{
@@ -338,7 +425,6 @@ const NAV = [
   { id:"sueldos", label:"Sueldos y haberes", icon:"coin" },
   { id:"conflictos", label:"Gestión de conflictos", icon:"shield" },
   { id:"encuestas", label:"Encuestas de clima", icon:"survey" },
-  { id:"roadmap", label:"Plan de cambio (12 meses)", icon:"map" },
   { id:"puestos", label:"Descripciones de puesto", icon:"brief" },
   { id:"manuales", label:"Manuales de oficio", icon:"book" },
 ];
@@ -392,22 +478,38 @@ function switchTab(id){
    CÁLCULOS DE INDICADORES (Guía N°2)
 --------------------------------------------------------------- */
 function score(m){ return Math.round(m.asistencia*0.4 + m.produccion*0.4 + m.capacitacion*0.2); }
+// Indicador 3: ausentismo = días ausentes / días hábiles totales x 100 (Guía N°2), solo con las faltas cargadas en Asistencia y turnos.
+// La jornada tiene dos turnos (mañana y tarde): cada turno faltado es media jornada; una falta sin turno es la jornada completa (2 turnos).
+const TIPOS_FALTA = ['Ausencia sin aviso','Ausencia justificada'];
+function turnosFalta(a){ return a.turno ? 1 : 2; }
+function diasHabiles(mes){ const [y,m] = mes.split('-').map(Number); let n = 0; for(let d = 1; d <= new Date(y, m, 0).getDate(); d++){ const w = new Date(y, m-1, d).getDay(); if(w!==0 && w!==6) n++; } return n; }
+function nombreMes(mes){ const [y,m] = mes.split('-').map(Number); return new Date(y, m-1, 1).toLocaleDateString('es-AR', { month:'long', year:'numeric' }).replace(' de ', ' '); }
+function ausentismoMes(){
+  const conFecha = state.asistencia.filter(a=>/^\d{4}-\d{2}/.test(a.fecha||''));
+  const mes = conFecha.length ? conFecha.map(a=>a.fecha.slice(0,7)).sort().pop() : new Date().toISOString().slice(0,7);
+  const faltas = conFecha.filter(a=>a.fecha.slice(0,7)===mes && TIPOS_FALTA.includes(a.tipo)).reduce((t,a)=>t + turnosFalta(a), 0);   // en turnos
+  const socios = state.socios.filter(s=>!/baja|inactivo/i.test(s.estado||'')).length || state.socios.length;
+  const dias = diasHabiles(mes), jornadas = socios * dias, turnos = jornadas * 2;
+  return { mes, faltas, socios, dias, jornadas, turnos, pct: turnos ? Math.round(faltas * 1000 / turnos) / 10 : 0, tope: Math.floor(turnos * 0.035) };
+}
 function computeKPIs(){
   const total = state.socios.length || 1;
   const activos = state.socios.length; // dotación física: todos los listados son socios vigentes
-  const participacionAsamblea = state.meta.participacionAsamblea ?? 78;
-  const estabilidad = participacionAsamblea; // Indicador 1: dotación estable + participación efectiva en asambleas
+  // Indicador 1: participación en la última asamblea = socios que firmaron la lista / socios del padrón
+  const asam = state.asambleas.length ? state.asambleas[state.asambleas.length-1] : null;
+  const estabilidad = asam ? asam.pct : null;
   const cl = climaResumen();
   const clima = cl.ultima ? cl.ultima.prom : null;
   const climaBase = (cl.base && cl.ultima && cl.base!==cl.ultima) ? cl.base.prom : null;
   const climaN = cl.ultima ? cl.ultima.n : 0;
-  const ausentismo = state.meta.ausentismo ?? 2.9;
-  const capacitacion = state.socios.length ? Math.round(state.socios.reduce((a,m)=>a+m.capacitacion,0)/state.socios.length) : 0;
+  const aus = ausentismoMes();
+  const ausentismo = aus.pct;
+  const capacitacion = state.socios.length ? Math.round(state.socios.reduce((a,m)=>{ const x = avanceArea(areaDeSector(m.sector)); return a + (x ? x.avg : 0); },0)/state.socios.length) : 0;
   const produccion = state.socios.length ? Math.round(state.socios.reduce((a,m)=>a+m.produccion,0)/state.socios.length) : 0;
   const conflictosResueltos = state.conflictos.filter(c=>c.estado==="Resuelto").length;
-  // Indicador 5: mide si existe intervención formal (mediación) — todo caso cargado acá ya pasó por el protocolo.
-  const conflictosGestionados = 100;
-  return { estabilidad, clima, climaBase, climaN, ausentismo, capacitacion, produccion, conflictosGestionados, conflictosResueltos, activos, total: state.socios.length };
+  // Indicador 5: un caso cuenta como gestionado cuando cerró el protocolo (Resuelto); los que siguen en observación, mediación o seguimiento todavía no
+  const conflictosGestionados = state.conflictos.length ? Math.round(conflictosResueltos * 100 / state.conflictos.length) : 0;
+  return { estabilidad, asam, clima, climaBase, climaN, ausentismo, aus, capacitacion, produccion, conflictosGestionados, conflictosResueltos, activos, total: state.socios.length };
 }
 function baseVal(k){ const b = state.meta.baseline || {}; return b[k]; }
 function trendLine(current, base, higherIsBetter){
@@ -435,11 +537,52 @@ function kpiCard(label, big, sub, ok, warn, trend){
     ${trend?`<div style="font-size:11px;font-weight:700;margin-top:8px;">${trend}</div>`:''}
   </div>`;
 }
+function novedadesOrdenadas(){
+  return [...state.novedades].sort((a,b)=>(b.creado||0)-(a.creado||0) || a.id.localeCompare(b.id));
+}
+function tiempoNov(n){
+  if(!n.fecha) return n.tiempo || '';
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const f = new Date(n.fecha+'T00:00:00'); const dias = Math.round((hoy - f) / 864e5);
+  if(dias === 0) return 'Hoy'; if(dias === 1) return 'Ayer'; if(dias > 1 && dias < 7) return 'Hace '+dias+' días';
+  return f.toLocaleDateString('es-AR', { day:'numeric', month:'short', year: f.getFullYear()===hoy.getFullYear() ? undefined : 'numeric' });
+}
+function openNovedadModal(){
+  const hoy = new Date().toISOString().slice(0,10);
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="modal-bg" id="novBg" role="dialog" aria-modal="true" aria-labelledby="novTit">
+      <div class="card" style="width:440px;max-width:100%;padding:22px;">
+        <div id="novTit" style="font-weight:700;font-size:15px;margin-bottom:14px;">Nueva novedad</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div><label class="label" for="nv_titulo">Título</label><input class="input" id="nv_titulo" placeholder="Ej: Mantenimiento de la extrusora 2"></div>
+          <div><label class="label" for="nv_desc">Detalle</label><textarea class="input" id="nv_desc" rows="3" style="font-family:inherit;" placeholder="Ej: Se para la línea el jueves de 8 a 12. Coordina el Encargado de Fábrica."></textarea></div>
+          <div><label class="label" for="nv_fecha">Fecha</label><input class="input" type="date" id="nv_fecha" value="${hoy}"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
+          <button class="btn-ghost" id="nvCancel">Cancelar</button>
+          <button class="btn-primary" id="nvSave">Guardar</button>
+        </div>
+      </div>
+    </div>`;
+  const close = ()=>document.getElementById('modalRoot').innerHTML='';
+  document.getElementById('novBg').addEventListener('click', e=>{ if(e.target.id==='novBg') close(); });
+  document.getElementById('nvCancel').onclick = close;
+  document.getElementById('nv_titulo').focus();
+  document.getElementById('nvSave').onclick = async ()=>{
+    const titulo = document.getElementById('nv_titulo').value.trim();
+    if(!titulo){ toast("Falta el título"); return; }
+    if(!db){ toast("Sin conexión a la base"); close(); return; }
+    try{
+      await db.collection("novedades").doc("n_"+Date.now()).set({ titulo, desc:document.getElementById('nv_desc').value.trim(), fecha:document.getElementById('nv_fecha').value || hoy, creado:Date.now(), resuelto:false });
+      toast("Novedad cargada"); close();
+    }catch(e){ toast("No se pudo guardar la novedad"); }
+  };
+}
 function renderDashboard(){
   const el = document.getElementById('view-dashboard');
   const k = computeKPIs();
   const checks = [
-    k.estabilidad>=70, (k.clima!==null && k.clima>=3.5), k.ausentismo<=3.5, k.capacitacion>=80, k.produccion>=85, k.conflictosGestionados>=90
+    k.estabilidad>=70, (k.clima!==null && k.clima>=3.5), k.ausentismo<=3.5, k.capacitacion>=80, k.produccion>=85, (!state.conflictos.length || k.conflictosGestionados>=100)
   ];
   const okCount = checks.filter(Boolean).length;
   el.innerHTML = `
@@ -447,16 +590,16 @@ function renderDashboard(){
       <div style="font-size:13px;font-weight:700;color:${okCount>=5?'#34d399':'#c4bdfa'}">${okCount} de 6 indicadores cumplen su meta este mes</div>
       <div style="display:flex;gap:6px;align-items:center;">
         ${checks.map(ok=>`<span style="width:15px;height:15px;border-radius:5px;background:${ok?'#34d399':'#fbbf24'}"></span>`).join('')}
-        <button id="editIndicBtn" class="btn-ghost" style="margin-left:10px;padding:5px 11px;">Actualizar asamblea / ausentismo</button>
+        <button id="editIndicBtn" class="btn-ghost" style="margin-left:10px;padding:5px 11px;">Registrar asamblea</button>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px;">
-      ${kpiCard("Estabilidad del plantel", k.estabilidad+"%", "Participación en asamblea · meta ≥ 70%", k.estabilidad>=70, k.estabilidad>=55, trendLine(k.estabilidad, baseVal('estabilidad'), true))}
+      ${kpiCard("Estabilidad del plantel", k.asam ? k.estabilidad+"%" : "Sin cargar", k.asam ? "Asamblea del "+k.asam.fecha.split('-').reverse().join('/')+" · "+(k.asam.firmas||[]).length+" de "+k.asam.socios+" firmaron · meta ≥ 70%" : "Registrá las firmas de la última asamblea", !!k.asam && k.estabilidad>=70, !!k.asam && k.estabilidad>=55, k.asam ? trendLine(k.estabilidad, baseVal('estabilidad'), true) : "")}
       ${kpiCard("Clima organizacional", k.clima!==null ? fmt1(k.clima)+"/5" : "Sin cargar", k.clima!==null ? "Meta ≥ 3,5/5 · "+k.climaN+" de "+(state.socios.length||20)+" encuestas cargadas" : "Cargá las encuestas en la pestaña Encuestas de clima", k.clima!==null && k.clima>=3.5, k.clima!==null && k.clima>=3, k.climaBase!==null ? trendLine(k.clima, k.climaBase, true) : '')}
-      ${kpiCard("Ausentismo mensual", k.ausentismo+"%", "Alerta si > 3,5%", k.ausentismo<=3.5, k.ausentismo<=5, trendLine(k.ausentismo, baseVal('ausentismo'), false))}
+      ${kpiCard("Ausentismo mensual", fmt1(k.ausentismo)+"%", k.aus.faltas+" turno"+(k.aus.faltas===1?"":"s")+" de falta en "+nombreMes(k.aus.mes)+" · alerta si > 3,5% ("+(k.aus.tope+1)+" o más)", k.ausentismo<=3.5, k.ausentismo<=5, trendLine(k.ausentismo, baseVal('ausentismo'), false))}
       ${kpiCard("Cobertura de capacitación", k.capacitacion+"%", "Meta ≥ 80% anual", k.capacitacion>=80, k.capacitacion>=60, trendLine(k.capacitacion, baseVal('capacitacion'), true))}
       ${kpiCard("Cumplimiento de producción", k.produccion+"%", "Meta ≥ 85% mensual", k.produccion>=85, k.produccion>=70, trendLine(k.produccion, baseVal('produccion'), true))}
-      ${kpiCard("Conflictos gestionados", k.conflictosGestionados+"%", "Con mediación formal · "+k.conflictosResueltos+"/"+state.conflictos.length+" ya resueltos", true, null, trendLine(k.conflictosGestionados, baseVal('conflictos'), true))}
+      ${kpiCard("Conflictos gestionados", state.conflictos.length ? k.conflictosGestionados+"%" : "Sin casos", state.conflictos.length ? resumenConflictos()+" · meta 100%" : "Todavía no hay casos registrados", !state.conflictos.length || k.conflictosGestionados>=100, k.conflictosGestionados>=50, trendLine(k.conflictosGestionados, baseVal('conflictos'), true))}
     </div>
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px;" id="chartsRow">
       <div class="card" style="padding:18px;">
@@ -485,16 +628,22 @@ function renderDashboard(){
         </div>
       </div>
       <div class="card" style="padding:18px;">
-        <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Novedades</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <div style="font-weight:700;font-size:14px;">Novedades</div>
+          <button class="btn-primary" id="addNovBtn" style="padding:6px 12px;font-size:12.5px;">+ Nueva</button>
+        </div>
         <div style="display:flex;flex-direction:column;gap:8px;" id="novedadesList">
-          ${state.novedades.map(n=>`
+          ${novedadesOrdenadas().map(n=>`
             <div class="card2" style="padding:10px 12px;${n.resuelto?'opacity:.55;':''}">
               <div style="display:flex;justify-content:space-between;gap:8px;">
-                <div style="font-size:12.5px;font-weight:700;${n.resuelto?'text-decoration:line-through;':''}">${n.titulo}</div>
-                <button data-nov="${n.id}" class="btn-ghost" style="padding:2px 8px;font-size:10.5px;flex-shrink:0;">${n.resuelto?'Reabrir':'Resolver'}</button>
+                <div style="font-size:12.5px;font-weight:700;${n.resuelto?'text-decoration:line-through;':''}">${escH(n.titulo)}</div>
+                <div style="display:flex;gap:4px;flex-shrink:0;">
+                  <button data-nov="${n.id}" class="btn-ghost" style="padding:2px 8px;font-size:10.5px;">${n.resuelto?'Reabrir':'Resolver'}</button>
+                  <button data-delnov="${n.id}" class="btn-ghost" style="padding:2px 7px;font-size:10.5px;" aria-label="Borrar novedad" title="Borrar">✕</button>
+                </div>
               </div>
-              <div style="font-size:11px;color:var(--text3);margin-top:2px;">${n.desc}</div>
-              <div style="font-size:10px;color:var(--text3);margin-top:4px;">${n.tiempo}</div>
+              ${n.desc ? `<div style="font-size:11px;color:var(--text3);margin-top:2px;">${escH(n.desc)}</div>` : ''}
+              <div style="font-size:10px;color:var(--text3);margin-top:4px;">${escH(tiempoNov(n))}</div>
             </div>`).join('') || '<div style="color:var(--text3);font-size:12.5px;">Sin novedades</div>'}
         </div>
       </div>
@@ -504,7 +653,14 @@ function renderDashboard(){
     const n = state.novedades.find(x=>x.id===b.dataset.nov);
     await db.collection("novedades").doc(n.id).update({ resuelto: !n.resuelto });
   }));
-  document.getElementById('editIndicBtn').addEventListener('click', openIndicModal);
+  document.getElementById('addNovBtn').addEventListener('click', openNovedadModal);
+  el.querySelectorAll('[data-delnov]').forEach(b=>b.addEventListener('click', async ()=>{
+    if(!db) return toast("Sin conexión a la base");
+    const n = state.novedades.find(x=>x.id===b.dataset.delnov);
+    if(!(await confirmar('¿Borrar la novedad "'+escH(n ? n.titulo : '')+'"?', 'Borrar'))) return;
+    await db.collection("novedades").doc(b.dataset.delnov).delete(); toast("Novedad borrada");
+  }));
+  document.getElementById('editIndicBtn').addEventListener('click', ()=>openAsambleaModal());
   const tctx = document.getElementById('trendCanvas');
   if(trendChart) trendChart.destroy();
   trendChart = new Chart(tctx, { type:'line', data:{
@@ -522,31 +678,77 @@ function renderDashboard(){
     datasets:[{ data:Object.values(bySector), backgroundColor:Object.keys(bySector).map(sectorColor), borderColor:"#161b2c", borderWidth:2 }]
   }, options:{ plugins:{legend:{position:'bottom',labels:{color:"#9aa1c4", font:{size:10}, boxWidth:10}}} } });
 }
-function openIndicModal(){
-  const m = state.meta;
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-bg" id="indModalBg">
-      <div class="card" style="width:400px;max-width:100%;padding:22px;">
-        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Actualizar indicadores manuales</div>
-        <div style="font-size:11.5px;color:var(--text3);margin-bottom:16px;">Se cargan a mano: la participación sale de la lista de firmas de asamblea y el ausentismo del registro mensual (Anexo III). El clima se calcula solo con las encuestas cargadas en la pestaña Encuestas de clima.</div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div><span class="label">Participación en asamblea (%)</span><input class="input" type="number" step="1" min="0" max="100" id="i_asamblea" value="${m.participacionAsamblea ?? 78}"></div>
-          <div><span class="label">Ausentismo mensual (%)</span><input class="input" type="number" step="0.1" min="0" id="i_ausent" value="${m.ausentismo ?? 2.9}"></div>
+function openAsambleaModal(asId){
+  const hoy = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const ed = asId ? state.asambleas.find(a=>a.id===asId) : null;
+  let firmas = new Set(ed ? (ed.firmas||[]) : []);
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = '';
+  const pinta = () => {
+    const n = state.socios.length, f = state.socios.filter(s=>firmas.has(s.id)).length, pct = n ? Math.round(f*100/n) : 0;
+    const col = pct>=70 ? '#34d399' : pct>=55 ? '#fbbf24' : '#f87171';
+    const fecha = (document.getElementById('as_fecha')||{}).value || (ed ? ed.fecha : hoy);
+    const tipo = (document.getElementById('as_tipo')||{}).value || (ed ? ed.tipo : 'Ordinaria');
+    root.innerHTML = `
+      <div class="modal-bg" id="indModalBg" role="dialog" aria-modal="true" aria-labelledby="asTit">
+        <div class="card" style="width:620px;max-width:100%;max-height:92vh;overflow-y:auto;padding:22px;">
+          <div id="asTit" style="font-weight:700;font-size:15px;margin-bottom:4px;">${ed ? 'Editar asamblea' : 'Registrar asamblea'}</div>
+          <div style="font-size:11.5px;color:var(--text3);margin-bottom:14px;">Marcá a los socios que firmaron la lista de asistencia. La participación se calcula sola (firmas / socios del padrón) y es el Indicador 1, con meta de 70% o más.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;">
+            <div><label class="label" for="as_fecha">Fecha</label><input class="input" type="date" id="as_fecha" value="${fecha}" style="width:170px;"></div>
+            <div><label class="label" for="as_tipo">Tipo</label><select class="input" id="as_tipo">${['Ordinaria','Extraordinaria'].map(t=>`<option ${t===tipo?'selected':''}>${t}</option>`).join('')}</select></div>
+            <div style="margin-left:auto;text-align:right;"><div style="font-size:26px;font-weight:800;color:${col};line-height:1;">${pct}%</div><div style="font-size:11.5px;color:var(--text3);margin-top:3px;">${f} de ${n} firmaron</div></div>
+          </div>
+          <div class="progress" style="margin-bottom:12px;"><div style="width:${pct}%;background:${col}"></div></div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <button class="btn-ghost" id="asTodos" style="padding:5px 10px;font-size:12px;">Marcar todos</button>
+            <button class="btn-ghost" id="asNinguno" style="padding:5px 10px;font-size:12px;">Desmarcar todos</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 12px;margin-bottom:16px;">
+            ${state.socios.map(s=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:12.5px;background:${firmas.has(s.id)?'#12301f':'transparent'};">
+              <input type="checkbox" data-firma="${s.id}" ${firmas.has(s.id)?'checked':''}> <span style="min-width:0;">${escH(s.nombre)} <span style="color:var(--text3);font-size:11px;">· ${escH(areaDeSector(s.sector))}</span></span></label>`).join('')}
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:${state.asambleas.length?'18px':'0'};">
+            <button class="btn-ghost" id="indCancel">Cancelar</button>
+            <button class="btn-primary" id="indSave">${ed ? 'Guardar cambios' : 'Guardar asamblea'}</button>
+          </div>
+          ${state.asambleas.length ? `<div style="border-top:1px solid var(--border);padding-top:14px;">
+            <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Asambleas registradas</div>
+            ${[...state.asambleas].reverse().map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--border);">
+              <span>${a.fecha.split('-').reverse().join('/')} · ${escH(a.tipo||'Ordinaria')} · ${(a.firmas||[]).length} de ${a.socios} · <b style="color:${a.pct>=70?'#34d399':a.pct>=55?'#fbbf24':'#f87171'};">${a.pct}%</b></span>
+              <span style="display:flex;gap:6px;"><button class="btn-ghost" data-asedit="${a.id}" style="padding:3px 9px;font-size:11.5px;">Editar</button><button class="btn-danger" data-asdel="${a.id}">Borrar</button></span>
+            </div>`).join('')}
+          </div>` : ''}
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
-          <button class="btn-ghost" id="indCancel">Cancelar</button>
-          <button class="btn-primary" id="indSave">Guardar</button>
-        </div>
-      </div>
-    </div>`;
-  const close = ()=>document.getElementById('modalRoot').innerHTML='';
-  document.getElementById('indModalBg').addEventListener('click', e=>{ if(e.target.id==='indModalBg') close(); });
-  document.getElementById('indCancel').onclick = close;
-  document.getElementById('indSave').onclick = async ()=>{
-    if(!db){ toast("Sin conexión a la base"); close(); return; }
-    await db.doc("meta/config").update({ participacionAsamblea:+document.getElementById('i_asamblea').value, ausentismo:+document.getElementById('i_ausent').value });
-    toast("Indicadores actualizados"); close();
+      </div>`;
+    const close = ()=>{ root.innerHTML=''; };
+    document.getElementById('indModalBg').addEventListener('click', e=>{ if(e.target.id==='indModalBg') close(); });
+    document.getElementById('indCancel').onclick = close;
+    root.querySelectorAll('[data-firma]').forEach(c=>c.addEventListener('change', ()=>{ c.checked ? firmas.add(c.dataset.firma) : firmas.delete(c.dataset.firma); pinta(); }));
+    document.getElementById('asTodos').onclick = ()=>{ firmas = new Set(state.socios.map(s=>s.id)); pinta(); };
+    document.getElementById('asNinguno').onclick = ()=>{ firmas = new Set(); pinta(); };
+    root.querySelectorAll('[data-asedit]').forEach(b=>b.addEventListener('click', ()=>openAsambleaModal(b.dataset.asedit)));
+    root.querySelectorAll('[data-asdel]').forEach(b=>b.addEventListener('click', async ()=>{
+      if(!db) return toast("Sin conexión a la base");
+      const a = state.asambleas.find(x=>x.id===b.dataset.asdel);
+      if(!(await confirmar('¿Borrar la asamblea del '+(a ? a.fecha.split('-').reverse().join('/') : '')+'?', 'Borrar'))) return openAsambleaModal(asId);
+      await db.collection("asambleas").doc(b.dataset.asdel).delete(); toast("Asamblea borrada");
+      setTimeout(()=>openAsambleaModal(asId===b.dataset.asdel ? null : asId), 150);
+    }));
+    document.getElementById('indSave').onclick = async ()=>{
+      if(!db){ toast("Sin conexión a la base"); close(); return; }
+      const fe = document.getElementById('as_fecha').value;
+      if(!fe){ toast("Falta la fecha de la asamblea"); return; }
+      const ids = state.socios.filter(s=>firmas.has(s.id)).map(s=>s.id), nn = state.socios.length;
+      const datos = { fecha: fe, tipo: document.getElementById('as_tipo').value, firmas: ids, socios: nn, pct: nn ? Math.round(ids.length*100/nn) : 0 };
+      try{
+        const id = ed ? ed.id : 'as_'+fe;
+        await db.collection("asambleas").doc(id).set(datos);
+        toast("Asamblea guardada · "+datos.pct+"% de participación"); close();
+      }catch(e){ toast("No se pudo guardar la asamblea"); }
+    };
   };
+  pinta();
 }
 
 /* ---------------------------------------------------------------
@@ -729,29 +931,146 @@ function mostrarParaCopiar(filename, data){
 /* ---------------------------------------------------------------
    RENDER: ASISTENCIA
 --------------------------------------------------------------- */
+/* Asistencia: registro diario (planilla del día) + novedades. Las faltas y llegadas tarde del registro
+   se guardan también como novedades, que son la única base del cálculo de ausentismo. */
+const COD_ASIS = [ { c:'P', t:'Presente', tipo:null, col:'#34d399' }, { c:'T', t:'Llegó tarde', tipo:'Llegada tarde', col:'#fbbf24' },
+  { c:'AJ', t:'Falta justificada', tipo:'Ausencia justificada', col:'#60a5fa' }, { c:'AS', t:'Falta sin aviso', tipo:'Ausencia sin aviso', col:'#f87171' } ];
+const TURNOS = [ { k:'m', t:'Mañana', label:'Turno mañana' }, { k:'t', t:'Tarde', label:'Turno tarde' } ];
+const TIPOS_DIA = ['Llegada tarde','Ausencia justificada','Ausencia sin aviso'];
+let asisVista = 'registro';
+let asisFecha = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const asisBorr = {};   // cambios sin guardar, por fecha
+function incidenciasDia(f, nombre){ return state.asistencia.filter(a=>a.fecha===f && a.socio===nombre && TIPOS_DIA.includes(a.tipo)); }
+// una novedad sin turno vale para la jornada completa (los dos turnos)
+function incidenciasTurno(f, nombre, tk){ const T = TURNOS.find(x=>x.k===tk).t; const l = incidenciasDia(f, nombre); return [...l.filter(a=>a.turno===T), ...l.filter(a=>!a.turno)]; }
+function estadoGuardado(f, s, tk){ const inc = incidenciasTurno(f, s.nombre, tk)[0]; return inc ? (COD_ASIS.find(x=>x.tipo===inc.tipo)||{c:'P'}).c : 'P'; }
+function estadoDia(f, s, tk){ const b = asisBorr[f]; return (b && b.estados[s.id+'|'+tk]) || estadoGuardado(f, s, tk); }
+function detalleDia(f, s, tk){ const b = asisBorr[f]; if(b && b.detalles[s.id+'|'+tk]!==undefined) return b.detalles[s.id+'|'+tk]; const inc = incidenciasTurno(f, s.nombre, tk)[0]; return inc ? (inc.detalle||'') : ''; }
+function borrador(f){ return asisBorr[f] = asisBorr[f] || { estados:{}, detalles:{} }; }
+function fechaCorta(f){ return f.slice(8,10)+'/'+f.slice(5,7); }
+
 function renderAsistencia(){
   const el = document.getElementById('view-asistencia');
+  const au = ausentismoMes(), colA = au.pct<=3.5 ? '#34d399' : '#f87171';
   el.innerHTML = `
+    <div style="font-size:12.5px;color:var(--text2);line-height:1.5;margin-bottom:12px;"><b style="color:${colA};">Ausentismo de ${nombreMes(au.mes)}: ${fmt1(au.pct)}%</b> · ${au.faltas} turno${au.faltas===1?'':'s'} de falta sobre ${au.turnos} turnos (${au.socios} socios × ${au.dias} días hábiles × 2 turnos)<br><span style="color:var(--text3);font-size:11.5px;">Hasta ${au.tope} turnos de falta en el mes es lo esperado; desde ${au.tope+1} se supera el 3,5%. Cada turno es media jornada: faltar el día entero son 2 turnos. Cuentan las ausencias con y sin aviso; las llegadas tarde y los retiros anticipados no suman.</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;" role="tablist">
+      <button data-avista="registro" role="tab" aria-selected="${asisVista==='registro'}" class="${asisVista==='registro'?'btn-primary':'btn-ghost'}">Registro diario</button>
+      <button data-avista="novedades" role="tab" aria-selected="${asisVista==='novedades'}" class="${asisVista==='novedades'?'btn-primary':'btn-ghost'}">Novedades de asistencia</button>
+    </div>
+    <div id="asisCuerpo"></div>`;
+  el.querySelectorAll('[data-avista]').forEach(b=>b.addEventListener('click', ()=>{ asisVista = b.dataset.avista; renderAsistencia(); }));
+  const cuerpo = document.getElementById('asisCuerpo');
+  if(asisVista==='registro') return renderRegistroDiario(cuerpo);
+  cuerpo.innerHTML = `
     <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
       <button class="btn-primary" id="addAsistBtn">+ Registrar novedad</button>
     </div>
     <div class="card" style="overflow-x:auto;">
-      <table><thead><tr><th>Socio</th><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Justificación</th><th>Estado</th><th></th></tr></thead><tbody>
+      <table><thead><tr><th>Socio</th><th>Fecha</th><th>Turno</th><th>Tipo</th><th>Detalle</th><th>Justificación</th><th>Estado</th><th></th></tr></thead><tbody>
       ${state.asistencia.map(a=>`
         <tr>
-          <td style="font-weight:600;">${a.socio}</td><td>${a.fecha}</td><td>${a.tipo}</td>
-          <td style="color:var(--text2);">${a.detalle}</td><td style="color:var(--text2);">${a.justificacion}</td>
-          <td><span class="pill ${a.estado==='Justificado'||a.estado==='Aprobado'?'badge-ok':'badge-bad'}">${a.estado}</span></td>
+          <td style="font-weight:600;">${escH(a.socio)}</td><td>${escH(a.fecha)}</td><td style="white-space:nowrap;">${escH(a.turno || 'Jornada completa')}</td><td>${escH(a.tipo)}</td>
+          <td style="color:var(--text2);">${escH(a.detalle||'')}</td><td style="color:var(--text2);">${escH(a.justificacion||'')}</td>
+          <td><span class="pill ${a.estado==='Justificado'||a.estado==='Aprobado'?'badge-ok':'badge-bad'}">${escH(a.estado||'')}</span></td>
           <td><button data-del="${a.id}" class="btn-danger">Borrar</button></td>
-        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:26px;">Sin registros este mes</td></tr>'}
+        </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:26px;">Sin registros este mes</td></tr>'}
       </tbody></table>
     </div>`;
   document.getElementById('addAsistBtn').addEventListener('click', openAsistModal);
-  el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', async ()=>{
+  cuerpo.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', async ()=>{
     if(!db) return toast("Sin conexión a la base");
     await db.collection("asistencia").doc(b.dataset.del).delete(); toast("Registro eliminado");
   }));
 }
+
+function renderRegistroDiario(cuerpo){
+  const f = asisFecha, socios = state.socios;
+  const est = socios.map(s=>({ m: estadoDia(f, s, 'm'), t: estadoDia(f, s, 't') }));
+  const n = c => est.reduce((t,e)=>t + (e.m===c) + (e.t===c), 0);   // en turnos
+  const presT = tk => est.filter(e=>e[tk]==='P' || e[tk]==='T').length;
+  const guardado = state.diaria.some(d=>d.fecha===f), cambios = asisBorr[f] && (Object.keys(asisBorr[f].estados).length || Object.keys(asisBorr[f].detalles).length);
+  const dow = new Date(f+'T12:00:00').getDay(), finde = dow===0 || dow===6;
+  const delMes = state.diaria.filter(d=>(d.fecha||'').slice(0,7)===f.slice(0,7));
+  cuerpo.innerHTML = `
+    <div class="card" style="padding:16px 18px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;">
+          <div><label class="label" for="adFecha">Día</label><input class="input" type="date" id="adFecha" value="${f}" style="width:170px;"></div>
+          <button class="btn-ghost" id="adTodos">Todos presentes</button>
+        </div>
+        <button class="btn-primary" id="adGuardar">${guardado ? 'Guardar cambios del día' : 'Guardar asistencia del día'}</button>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;">
+        <span>Mañana: <b style="color:#34d399;">${presT('m')}</b> de ${socios.length} presentes</span>
+        <span>Tarde: <b style="color:#34d399;">${presT('t')}</b> de ${socios.length} presentes</span>
+        <span><b style="color:#fbbf24;">${n('T')}</b> llegada${n('T')===1?'':'s'} tarde</span>
+        <span><b style="color:#60a5fa;">${n('AJ')}</b> turno${n('AJ')===1?'':'s'} con falta justificada</span>
+        <span><b style="color:#f87171;">${n('AS')}</b> turno${n('AS')===1?'':'s'} con falta sin aviso</span>
+        <span style="color:var(--text3);">${cambios ? '● Hay cambios sin guardar' : guardado ? '✓ Día registrado' : 'Día sin registrar'}${finde ? ' · Es fin de semana' : ''}</span>
+      </div>
+    </div>
+    <div class="card" style="overflow-x:auto;margin-bottom:14px;">
+      <table><thead><tr><th>Socio</th><th>Sector</th>${TURNOS.map(T=>`<th>${T.label}</th>`).join('')}</tr></thead><tbody>
+      ${socios.map((s,i)=>`
+        <tr>
+          <td style="font-weight:600;white-space:nowrap;">${escH(s.nombre)}<div style="font-size:10.5px;color:var(--text3);font-weight:400;">${escH(s.legajo||'')}</div></td>
+          <td style="color:var(--text2);font-size:12px;">${escH(areaDeSector(s.sector))}</td>
+          ${TURNOS.map(T=>{ const c = est[i][T.k], o = COD_ASIS.find(x=>x.c===c);
+            return `<td><div class="asis-turno">
+              <select class="input asis-sel" data-as="${s.id}" data-turno="${T.k}" aria-label="${T.label} de ${escH(s.nombre)}" style="color:${o.col};border-color:${o.col}88;background-color:${o.col}14;">
+                ${COD_ASIS.map(x=>`<option value="${x.c}" ${x.c===c?'selected':''}>${x.t}</option>`).join('')}
+              </select>
+              ${c==='P' ? '' : `<input class="input" data-adet="${s.id}" data-turno="${T.k}" value="${escH(detalleDia(f, s, T.k))}" placeholder="${c==='T' ? 'Ej: 20 min' : 'Motivo'}" aria-label="Detalle ${T.label.toLowerCase()} de ${escH(s.nombre)}" style="padding:5px 9px;font-size:11.5px;">`}
+            </div></td>`; }).join('')}
+        </tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="card" style="padding:14px 18px;">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Días registrados en ${nombreMes(f.slice(0,7))}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${delMes.map(d=>{ const pres = tk => socios.filter(s=>{ const c = estadoGuardado(d.fecha, s, tk); return c==='P' || c==='T'; }).length;
+          const pm = pres('m'), pt = pres('t');
+          return `<button class="${d.fecha===f?'btn-primary':'btn-ghost'}" data-adia="${d.fecha}" title="Mañana ${pm} de ${socios.length} · Tarde ${pt} de ${socios.length} presentes" style="padding:5px 10px;font-size:12px;">${fechaCorta(d.fecha)} · M ${pm} · T ${pt}</button>`; }).join('') || '<span style="font-size:12px;color:var(--text3);">Todavía no se registró ningún día de este mes.</span>'}
+      </div>
+    </div>`;
+  document.getElementById('adFecha').addEventListener('change', e=>{ if(e.target.value){ asisFecha = e.target.value; renderAsistencia(); } });
+  cuerpo.querySelectorAll('[data-adia]').forEach(b=>b.addEventListener('click', ()=>{ asisFecha = b.dataset.adia; renderAsistencia(); }));
+  document.getElementById('adTodos').addEventListener('click', ()=>{ const b = borrador(f); socios.forEach(s=>TURNOS.forEach(T=>{ b.estados[s.id+'|'+T.k] = 'P'; })); renderAsistencia(); });
+  cuerpo.querySelectorAll('[data-as]').forEach(sel=>sel.addEventListener('change', ()=>{ borrador(f).estados[sel.dataset.as+'|'+sel.dataset.turno] = sel.value; renderAsistencia(); }));
+  cuerpo.querySelectorAll('[data-adet]').forEach(inp=>inp.addEventListener('input', ()=>{ borrador(f).detalles[inp.dataset.adet+'|'+inp.dataset.turno] = inp.value; }));
+  document.getElementById('adGuardar').addEventListener('click', e=>guardarRegistroDiario(f, e.currentTarget));
+}
+
+async function guardarRegistroDiario(f, btn){
+  if(!db) return toast("Sin conexión a la base");
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  try{
+    let faltas = 0, tarde = 0; const pres = { m:0, t:0 };
+    for(const s of state.socios){
+      const todas = incidenciasDia(f, s.nombre), completas = todas.filter(a=>!a.turno);   // las de jornada completa se pasan a un registro por turno
+      for(const T of TURNOS){
+        const c = estadoDia(f, s, T.k), det = detalleDia(f, s, T.k), op = COD_ASIS.find(x=>x.c===c);
+        const delTurno = todas.filter(a=>a.turno===T.t);
+        if(c==='P' || c==='T') pres[T.k]++;
+        if(c==='P'){ for(const a of delTurno) await db.collection("asistencia").doc(a.id).delete(); continue; }
+        if(c==='T') tarde++; else faltas++;
+        const estado = c==='AS' ? 'Injustificado' : c==='AJ' ? 'Justificado' : 'Pendiente';
+        const base = delTurno[0] || completas[0], id = delTurno[0] ? delTurno[0].id : 'd_'+f+'_'+s.id+'_'+T.k;
+        const { id:_x, ...d } = base || {};
+        await db.collection("asistencia").doc(id).set({ ...d, socio:s.nombre, fecha:f, turno:T.t, tipo:op.tipo, detalle:det, justificacion: d.justificacion||'',
+          estado: base && base.tipo===op.tipo ? (base.estado||estado) : estado, origen: d.origen||'registro diario' });
+        for(const extra of delTurno.slice(1)) await db.collection("asistencia").doc(extra.id).delete();
+      }
+      for(const a of completas) await db.collection("asistencia").doc(a.id).delete();
+    }
+    await db.collection("asistencia_diaria").doc(f).set({ fecha:f, guardado:Date.now(), socios: state.socios.length, presentesManana: pres.m, presentesTarde: pres.t });
+    delete asisBorr[f];
+    toast("Asistencia del "+fechaCorta(f)+" guardada · "+faltas+" turno"+(faltas===1?"":"s")+" de falta"+(tarde?" · "+tarde+" tarde":""));
+  }catch(e){ toast("No se pudo guardar la asistencia"); }
+  renderAsistencia();
+}
+
 function openAsistModal(){
   document.getElementById('modalRoot').innerHTML = `
     <div class="modal-bg" id="aModalBg">
@@ -760,6 +1079,7 @@ function openAsistModal(){
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div><span class="label">Socio</span><select class="input" id="a_socio">${state.socios.map(m=>`<option>${m.nombre}</option>`).join('')}</select></div>
           <div><span class="label">Fecha</span><input class="input" type="date" id="a_fecha"></div>
+          <div><span class="label">Turno</span><select class="input" id="a_turno"><option value="">Jornada completa</option><option>Mañana</option><option>Tarde</option></select></div>
           <div><span class="label">Tipo</span>
             <select class="input" id="a_tipo"><option>Llegada tarde</option><option>Retiro anticipado</option><option>Ausencia sin aviso</option><option>Ausencia justificada</option></select>
           </div>
@@ -780,6 +1100,7 @@ function openAsistModal(){
     const data = { socio:document.getElementById('a_socio').value, fecha:document.getElementById('a_fecha').value||"—",
       tipo:document.getElementById('a_tipo').value, detalle:document.getElementById('a_detalle').value,
       justificacion:document.getElementById('a_justif').value, estado:document.getElementById('a_estado').value };
+    if(document.getElementById('a_turno').value) data.turno = document.getElementById('a_turno').value;
     if(!db) { toast("Sin conexión a la base"); close(); return; }
     await db.collection("asistencia").doc("a_"+Date.now()).set(data);
     toast("Registro guardado"); close();
@@ -792,70 +1113,118 @@ function openAsistModal(){
 function renderCapacitacion(){
   const el = document.getElementById('view-capacitacion');
   const bySector = {};
-  state.socios.forEach(m=>{ (bySector[m.sector]=bySector[m.sector]||[]).push(m.capacitacion); });
-  const rows = Object.entries(bySector).map(([s,arr])=>({ s, avg: Math.round(arr.reduce((a,b)=>a+b,0)/arr.length) }));
+  state.socios.forEach(m=>{ bySector[m.sector] = (bySector[m.sector]||0) + 1; });
+  const rows = Object.entries(bySector).map(([s,n])=>{ const x = avanceArea(areaDeSector(s)); return { s, n, avg: x ? x.avg : null }; });
   el.innerHTML = `
-    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:14px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
       <div class="card" style="padding:18px;">
-        <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Cobertura de capacitación por sector</div>
-        ${rows.map(r=>`
+        <div style="font-weight:700;font-size:14px;margin-bottom:2px;">Cobertura de capacitación por sector</div>
+        <div style="font-size:11.5px;color:var(--text3);margin-bottom:12px;">Avance de los módulos dirigidos a cada sector. Se actualiza al marcar las partes de abajo.</div>
+        ${rows.map(r=>{ const c = r.avg===null ? 'var(--text3)' : r.avg>=80 ? '#34d399' : '#fbbf24'; return `
           <div style="margin-bottom:14px;">
-            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;">
-              <span><span class="sector-dot" style="background:${sectorColor(r.s)}"></span>${r.s}</span>
-              <span style="font-weight:700;color:${r.avg>=80?'#34d399':'#fbbf24'}">${r.avg}%</span>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:5px;">
+              <span><span class="sector-dot" style="background:${sectorColor(r.s)}"></span>${r.s} <span style="color:var(--text3);font-size:11px;">· ${r.n} socio${r.n===1?'':'s'}</span></span>
+              <span style="font-weight:700;color:${c};white-space:nowrap;">${r.avg===null ? 'Sin módulo' : r.avg+'%'}</span>
             </div>
-            <div class="progress"><div style="width:${r.avg}%;background:${r.avg>=80?'#34d399':'#fbbf24'}"></div></div>
-          </div>`).join('')}
+            <div class="progress"><div style="width:${r.avg||0}%;background:${c}"></div></div>
+          </div>`; }).join('')}
         <div style="font-size:11.5px;color:var(--text3);margin-top:6px;">Meta: ≥ 80% de socios con instancia documentada por año (Anexo II — Manuales de oficio).</div>
       </div>
       <div class="card" style="padding:18px;">
-        <div style="font-weight:700;font-size:14px;margin-bottom:2px;">Polifuncionalidad por área</div>
-        <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">Nivel medio de especialización técnica</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:2px;">Avance de la formación por área</div>
+        <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">Promedio de avance de los módulos de cada área. Se actualiza al marcar las partes de abajo.</div>
         <div style="height:230px;"><canvas id="radarCanvas"></canvas></div>
       </div>
     </div>
     <div class="card" style="padding:18px;margin-top:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <div style="font-weight:700;font-size:14px;">Módulos de formación vigentes</div>
+      ${(()=>{ const mods = modulosOrdenados(), comp = mods.filter(m=>pctModulo(m)>=100).length, curso = mods.filter(m=>{ const p = pctModulo(m); return p>0 && p<100; }).length;
+        return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div><div style="font-weight:700;font-size:14px;">Módulos de formación vigentes</div>
+          <div style="font-size:11.5px;color:var(--text3);margin-top:3px;">${mods.length ? `${comp} de ${mods.length} completados · ${curso} en curso · Las partes se completan en orden: tocá la siguiente para marcarla` : 'Cargá los módulos del plan de capacitación'}</div></div>
         <button class="btn-primary" id="addModuloBtn">+ Nuevo módulo</button>
-      </div>
+      </div>`; })()}
       <div style="display:flex;flex-direction:column;gap:12px;">
-        ${state.modulos.map((mo,i)=>`
+        ${modulosOrdenados().map((mo,i)=>{ const pct = pctModulo(mo), [est, col, bg] = estadoModulo(pct), color = pct>=100?'#34d399':pct>0?'#60a5fa':'#3a4270';
+          return `
           <div class="card2" style="padding:12px 14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:12.5px;font-weight:700;">${i+1}. ${mo.nombre}</span>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span style="font-size:12px;font-weight:700;color:${mo.pct>=90?'#34d399':mo.pct>=75?'#60a5fa':'#fbbf24'}">${mo.pct}% completado</span>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div style="min-width:0;flex:1;font-size:12.5px;font-weight:700;">${i+1}. ${escH(mo.nombre)}</div>
+              <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">
+                <span class="pill" style="background:${bg};color:${col};white-space:nowrap;">${est}</span>
+                <span style="font-size:12px;font-weight:700;color:${color==='#3a4270'?'var(--text3)':color};min-width:38px;text-align:right;">${pct}%</span>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px;">${[mo.periodo, mo.dirigido].filter(Boolean).map(escH).join(' · ')}</div>
+            <div class="progress" style="margin:9px 0 8px;"><div style="width:${pct}%;background:${color}"></div></div>
+            ${Array.isArray(mo.partes) && mo.partes.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${mo.partes.map((p,k)=>{ const falta = !p.hecho && mo.partes.slice(0,k).find(x=>!x.hecho);
+                return `<button class="parte-mod${p.hecho?' hecho':''}${falta?' bloq':''}" data-mod="${mo.id}" data-parte="${escH(p.id)}" aria-pressed="${p.hecho?'true':'false'}"${falta?' aria-disabled="true"':''} title="${falta ? 'Primero completá: '+escH(falta.texto) : p.hecho ? (p.fecha?'Hecho el '+escH(p.fecha):'Hecho') : 'Marcar como hecho'}">${p.hecho?'✓':falta?'🔒':'○'} ${escH(p.texto)}</button>`; }).join('')}
+            </div>` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:9px;">
+              <div style="min-width:0;flex:1;font-size:11px;color:var(--text3);">${escH(mo.desc||'')}</div>
+              <div style="display:flex;gap:6px;flex:0 0 auto;">
+                <button data-editmod="${mo.id}" class="btn-ghost" style="padding:5px 10px;font-size:12px;">Editar</button>
                 <button data-delmod="${mo.id}" class="btn-danger">Borrar</button>
               </div>
             </div>
-            <div class="progress"><div style="width:${mo.pct}%;background:${mo.pct>=90?'#34d399':mo.pct>=75?'#60a5fa':'#fbbf24'}"></div></div>
-            <div style="font-size:11px;color:var(--text3);margin-top:6px;">${mo.desc}</div>
-          </div>`).join('') || '<div style="color:var(--text3);font-size:12.5px;">Sin módulos cargados</div>'}
+          </div>`; }).join('') || '<div style="color:var(--text3);font-size:12.5px;">Sin módulos cargados</div>'}
       </div>
     </div>`;
-  document.getElementById('addModuloBtn').addEventListener('click', openModuloModal);
+  document.getElementById('addModuloBtn').addEventListener('click', ()=>openModuloModal());
+  document.querySelectorAll('[data-editmod]').forEach(b=>b.addEventListener('click', ()=>openModuloModal(state.modulos.find(m=>m.id===b.dataset.editmod))));
   document.querySelectorAll('[data-delmod]').forEach(b=>b.addEventListener('click', async ()=>{
     if(!db) return toast("Sin conexión a la base");
+    const mo = state.modulos.find(m=>m.id===b.dataset.delmod);
+    if(!(await confirmar('¿Borrar el módulo "'+escH(mo ? mo.nombre : '')+'"?', 'Borrar'))) return;
     await db.collection("modulos").doc(b.dataset.delmod).delete(); toast("Módulo eliminado");
+  }));
+  document.querySelectorAll('.parte-mod').forEach(b=>b.addEventListener('click', async ()=>{
+    if(!db) return toast("Sin conexión a la base");
+    const mo = state.modulos.find(m=>m.id===b.dataset.mod); if(!mo) return;
+    // Las partes van en orden: no se marca una si falta alguna anterior, ni se desmarca si hay una posterior hecha
+    const k = mo.partes.findIndex(x=>x.id===b.dataset.parte), pa = mo.partes[k]; if(k<0) return;
+    if(!pa.hecho){ const falta = mo.partes.slice(0,k).find(x=>!x.hecho); if(falta) return toast('Primero completá «'+falta.texto+'»'); }
+    else { const desp = mo.partes.slice(k+1).filter(x=>x.hecho).pop(); if(desp) return toast('Para desmarcarla, primero desmarcá «'+desp.texto+'»'); }
+    const partes = mo.partes.map(p => p.id===b.dataset.parte ? { ...p, hecho:!p.hecho, fecha: !p.hecho ? new Date().toLocaleDateString('es-AR') : '' } : p);
+    const act = { ...mo, partes, pct: pctModulo({ partes }) };
+    state.modulos = state.modulos.map(m => m.id===mo.id ? act : m); renderAll();
+    const { id, ...d } = act;
+    try{ await db.collection("modulos").doc(id).set(d); }
+    catch(e){ toast("No se pudo guardar el avance"); }
   }));
   const rctx = document.getElementById('radarCanvas');
   if(radarChart) radarChart.destroy();
+  // Cada módulo suma al área a la que va dirigido (sector, administración o contabilidad)
+  const areas = AREAS_MOD.map(([a])=>{ const x = avanceArea(a); return x ? { a, ...x } : null; }).filter(Boolean);
   radarChart = new Chart(rctx, { type:'radar', data:{
-    labels: rows.map(r=>r.s.replace("Sector ","").replace("Presidencia y Administración","Adm.").replace("Contabilidad y Finanzas","Cont.")),
-    datasets:[{ label:"Capacitación (%)", data: rows.map(r=>r.avg), backgroundColor:"rgba(139,127,245,.25)", borderColor:"#8b7ff5", pointBackgroundColor:"#8b7ff5" }]
-  }, options:{ plugins:{legend:{display:false}}, scales:{ r:{ angleLines:{color:"#242a44"}, grid:{color:"#242a44"}, pointLabels:{color:"#9aa1c4",font:{size:10}}, ticks:{color:"#6b7299", backdropColor:"transparent", max:100, min:0} } } } });
+    labels: areas.map(x=>x.a),
+    datasets:[{ label:"Avance", data: areas.map(x=>x.avg), backgroundColor:"rgba(139,127,245,.22)", borderColor:"#8b7ff5", borderWidth:2, pointBackgroundColor:"#8b7ff5", pointRadius:3 }]
+  }, options:{ maintainAspectRatio:false, layout:{ padding:4 },
+    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: c => ' Avance: '+c.formattedValue+'% ('+areas[c.dataIndex].n+' módulo'+(areas[c.dataIndex].n===1?'':'s')+')' } } },
+    scales:{ r:{ min:0, max:100, angleLines:{color:"#242a44"}, grid:{color:"#242a44"}, pointLabels:{color:"#9aa1c4",font:{size:10.5}}, ticks:{ display:false, stepSize:25 } } } } });
 }
 
-function openModuloModal(){
+function modulosOrdenados(){
+  return [...state.modulos].sort((a,b)=>(a.orden||999)-(b.orden||999) || a.id.localeCompare(b.id));
+}
+function escH(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function openModuloModal(mo){
+  const nuevo = !mo; mo = mo || { nombre:'', periodo:'', dirigido:'', desc:'', partes:[], pct:0 };
+  const partesTxt = (mo.partes||[]).map(p=>p.texto).join('\n');
   document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-bg" id="modModalBg">
-      <div class="card" style="width:460px;max-width:100%;padding:22px;">
-        <div style="font-weight:700;font-size:15px;margin-bottom:14px;">Nuevo módulo de formación</div>
+    <div class="modal-bg" id="modModalBg" role="dialog" aria-modal="true" aria-labelledby="moTit">
+      <div class="card" style="width:500px;max-width:100%;padding:22px;max-height:92vh;overflow:auto;">
+        <div id="moTit" style="font-weight:700;font-size:15px;margin-bottom:14px;">${nuevo ? 'Nuevo módulo de formación' : 'Editar módulo de formación'}</div>
         <div style="display:flex;flex-direction:column;gap:10px;">
-          <div><span class="label">Nombre del módulo</span><input class="input" id="mo_nombre" placeholder="Ej: Soplado de Envases (Agua, Soda, Limpieza)"></div>
-          <div><span class="label">% completado</span><input class="input" type="number" id="mo_pct" value="0" min="0" max="100"></div>
-          <div><span class="label">Descripción</span><textarea class="input" id="mo_desc" rows="2" placeholder="Ej: Ajuste de matrices y espesores en bidones y botellas."></textarea></div>
+          <div><label class="label" for="mo_nombre">Nombre del módulo</label><input class="input" id="mo_nombre" value="${escH(mo.nombre)}" placeholder="Ej: Manual de oficio: Soplado"></div>
+          <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;">
+            <div><label class="label" for="mo_periodo">Período del plan</label><input class="input" id="mo_periodo" value="${escH(mo.periodo||'')}" placeholder="Ej: Mes 5 y 6"></div>
+            <div><label class="label" for="mo_dirigido">Dirigido a</label><input class="input" id="mo_dirigido" value="${escH(mo.dirigido||'')}" placeholder="Ej: Socios del sector Soplado"></div>
+          </div>
+          <div><label class="label" for="mo_partes">Partes del módulo (una por renglón)</label><textarea class="input" id="mo_partes" rows="5" style="font-family:inherit;" placeholder="Ej: Objetivo y alcance&#10;Materiales y equipos&#10;Procedimiento paso a paso">${escH(partesTxt)}</textarea>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px;">El avance se calcula solo con las partes hechas. Las partes que ya estaban marcadas se mantienen.</div></div>
+          <div><label class="label" for="mo_pct">% completado (solo si no tiene partes)</label><input class="input" type="number" id="mo_pct" value="${(mo.partes||[]).length ? pctModulo(mo) : (+mo.pct||0)}" min="0" max="100"></div>
+          <div><label class="label" for="mo_desc">Descripción</label><textarea class="input" id="mo_desc" rows="2" style="font-family:inherit;" placeholder="Ej: Operación de la sopladora de envases.">${escH(mo.desc||'')}</textarea></div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
           <button class="btn-ghost" id="moCancel">Cancelar</button>
@@ -866,12 +1235,22 @@ function openModuloModal(){
   const close = ()=>document.getElementById('modalRoot').innerHTML='';
   document.getElementById('modModalBg').addEventListener('click', e=>{ if(e.target.id==='modModalBg') close(); });
   document.getElementById('moCancel').onclick = close;
+  const taP = document.getElementById('mo_partes'), inPct = document.getElementById('mo_pct');
+  const syncPct = ()=>{ inPct.disabled = !!taP.value.trim(); };
+  taP.addEventListener('input', syncPct); syncPct();
   document.getElementById('moSave').onclick = async ()=>{
     const nombre = document.getElementById('mo_nombre').value.trim();
     if(!nombre){ toast("Falta el nombre del módulo"); return; }
     if(!db){ toast("Sin conexión a la base"); close(); return; }
-    await db.collection("modulos").doc("mo_"+Date.now()).set({ nombre, pct:+document.getElementById('mo_pct').value||0, desc:document.getElementById('mo_desc').value.trim() });
-    toast("Módulo guardado"); close();
+    const previas = mo.partes || [];
+    const textos = document.getElementById('mo_partes').value.split('\n').map(t=>t.trim()).filter(Boolean);
+    const partes = textos.map((t,i)=>{ const ant = previas.find(p=>p.texto===t); return ant ? { ...ant, id:'p'+(i+1) } : { id:'p'+(i+1), texto:t, hecho:false }; });
+    const datos = { nombre, periodo:document.getElementById('mo_periodo').value.trim(), dirigido:document.getElementById('mo_dirigido').value.trim(),
+      desc:document.getElementById('mo_desc').value.trim(), partes, orden: mo.orden || (Math.max(0, ...state.modulos.map(m=>m.orden||0)) + 1) };
+    datos.pct = partes.length ? pctModulo({ partes }) : Math.max(0, Math.min(100, +document.getElementById('mo_pct').value || 0));
+    const id = nuevo ? "mo_"+Date.now() : mo.id;
+    try{ await db.collection("modulos").doc(id).set(datos); toast(nuevo ? "Módulo guardado" : "Módulo actualizado"); close(); }
+    catch(e){ toast("No se pudo guardar el módulo"); }
   };
 }
 
@@ -954,10 +1333,18 @@ function openSueldoModal(id){
 /* ---------------------------------------------------------------
    RENDER: CONFLICTOS
 --------------------------------------------------------------- */
+// "2 de 4 resueltos · 2 en observación"
+function resumenConflictos(){
+  const n = state.conflictos.length, res = state.conflictos.filter(c=>c.estado==="Resuelto").length, otros = {};
+  state.conflictos.forEach(c=>{ if(c.estado!=="Resuelto"){ const e = (c.estado||"Sin estado").toLowerCase(); otros[e] = (otros[e]||0)+1; } });
+  return [res+" de "+n+" resuelto"+(n===1?"":"s")].concat(Object.entries(otros).map(([e,c])=>c+" "+e)).join(" · ");
+}
 function renderConflictos(){
   const el = document.getElementById('view-conflictos');
+  const n = state.conflictos.length, res = state.conflictos.filter(c=>c.estado==="Resuelto").length, pctG = n ? Math.round(res*100/n) : 0;
   el.innerHTML = `
-    <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <div style="font-size:12.5px;color:var(--text2);">${n ? `<b style="color:${pctG>=100?'#34d399':pctG>=50?'#fbbf24':'#f87171'};">${pctG}% gestionados</b> · ${resumenConflictos()}` : 'Todavía no hay casos registrados'}</div>
       <button class="btn-primary" id="addConfBtn">+ Registrar caso</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -1099,12 +1486,12 @@ function renderEncuestas(){
   const total = state.socios.length || 20;
   const st = rondaStats(encRonda);
   const stBase = rondaStats("base");
-  const showBase = encRonda==="final" && stBase;
+  const showBase = encRonda==="final" && stBase && st;
   const abiertas = (k)=> st ? st.list.map(r=>(r.abiertas||{})[k]).filter(Boolean) : [];
   el.innerHTML = `
     <div class="card" style="padding:14px 18px;margin-bottom:16px;background:var(--purple-bg);border-color:#3a3070;">
       <div style="font-size:12.5px;color:var(--text);line-height:1.5;">
-        Cada socio responde <b>su propia encuesta</b> (Anexo I, anónima) y el personal administrativo la carga acá: hay que cargar <b>una por socio</b> (${total} por medición). El tablero calcula solo los promedios por dimensión y el indicador de clima del Panel general. Las respuestas individuales no se muestran; los resultados se ven siempre agrupados. Meta: <b>3,5 o más</b> en cada dimensión.
+        Cada socio responde <b>su propia encuesta</b> (Anexo I, anónima) y el personal administrativo la carga acá: hay que cargar <b>una por socio</b> (${total} por medición). El tablero calcula solo los promedios por dimensión y el indicador de clima del Panel general. Las encuestas no llevan nombre: se pueden revisar una por una con «Ver una por una», y los resultados se calculan siempre agrupados. Meta: <b>3,5 o más</b> en cada dimensión.
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -1112,6 +1499,7 @@ function renderEncuestas(){
         ${RONDAS.map(r=>`<button data-ronda="${r.id}" class="${encRonda===r.id?'btn-primary':'btn-ghost'}">${r.label}</button>`).join('')}
       </div>
       <div style="display:flex;gap:8px;">
+        ${st ? '<button class="btn-ghost" id="verEncBtn">Ver una por una</button>' : ''}
         <button class="btn-ghost" id="exportEncBtn">Exportar CSV</button>
         <button class="btn-primary" id="addEncBtn">+ Cargar encuesta</button>
       </div>
@@ -1138,6 +1526,18 @@ function renderEncuestas(){
         <div style="height:240px;"><canvas id="encCanvas"></canvas></div>
       </div>
     </div>
+    ${(()=>{ const bajos = DIMS.filter(d=>st.dims[d.id] < 3.5).sort((a,b)=>st.dims[a.id]-st.dims[b.id]); return `
+    <div class="card" style="padding:18px;margin-bottom:14px;">
+      <div style="font-weight:700;font-size:14px;margin-bottom:2px;">Recomendaciones</div>
+      <div style="font-size:11.5px;color:var(--text3);margin-bottom:12px;">${bajos.length ? 'Dimensiones por debajo de la meta (3,5), de la más baja a la más alta, con la acción del plan que las trabaja.' : 'Todas las dimensiones alcanzan la meta.'}</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${bajos.map((d,k)=>`<div class="card2" style="padding:11px 14px;display:flex;gap:12px;align-items:flex-start;">
+          <span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--purple-bg);color:var(--purple);font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;">${k+1}</span>
+          <div style="min-width:0;flex:1;"><div style="font-size:12.5px;font-weight:700;">${d.label} <span style="color:${encColor(st.dims[d.id])};">${fmt1(st.dims[d.id])}</span>${showBase?` <span style="color:var(--text3);font-weight:500;font-size:11px;">(base ${fmt1(stBase.dims[d.id])})</span>`:''}</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5;">${RECO_DIM[d.id]||''}</div></div>
+        </div>`).join('') || '<div style="font-size:12.5px;color:var(--text2);">Sostener las acciones del plan y volver a medir en el próximo ciclo.</div>'}
+      </div>
+    </div>`; })()}
     <div class="card" style="padding:18px;margin-bottom:14px;">
       <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Detalle por pregunta</div>
       <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px;">Promedio de los socios que respondieron (1 = totalmente en desacuerdo, 5 = totalmente de acuerdo). La pregunta marcada con ↺ está redactada en negativo y se invierte al calcular.</div>
@@ -1152,20 +1552,27 @@ function renderEncuestas(){
           <div><div style="font-weight:700;font-size:12.5px;margin-bottom:6px;">${t}</div>
           ${abiertas(k).map(x=>`<div class="card2" style="padding:8px 10px;font-size:12px;color:var(--text2);margin-bottom:6px;">${x}</div>`).join('') || '<div style="font-size:12px;color:var(--text3);">Sin respuestas</div>'}</div>`).join('')}
       </div>
-    </div>` : `<div class="card" style="padding:30px;text-align:center;color:var(--text3);margin-bottom:14px;">Todavía no hay encuestas cargadas en esta medición.</div>`}
+    </div>` : `<div class="card" style="padding:30px 22px;text-align:center;margin-bottom:14px;">
+      ${encRonda==='final' ? `<div style="font-weight:700;font-size:14.5px;margin-bottom:6px;">La medición final todavía no se hizo</div>
+        <div style="font-size:12.5px;color:var(--text3);max-width:520px;margin:0 auto 14px;line-height:1.55;">Se hace en el mes 12, con la misma encuesta (Anexo I). A medida que la cargues, el tablero compara cada dimensión con la línea de base.</div>
+        <button class="btn-primary" id="cargarFinalBtn">+ Cargar encuesta de la medición final</button>` : `<div style="color:var(--text3);">Todavía no hay encuestas cargadas en esta medición.</div>`}
+    </div>`}
     <div class="card" style="overflow-x:auto;">
       <table><thead><tr><th>Encuesta N°</th><th>Fecha de carga</th><th>Medición</th><th style="text-align:right">Promedio</th><th></th></tr></thead><tbody>
       ${(state.respuestas||[]).filter(r=>r.ronda===encRonda).map(r=>`<tr>
         <td style="font-weight:600;">N° ${r.n||'—'}${r.ejemplo?' <span class="pill badge-warn" style="margin-left:6px;">Ejemplo</span>':''}</td>
         <td>${r.fecha||'—'}</td><td style="color:var(--text2);">${(RONDAS.find(x=>x.id===r.ronda)||{}).label||''}</td>
         <td style="text-align:right;font-weight:700;color:${encColor(respProm(r))}">${fmt1(respProm(r))}</td>
-        <td style="white-space:nowrap;text-align:right;"><button data-editenc="${r.id}" class="btn-ghost" style="padding:5px 9px;">Corregir</button> <button data-delenc="${r.id}" class="btn-danger">Borrar</button></td>
+        <td style="white-space:nowrap;text-align:right;"><button data-verenc="${r.id}" class="btn-ghost" style="padding:5px 9px;">Ver</button> <button data-editenc="${r.id}" class="btn-ghost" style="padding:5px 9px;">Corregir</button> <button data-delenc="${r.id}" class="btn-danger">Borrar</button></td>
       </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:22px;">Sin encuestas</td></tr>'}
       </tbody></table>
     </div>`;
   el.querySelectorAll('[data-ronda]').forEach(b=>b.addEventListener('click', ()=>{ encRonda=b.dataset.ronda; renderEncuestas(); }));
   document.getElementById('addEncBtn').addEventListener('click', ()=>openEncModal(null));
   document.getElementById('exportEncBtn').addEventListener('click', exportEncCSV);
+  const vb = document.getElementById('verEncBtn'); if(vb) vb.addEventListener('click', ()=>openEncViewer(null));
+  const cf = document.getElementById('cargarFinalBtn'); if(cf) cf.addEventListener('click', ()=>openEncModal(null));
+  el.querySelectorAll('[data-verenc]').forEach(b=>b.addEventListener('click', ()=>openEncViewer(b.dataset.verenc)));
   el.querySelectorAll('[data-editenc]').forEach(b=>b.addEventListener('click', ()=>openEncModal(b.dataset.editenc)));
   el.querySelectorAll('[data-delenc]').forEach(b=>b.addEventListener('click', async ()=>{
     if(!db) return toast("Sin conexión a la base");
@@ -1182,6 +1589,64 @@ function renderEncuestas(){
     encRadar = new Chart(cv, { type:'radar', data:{ labels:DIMS.map(d=>d.label), datasets:sets },
       options:{ plugins:{legend:{labels:{color:"#9aa1c4", font:{size:11}}}}, scales:{ r:{ min:0, max:5, angleLines:{color:"#242a44"}, grid:{color:"#242a44"}, pointLabels:{color:"#9aa1c4",font:{size:10}}, ticks:{color:"#6b7299", backdropColor:"transparent", stepSize:1} } } } });
   }
+}
+const RECO_DIM = {
+  com: 'Abrir el canal de comunicación ascendente (buzón de sugerencias en planta y grupo institucional moderado por el comité) y contar en asamblea, con tiempo, los cambios que se vienen.',
+  vin: 'Sumar a los socios a las decisiones del cambio para que lo sientan propio, y reconocer en asamblea los avances de cada sector.',
+  lid: 'Capacitación en liderazgo participativo para el Consejo Directivo y el Encargado de Fábrica, y aplicar el Protocolo de Gestión de Conflictos (Anexo V).',
+  ape: 'Incorporar cada herramienta nueva con una prueba piloto y capacitación previa, como indica la guía de incorporación de nuevas tecnologías (Anexo IV).',
+  con: 'Documentar cada oficio con los manuales (Anexo II), registrar las capacitaciones en el legajo de cada socio y revisar las condiciones de seguridad de cada puesto.'
+};
+function openEncViewer(id){
+  const lista = (state.respuestas||[]).filter(r=>r.ronda===encRonda);
+  if(!lista.length) return;
+  let i = Math.max(0, lista.findIndex(r=>r.id===id));
+  const root = document.getElementById('modalRoot');
+  const onKey = e => { if(e.key==='Escape') cerrar(); else if(e.key==='ArrowRight' && i<lista.length-1){ i++; pinta(); } else if(e.key==='ArrowLeft' && i>0){ i--; pinta(); } };
+  const cerrar = () => { root.innerHTML=''; document.removeEventListener('keydown', onKey); };
+  const pinta = () => {
+    const r = lista[i], dims = respDims(r), prom = respProm(r), ab = r.abiertas || {};
+    const bajos = DIMS.filter(d=>dims[d.id] < 3.5).sort((a,b)=>dims[a.id]-dims[b.id]);
+    const fecha = r.fecha ? r.fecha.split('-').reverse().join('/') : '—';
+    root.innerHTML = `
+      <div class="modal-bg" id="evBg" role="dialog" aria-modal="true" aria-labelledby="evTit">
+        <div class="card" style="width:720px;max-width:100%;max-height:92vh;overflow-y:auto;padding:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+            <div id="evTit" style="font-weight:700;font-size:15px;">Encuesta N° ${r.n||i+1} <span style="color:var(--text3);font-weight:500;font-size:12.5px;">· ${i+1} de ${lista.length}</span></div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-ghost" id="evPrev" ${i===0?'disabled':''}>← Anterior</button>
+              <button class="btn-primary" id="evNext" ${i===lista.length-1?'disabled':''}>Siguiente →</button>
+              <button class="btn-ghost" id="evClose" aria-label="Cerrar">✕</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:14px;">${escH((RONDAS.find(x=>x.id===r.ronda)||{}).label||'')} · Sector: ${escH(r.sector||'—')} · Antigüedad: ${escH(r.antig||'—')} · ${fecha}</div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;"><span style="font-size:28px;font-weight:800;color:${encColor(prom)};">${fmt1(prom)}</span><span style="font-size:12px;color:var(--text3);">promedio de esta encuesta · meta 3,5</span></div>
+          ${DIMS.map(d=>{ const v = dims[d.id]; return `
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;"><span style="font-weight:700;">${d.label}</span><span style="font-weight:800;color:${encColor(v)};">${fmt1(v)}</span></div>
+              <div class="progress"><div style="width:${v/5*100}%;background:${encColor(v)}"></div></div>
+              <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;">
+                ${d.items.map((t,k)=>{ const x = ((r.r||{})[d.id]||[])[k]||0; return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11.5px;color:var(--text2);">
+                  <span style="min-width:0;">${t}${(d.reverse&&d.reverse.includes(k))?' <span title="Redactada en negativo: se invierte al calcular">↺</span>':''}</span>
+                  <span style="display:flex;gap:3px;flex:0 0 auto;" aria-label="Marcó ${x} de 5">${[1,2,3,4,5].map(n=>`<span style="width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;${n===x?'background:var(--purple);color:#fff;':'background:var(--panel);color:var(--text3);border:1px solid var(--border);'}">${n}</span>`).join('')}</span>
+                </div>`; }).join('')}
+              </div>
+            </div>`; }).join('')}
+          ${(ab.valora||ab.cambiaria||ab.otras) ? `<div style="font-weight:700;font-size:13px;margin:6px 0 8px;">Respuestas abiertas</div>
+            ${[["valora","Lo que más valora"],["cambiaria","Lo que cambiaría"],["otras","Otros comentarios"]].filter(([k])=>ab[k]).map(([k,t])=>`<div class="card2" style="padding:9px 12px;margin-bottom:6px;"><div style="font-size:10.5px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px;">${t}</div><div style="font-size:12.5px;color:var(--text2);">${escH(ab[k])}</div></div>`).join('')}` : ''}
+          <div class="card2" style="padding:12px 14px;margin-top:10px;border-color:#3a3070;">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;">Qué muestra esta encuesta</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.55;">${bajos.length ? 'Por debajo de la meta: '+bajos.map(d=>d.label+' ('+fmt1(dims[d.id])+')').join(', ')+'. Lo más bajo es <b>'+bajos[0].label.toLowerCase()+'</b>: '+RECO_DIM[bajos[0].id].charAt(0).toLowerCase()+RECO_DIM[bajos[0].id].slice(1) : 'Todas las dimensiones están en la meta o por encima.'}</div>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('evBg').addEventListener('click', e=>{ if(e.target.id==='evBg') cerrar(); });
+    document.getElementById('evClose').onclick = cerrar;
+    document.getElementById('evPrev').onclick = ()=>{ if(i>0){ i--; pinta(); } };
+    document.getElementById('evNext').onclick = ()=>{ if(i<lista.length-1){ i++; pinta(); } };
+  };
+  document.addEventListener('keydown', onKey);
+  pinta();
 }
 async function exportEncCSV(){
   const heads = []; DIMS.forEach(d=>d.items.forEach((_,i)=>heads.push(d.id.toUpperCase()+(i+1))));
